@@ -1,0 +1,11 @@
+path:.github/workflows
+extension:yml
+extension:yaml
+extension:sh
+extension:md
+extension:json
+extension:go
+extension:py
+extension:rb
+language:Dockerfile
+language:Makefile

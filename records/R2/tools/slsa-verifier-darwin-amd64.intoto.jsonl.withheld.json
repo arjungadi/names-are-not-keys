@@ -1,0 +1,10 @@
+{
+ "withheld_file": "tools/slsa-verifier-darwin-amd64.intoto.jsonl",
+ "category": "third-party-provenance",
+ "original_size_bytes": 17476,
+ "reason": "Upstream provenance; names third-party maintainers; fetch it from the upstream release and compare its sha256.",
+ "upstream": "slsa-framework/slsa-verifier release v2.7.1",
+ "asset": "slsa-verifier-darwin-amd64.intoto.jsonl",
+ "url": "https://github.com/slsa-framework/slsa-verifier/releases/download/v2.7.1/slsa-verifier-darwin-amd64.intoto.jsonl",
+ "observed_sha256": "2826ce37d337978da952179cd9450466458fcd71766060c80bb2851ea345ad2f"
+}

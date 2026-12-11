@@ -1,0 +1,4 @@
+captured_utc=2026-10-31T10:34:51Z
+# successor org, recorded for the predicted-vs-observed table only; not used by any policy
+S_NAME_PRE_RENAME=fixture-s-original-e3
+S_OWNER_ID=S_OWNER_ID_E3

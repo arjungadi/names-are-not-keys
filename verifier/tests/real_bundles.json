@@ -1,0 +1,64 @@
+{
+ "note": "Paths relative to NAKVERIFY_ORIGINALS (default: the artifact root). The bundles, artifacts and trust roots are included under records/.",
+ "cases": [
+  {
+   "id": "R1-release-fixture",
+   "run": "R1 (2026-11-26), default repository",
+   "P": {
+    "bundle": "records/R1/out/before/release-fixture/bundle.jsonl",
+    "artifact": "records/R1/out/before/release-fixture/artifact.bin",
+    "trusted_root": "records/R1/out/before/release-fixture/trusted_root.json",
+    "bundle_sha256": "7940b597056e94a5e78a65d29e1dfc6a549fa7031dfb5da21fe13dd35b920962"
+   },
+   "S": {
+    "bundle": "records/R1/out/after/release-fixture/bundle.jsonl",
+    "artifact": "records/R1/out/after/release-fixture/artifact.bin",
+    "trusted_root": "records/R1/out/after/release-fixture/trusted_root.json",
+    "bundle_sha256": "65ca6ed230ff9e60586f80142a8fa096839076cad705e343323d338da38c7482"
+   }
+  },
+  {
+   "id": "R1-release-fixture-immutable",
+   "run": "R1 (2026-11-26), repository with immutable releases (S could not publish)",
+   "P": {
+    "bundle": "records/R1/out/before/release-fixture-immutable/bundle.jsonl",
+    "artifact": "records/R1/out/before/release-fixture-immutable/artifact.bin",
+    "trusted_root": "records/R1/out/before/release-fixture-immutable/trusted_root.json",
+    "bundle_sha256": "0939b55677fd78ba7d270b8b17fa214c0adb143ea6e623cec6cb8efd61fb2aee"
+   },
+   "raw_download_P": "records/R1/out/before/release-fixture-immutable/sha256:*.jsonl"
+  },
+  {
+   "id": "E3-MIN",
+   "run": "E3-MIN (2026-10-31; one of the three demonstration runs of Section 8.1)",
+   "P": {
+    "bundle": "records/R2/inputs/e3-P.bundle.jsonl",
+    "artifact": "records/R2/inputs/e3-P.artifact.bin",
+    "trusted_root": "records/R2/inputs/trusted_root.json",
+    "bundle_sha256": "409379706b8b933106917a404427b2bf28b60eedefb3539b7cc73beb657a6ca4"
+   },
+   "S": {
+    "bundle": "records/R2/inputs/e3-S.bundle.jsonl",
+    "artifact": "records/R2/inputs/e3-S.artifact.bin",
+    "trusted_root": "records/R2/inputs/trusted_root.json",
+    "bundle_sha256": "748d3653384463fb7eb30923fe9632d4947adbbe389ea0890a39700e09dd42fc"
+   }
+  },
+  {
+   "id": "PoC-2026-07",
+   "run": "first proof of concept (2026-07)",
+   "P": {
+    "bundle": "records/R2/inputs/poc-A.bundle.jsonl",
+    "artifact": null,
+    "trusted_root": "records/R2/inputs/trusted_root.json",
+    "bundle_sha256": "e9f59f97d5c1cf762bd1beac560c4d048bf4c1e13f73065a353c065d03dd827f"
+   },
+   "S": {
+    "bundle": "records/R2/inputs/poc-B.bundle.jsonl",
+    "artifact": "records/R2/inputs/poc-B.artifact.bin",
+    "trusted_root": "records/R2/inputs/trusted_root.json",
+    "bundle_sha256": "f57fcc2850e0263bbdff2eb605ca2acefe70137f4ca9010275402f0a6e86f404"
+   }
+  }
+ ]
+}

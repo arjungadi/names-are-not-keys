@@ -1,0 +1,97 @@
+{
+ "what": "nakverify lab backend, end to end per iteration (file read, parse, chain, signature, policy, hand-off)",
+ "inputs": "tests/fixtures/r3b (sealed R3b laboratory material)",
+ "n": 500,
+ "trials": 5,
+ "warmup": 20,
+ "handoff_size_bytes": 2317,
+ "handoff_parts": {
+  "statement": 158,
+  "signature": 70,
+  "certificate": 2089
+ },
+ "median_us_no_handoff": 703.2,
+ "median_us_with_handoff": 1315.2,
+ "p90_us_no_handoff": 756.8,
+ "p90_us_with_handoff": 1402.7,
+ "per_trial": [
+  {
+   "no_handoff": {
+    "median_us": 711.7,
+    "p90_us": 796.0,
+    "mean_us": 738.7
+   },
+   "with_handoff": {
+    "median_us": 1339.8,
+    "p90_us": 1466.0,
+    "mean_us": 1362.8
+   }
+  },
+  {
+   "no_handoff": {
+    "median_us": 703.2,
+    "p90_us": 751.9,
+    "mean_us": 718.8
+   },
+   "with_handoff": {
+    "median_us": 1311.7,
+    "p90_us": 1395.3,
+    "mean_us": 1339.7
+   }
+  },
+  {
+   "no_handoff": {
+    "median_us": 700.0,
+    "p90_us": 756.8,
+    "mean_us": 715.1
+   },
+   "with_handoff": {
+    "median_us": 1314.6,
+    "p90_us": 1399.2,
+    "mean_us": 1345.7
+   }
+  },
+  {
+   "no_handoff": {
+    "median_us": 712.6,
+    "p90_us": 763.5,
+    "mean_us": 723.0
+   },
+   "with_handoff": {
+    "median_us": 1315.2,
+    "p90_us": 1402.7,
+    "mean_us": 1342.1
+   }
+  },
+  {
+   "no_handoff": {
+    "median_us": 698.4,
+    "p90_us": 738.8,
+    "mean_us": 714.5
+   },
+   "with_handoff": {
+    "median_us": 1338.7,
+    "p90_us": 1434.9,
+    "mean_us": 1358.0
+   }
+  }
+ ],
+ "host": {
+  "platform": "macOS-15.4-x86_64-i386-64bit",
+  "machine": "x86_64",
+  "python": "3.12.3",
+  "cryptography": "50.0.2"
+ },
+ "r3b_original_verifier_on_this_host": {
+  "no_handoff": {
+   "verdict_line": "ACCEPT owner id 1001 == pinned",
+   "median_us": 622.8,
+   "p90_us": 712.8
+  },
+  "with_handoff": {
+   "verdict_line": "ACCEPT owner id 1002 admitted by hand-off from 1001",
+   "median_us": 1201.1,
+   "p90_us": 1342.5
+  }
+ }
+}

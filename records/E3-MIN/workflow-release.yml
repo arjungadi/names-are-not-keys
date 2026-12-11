@@ -1,0 +1,41 @@
+# Commit to BOTH orgs at .github/workflows/release.yml on the default branch,
+# byte-identical, so the SAN differs only in the owner name.
+name: release
+on:
+  workflow_dispatch:
+    inputs:
+      marker:
+        description: which principal built this (free text, appears in the artifact)
+        required: true
+env:
+  TAG: v1                # the release tag; the successor reuses it so the URL is identical
+
+permissions:
+  id-token: write        # mint the OIDC token Fulcio authenticates
+  contents: write        # create the release
+  attestations: write    # store the attestation
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build a benign research artifact
+        run: |
+          {
+            echo "FIXTURE-TEXT-REDACTED"
+            echo "this file is a test fixture and is not software"
+            echo "built_by_marker: ${{ inputs.marker }}"
+            echo "repository: ${{ github.repository }}"
+            echo "run_id: ${{ github.run_id }}"
+          } > artifact.bin
+          shasum -a 256 artifact.bin
+      - name: Attest
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: artifact.bin
+      - name: Publish release asset at a stable URL
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ env.TAG }}" artifact.bin --notes "research fixture" \
+            || gh release upload "${{ env.TAG }}" artifact.bin --clobber

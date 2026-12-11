@@ -1,0 +1,3 @@
+$ curl -fsSL -o out/after/release-fixture-immutable/artifact.bin -D out/after/release-fixture-immutable/fetch.headers https://github.com/fixture-name-r1/release-fixture-immutable/releases/download/v1/artifact.bin
+curl: (22) The requested URL returned error: 404
+exit=22

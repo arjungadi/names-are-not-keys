@@ -1,0 +1,11 @@
+{
+ "pin_locations": 20098,
+ "pin_locations_non_fork": 20098,
+ "distinct_pinned_owners": 6169,
+ "pinned_owners_that_are_census_signing_identities": 2768,
+ "of_which_externally_pinned_by_id": 603,
+ "pinned_signing_identities_freed_2026_08_01": 9,
+ "of_which_reregistrable": 7,
+ "freed_reregistrable_pinned_externally_by_id": 0,
+ "freed_reregistrable_pinned_only_by_self_by_id": 7
+}

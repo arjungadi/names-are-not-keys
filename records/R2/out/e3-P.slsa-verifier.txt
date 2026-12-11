@@ -1,0 +1,5 @@
+$ tools/slsa-verifier-darwin-amd64 verify-artifact inputs/e3-P.artifact.bin --provenance-path inputs/e3-P.bundle.jsonl --source-uri github.com/fixture-name-e3/release-fixture
+Verifying artifact inputs/e3-P.artifact.bin: FAILED: untrusted reusable workflow: https://github.com/fixture-name-e3/release-fixture/.github/workflows/release.yml with builderID provided: false
+
+FAILED: SLSA verification failed: untrusted reusable workflow: https://github.com/fixture-name-e3/release-fixture/.github/workflows/release.yml with builderID provided: false
+exit=1

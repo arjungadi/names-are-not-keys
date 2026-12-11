@@ -1,0 +1,31 @@
+2026-11-25T18:09:20Z registry server started on 127.0.0.1:443
+2026-11-25T18:09:22Z GET /.well-known/terraform.json
+2026-11-25T18:09:22Z GET /.well-known/terraform.json
+2026-11-25T18:09:22Z GET /.well-known/terraform.json
+2026-11-25T18:09:22Z GET /v1/providers/nak-corp/demo/versions
+2026-11-25T18:09:22Z GET /v1/providers/nak-corp/demo/1.0.0/download/linux/amd64
+2026-11-25T18:09:22Z   -> served version 1.0.0 signed by key X (key_id A93E89C783D8D619)
+2026-11-25T18:09:22Z GET /dist/SHA256SUMS_1.0.0
+2026-11-25T18:09:22Z GET /dist/SHA256SUMS_1.0.0.sig
+2026-11-25T18:09:22Z GET /dist/terraform-provider-demo_1.0.0_linux_amd64.zip
+2026-11-25T18:09:22Z GET /.well-known/terraform.json
+2026-11-25T18:09:22Z GET /v1/providers/nak-corp/demo/versions
+2026-11-25T18:09:22Z GET /v1/providers/nak-corp/demo/1.0.1/download/linux/amd64
+2026-11-25T18:09:22Z   -> served version 1.0.1 signed by key Y (key_id B91871A2DF559A9D)
+2026-11-25T18:09:22Z GET /dist/SHA256SUMS_1.0.1
+2026-11-25T18:09:22Z GET /dist/SHA256SUMS_1.0.1.sig
+2026-11-25T18:09:22Z GET /dist/terraform-provider-demo_1.0.1_linux_amd64.zip
+2026-11-25T18:09:23Z GET /.well-known/terraform.json
+2026-11-25T18:09:23Z GET /v1/providers/nak-corp/demo/versions
+2026-11-25T18:09:23Z GET /v1/providers/nak-corp/demo/1.0.0/download/linux/amd64
+2026-11-25T18:09:23Z   -> served version 1.0.0 signed by key Y (key_id B91871A2DF559A9D)
+2026-11-25T18:09:23Z GET /dist/SHA256SUMS_1.0.0
+2026-11-25T18:09:23Z GET /dist/SHA256SUMS_1.0.0.sig
+2026-11-25T18:09:23Z GET /dist/terraform-provider-demo_1.0.0_linux_amd64.zip
+2026-11-25T18:09:23Z GET /.well-known/terraform.json
+2026-11-25T18:09:23Z GET /v1/providers/nak-corp/demo/versions
+2026-11-25T18:09:23Z GET /v1/providers/nak-corp/demo/1.0.0/download/linux/amd64
+2026-11-25T18:09:23Z   -> served version 1.0.0 signed by key Y (key_id B91871A2DF559A9D)
+2026-11-25T18:09:23Z GET /dist/SHA256SUMS_1.0.0
+2026-11-25T18:09:23Z GET /dist/SHA256SUMS_1.0.0.sig
+2026-11-25T18:09:23Z GET /dist/terraform-provider-demo_1.0.0_linux_amd64.zip

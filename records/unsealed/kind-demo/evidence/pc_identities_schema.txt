@@ -1,0 +1,26 @@
+GROUP:      policy.sigstore.dev
+KIND:       ClusterImagePolicy
+VERSION:    v1beta1
+
+FIELD: identities <[]Object>
+
+
+DESCRIPTION:
+    Identities sets a list of identities.
+    
+FIELDS:
+  issuer	<string>
+    Issuer defines the issuer for this identity.
+
+  issuerRegExp	<string>
+    IssuerRegExp specifies a regular expression to match the issuer for this
+    identity.
+
+  subject	<string>
+    Subject defines the subject for this identity.
+
+  subjectRegExp	<string>
+    SubjectRegExp specifies a regular expression to match the subject for this
+    identity.
+
+

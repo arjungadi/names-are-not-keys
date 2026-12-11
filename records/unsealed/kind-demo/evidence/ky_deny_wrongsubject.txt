@@ -1,0 +1,8 @@
+Error from server: admission webhook "mutate.kyverno.svc-fail" denied the request: 
+
+resource Pod/nak-demo/b-ky-wrong was blocked due to the following policies 
+
+nak-verify-wrongpin:
+  check-fixture-name-poc-identity: 'failed to verify image ghcr.io/fixture-name-poc/pkg@sha256:IMG_DIGEST_POC_B:
+    .attestors[0].entries[0].keyless: subject mismatch: expected https://github.com/SOMEONE-ELSE/other/.github/workflows/x.yml@refs/heads/main,
+    received https://github.com/fixture-name-poc/pkg/.github/workflows/attest.yml@refs/heads/main'

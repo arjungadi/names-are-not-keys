@@ -1,0 +1,35 @@
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata: {name: nak-ownerid}
+spec:
+  validationFailureAction: Enforce
+  webhookTimeoutSeconds: 30
+  rules:
+  - name: check
+    match: {any: [{resources: {kinds: [Pod], namespaces: [nak-demo]}}]}
+    verifyImages:
+    - imageReferences: ["172.18.0.3:5000/pkg*"]
+      attestors:
+      - entries:
+        - keyless:
+            subject: "https://github.com/nak-demo/pkg/.github/workflows/attest.yml@refs/heads/main"
+            issuer: "http://127.0.0.1:8100"
+            roots: |
+              -----BEGIN CERTIFICATE-----
+              MIICFjCCAb2gAwIBAgIUYONyRrM5pSawlFLRS94b/rrlIs0wCgYIKoZIzj0EAwIw
+              aDEMMAoGA1UEBhMDVVNBMQswCQYDVQQIEwJXQTERMA8GA1UEBxMIS2lya2xhbmQx
+              FTATBgNVBAkTDDc2NyA2dGggU3QgUzEOMAwGA1UEERMFOTgwMzMxETAPBgNVBAoT
+              CHNpZ3N0b3JlMB4XDTI2MTEyNTE4NDAwNFoXDTM2MTEyNTE4NDAwNFowaDEMMAoG
+              A1UEBhMDVVNBMQswCQYDVQQIEwJXQTERMA8GA1UEBxMIS2lya2xhbmQxFTATBgNV
+              BAkTDDc2NyA2dGggU3QgUzEOMAwGA1UEERMFOTgwMzMxETAPBgNVBAoTCHNpZ3N0
+              b3JlMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoHr32tSO+qQlLVFnL9/Z3OGm
+              AQo6x4xpGA2M+hZ0LHTqZFH6WQk3MlrY7G/f9YL/tTfSo/awLVsR0i5gCo18J6NF
+              MEMwDgYDVR0PAQH/BAQDAgEGMBIGA1UdEwEB/wQIMAYBAf8CAQEwHQYDVR0OBBYE
+              FL55h38BwMXo+OOu1Upp79o3pVahMAoGCCqGSM49BAMCA0cAMEQCIAPehJkTczaS
+              brh03Rs2xtmvVgxpls+dYugG03szZv2QAiBB+TRSUZFBvJb4+Fi+NGpB1pR7eOTg
+              rFTgRgshFWV99Q==
+              -----END CERTIFICATE-----
+            rekor: {url: "http://127.0.0.1:1", ignoreTlog: true}
+            ctlog: {ignoreSCT: true}
+            additionalExtensions:
+              "1.3.6.1.4.1.57264.1.17": "100001"

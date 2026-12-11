@@ -1,0 +1,7 @@
+Error from server: error when creating "STDIN": admission webhook "mutate.kyverno.svc-fail" denied the request: 
+
+resource Pod/nak-demo/c1-unsigned was blocked due to the following policies 
+
+c1:
+  check: 'failed to verify image 172.18.0.3:5000/pkg@sha256:bc8c9ab1faf3279a4d6c1707b74a5376ddd501475080c6a335058848f1ba2c1d:
+    .attestors[0].entries[0].keyless: no signatures found'

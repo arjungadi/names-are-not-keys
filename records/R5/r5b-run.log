@@ -1,0 +1,46 @@
+Script started on 2026-11-25 18:09:19+00:00 [COMMAND="bash r5b-run.sh" <not executed on terminal>]
+===== R5 PHASES =====
+2026-11-25T18:09:19Z
+Linux 7.0.0-1018-aws x86_64
+OpenTofu v1.12.5
+--- predictions hash (pre-registered) ---
+1c4a7922477ccd2e4647f0eb7caa45599def8a6a3492d5590ccd526ab6435ee8  /home/ubuntu/nak/R5/PREDICTIONS.md
+--- initial registry state ---
+{ "versions": { "1.0.0": { "key": "X" } } }
+--- provider zip hashes (baseline) ---
+sha256sum: '/home/nak/tofu-poc/registry/dist/*.zip': No such file or directory
+[18:09:19Z] start registry server (127.0.0.1:443)
+--- service discovery ---
+{"providers.v1": "/v1/providers/"}
+[18:09:22Z] PHASE 1 baseline init
+^@phase1 exit=0
+[18:09:22Z] PHASE 2 upgrade (registry now also serves 1.0.1 signed by Y)
+phase2 exit=0
+[18:09:22Z] PHASE 3 samecontent (restore baseline lock; 1.0.0 now signed by Y, identical content)
+re-signed SHA256SUMS_1.0.0 with Y (content unchanged)
+phase3 exit=0
+[18:09:23Z] PHASE 4 content-tamper (restore baseline lock; 1.0.0 tampered content, re-signed by Y)
+tampered zip sha256: 30fdc6586f0e71ec033d4ec5a8c7739a9101dfc5625a72df400c250c96361abd
+phase4 exit=1
+[18:09:23Z] stop registry server
+===== PHASE EXITS =====
+phase1 exit=0
+phase2 exit=0
+phase3 exit=1
+phase4 exit=1
+phase1 exit=0
+phase2 exit=0
+phase3 exit=0
+phase4 exit=1
+===== KEY-ID LINES (grep) =====
+- Installed registry.nak.local/nak-corp/demo v1.0.0 (signed, key ID A93E89C783D8D619)
+- Installed registry.nak.local/nak-corp/demo v1.0.1 (signed, key ID B91871A2DF559A9D)
+- Installed registry.nak.local/nak-corp/demo v1.0.0 (signed, key ID B91871A2DF559A9D)
+===== PHASE4 error (grep) =====
+Error: Failed to install provider
+Error while installing registry.nak.local/nak-corp/demo v1.0.0: the current
+checksums previously recorded in the dependency lock file; for more
+===== R5 PHASES DONE =====
+2026-11-25T18:09:23Z
+
+Script done on 2026-11-25 18:09:23+00:00 [COMMAND_EXIT_CODE="0"]

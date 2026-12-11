@@ -1,0 +1,151 @@
+{
+ "mutants": 29,
+ "killed": 29,
+ "results": [
+  {
+   "mutant": "der: accept trailing bytes",
+   "killed": true,
+   "first_failing_test": "tests/test_certificate.py::test_owner_id_encoding[\\x0c\\x041001\\x00-EXT_MALFORMED]"
+  },
+  {
+   "mutant": "der: accept non-minimal long form",
+   "killed": true,
+   "first_failing_test": "tests/test_certificate.py::test_owner_id_encoding[\\x0c\\x81\\x041001-EXT_MALFORMED]"
+  },
+  {
+   "mutant": "der: accept any tag",
+   "killed": true,
+   "first_failing_test": "tests/test_backend_glue.py::test_policy_load_branches"
+  },
+  {
+   "mutant": "R2: skip issuer comparison",
+   "killed": true,
+   "first_failing_test": "tests/test_certificate.py::test_issuer_v2_alone_decides[kw0]"
+  },
+  {
+   "mutant": "R2: skip .1.1 cross-check",
+   "killed": true,
+   "first_failing_test": "tests/test_certificate.py::test_issuer_v1_disagrees"
+  },
+  {
+   "mutant": "R3: skip workflow comparison",
+   "killed": true,
+   "first_failing_test": "tests/test_certificate.py::test_workflow_constraints[https://github.com/lab-org/pkg/.github/workflows/other.yml@refs/heads/main-WORKFLOW_MISMATCH]"
+  },
+  {
+   "mutant": "R3: skip ref comparison",
+   "killed": true,
+   "first_failing_test": "tests/test_certificate.py::test_workflow_constraints[https://github.com/lab-org/pkg/.github/workflows/release.yml@refs/heads/dev-REF_MISMATCH]"
+  },
+  {
+   "mutant": "R3: accept several SANs",
+   "killed": true,
+   "first_failing_test": "tests/test_certificate.py::test_multiple_or_non_uri_sans"
+  },
+  {
+   "mutant": "R5: skip repository pin",
+   "killed": true,
+   "first_failing_test": "tests/test_certificate.py::test_other_repo_same_owner"
+  },
+  {
+   "mutant": "R6: missing owner id passes",
+   "killed": true,
+   "first_failing_test": "tests/test_certificate.py::test_owner_uri_extension_is_not_a_substitute"
+  },
+  {
+   "mutant": "R6: no canonical check",
+   "killed": true,
+   "first_failing_test": "tests/test_certificate.py::test_owner_id_encoding[\\x0c\\x0501001-OWNER_ID_MALFORMED]"
+  },
+  {
+   "mutant": "R7: accept any owner",
+   "killed": true,
+   "first_failing_test": "tests/test_backend_glue.py::test_glue_policy_rejection_reported"
+  },
+  {
+   "mutant": "R9: accept if any accepted",
+   "killed": true,
+   "first_failing_test": "tests/test_property.py::test_set_semantics"
+  },
+  {
+   "mutant": "R9: empty set accepted",
+   "killed": true,
+   "first_failing_test": "tests/test_property.py::test_set_semantics"
+  },
+  {
+   "mutant": "H1: skip statement signature",
+   "killed": true,
+   "first_failing_test": "tests/test_handoff.py::test_tampered_statement"
+  },
+  {
+   "mutant": "H1: skip issuance check",
+   "killed": true,
+   "first_failing_test": "tests/test_backend_glue.py::test_anchor_with_same_subject_but_other_key"
+  },
+  {
+   "mutant": "H2: skip constraints on hand-off cert",
+   "killed": true,
+   "first_failing_test": "tests/test_handoff.py::test_signer_cert_from_other_issuer"
+  },
+  {
+   "mutant": "H2: hand-off from any owner",
+   "killed": true,
+   "first_failing_test": "tests/test_handoff.py::test_signed_by_successor_itself"
+  },
+  {
+   "mutant": "H3: allow duplicate keys",
+   "killed": true,
+   "first_failing_test": "tests/test_handoff.py::test_malformed_statement[{\"type\":\"owner-handover/v1\",\"issuer\":\"https://token.actions.githubusercontent.com\",\"name\":\"lab-org\",\"from_owner_id\":\"1001\",\"to_owner_id\":\"1003\",\"to_owner_id\":\"1002\",\"not_before\":\"2026-11-16T18:42:28Z\"}]"
+  },
+  {
+   "mutant": "H3: skip type check",
+   "killed": true,
+   "first_failing_test": "tests/test_handoff.py::test_malformed_statement[{\"type\":\"owner-handover/v2\",\"issuer\":\"https://token.actions.githubusercontent.com\",\"name\":\"lab-org\",\"from_owner_id\":\"1001\",\"to_owner_id\":\"1002\",\"not_before\":\"2026-11-16T18:42:28Z\"}]"
+  },
+  {
+   "mutant": "H4: skip issuer binding",
+   "killed": true,
+   "first_failing_test": "tests/test_handoff.py::test_wrong_issuer_in_statement"
+  },
+  {
+   "mutant": "H4: skip predecessor binding",
+   "killed": true,
+   "first_failing_test": "tests/test_handoff.py::test_wrong_predecessor_field"
+  },
+  {
+   "mutant": "H4: skip target binding",
+   "killed": true,
+   "first_failing_test": "tests/test_cli.py::test_lab_exit_codes"
+  },
+  {
+   "mutant": "H5a: skip back-dating check",
+   "killed": true,
+   "first_failing_test": "tests/test_handoff.py::test_backdated_statement"
+  },
+  {
+   "mutant": "H5b: skip effective-time check",
+   "killed": true,
+   "first_failing_test": "tests/test_handoff.py::test_successor_cert_before_handoff"
+  },
+  {
+   "mutant": "H5c: skip staleness bound",
+   "killed": true,
+   "first_failing_test": "tests/test_handoff.py::test_stale_handoff"
+  },
+  {
+   "mutant": "R10: skip artifact binding",
+   "killed": true,
+   "first_failing_test": "tests/test_backend_glue.py::test_glue_accept_and_binding"
+  },
+  {
+   "mutant": "R10: skip payload type",
+   "killed": true,
+   "first_failing_test": "tests/test_backend_glue.py::test_glue_accept_and_binding"
+  },
+  {
+   "mutant": "lab: skip artifact signature",
+   "killed": true,
+   "first_failing_test": "tests/test_backend_glue.py::test_anchor_with_same_subject_but_other_key"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+Run 1 (run1/) and run 2 (out/, run.log, session.script) use the same inputs, tools and harness code.
+Differences in run.sh between run 1 and run 2:
+1. pyasn1 0.6.x installed into the Python environment (listed in the nak-verify requirements file;
+   missing in run 1, which made nak-verify exit with ModuleNotFoundError on the e3-P case).
+2. gh: "--format json" added to every invocation (gh prints nothing on success without a terminal);
+   the cert-identity case now also passes --owner (gh requires --owner or --repo).
+3. cosign: "--type https://slsa.dev/provenance/v1" added (run 1 failed on predicate type, before any
+   identity check).
+4. slsa-verifier: one additional invocation with --builder-id set to the signing workflow.
+No input, artifact, bundle or trusted root changed between runs (see input hashes in both logs).

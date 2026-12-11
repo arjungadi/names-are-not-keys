@@ -1,0 +1,69 @@
+{
+ "meta": {
+  "generated_by": "scripts/partition_freed.py",
+  "source": "claimability_2026-08-01.jsonl (per-identity, not released)",
+  "population": "the 8,046 genuinely-freed identities (live == ABSENT); the 405 live false positives are excluded",
+  "oracle": "GitHub's own signup-endpoint response text"
+ },
+ "n_freed": 8046,
+ "classes": {
+  "REGISTRABLE": {
+   "n": 4401,
+   "pct": 54.7,
+   "oracle": "signup returns HTTP 200",
+   "means": "anyone can register this signing name today"
+  },
+  "TAKEN": {
+   "n": 3559,
+   "pct": 44.23,
+   "oracle": "422, 'Username NAME is not available.' + suggested alternatives",
+   "means": "some account holds the name; that account is not visible to an anonymous requester (suspended, or enterprise-managed)"
+  },
+  "RESERVED": {
+   "n": 77,
+   "pct": 0.96,
+   "oracle": "422, \"Username &#39;NAME&#39; is unavailable.\", no suggestions",
+   "means": "GitHub is withholding the name itself"
+  },
+  "NAME_POLICY": {
+   "n": 9,
+   "pct": 0.11,
+   "oracle": "422, \"Username &#39;NAME&#39; contains a reserved keyword.\"",
+   "means": "blocked by a lexical name policy, a mechanism distinct from reservation",
+   "all_contain_substring_github": true,
+   "names": "withheld (members of the freed population); every one contains the substring 'github'"
+  },
+  "UNCLASSIFIED": {
+   "n": 0
+  }
+ },
+ "sums_to_n": true,
+ "precedence_sensitivity": {
+  "n_rows_carrying_both_clauses": 2,
+  "note": "Resolving these to TAKEN instead of NAME_POLICY gives TAKEN 3561 / NAME_POLICY 7.  No other figure moves."
+ },
+ "withheld_by_github_total": {
+  "n": 86,
+  "pct": 1.07,
+  "note": "RESERVED + NAME_POLICY: the upper bound on names GitHub itself holds back."
+ },
+ "signup_msg_truncation": {
+  "max_stored_chars": 160,
+  "note": "signup_msg is stored truncated at 160 chars, so 31 TAKEN rows with long names lose the trailing 'are available.' clause.  This affects the suggestion signal only; the RESERVED discriminator (HTML-escaped quotes around the name, which appear at character 10) is never truncated."
+ },
+ "ground_truth_validation": {
+  "labelled_reservations": 36,
+  "labelled_account_held": 42,
+  "reserved_form_on_known_reservations": 35,
+  "reserved_form_on_known_account_held": 0,
+  "precision": 1.0,
+  "recall": 0.9722,
+  "misclassified": [
+   [
+    "system",
+    "Username <name> is not available. <three suggested names> are available."
+   ]
+  ],
+  "reading": "The escaped-quote RESERVED form fires on 35 of 36 known platform reservations and on 0 of 42 names known to be held by an account. The two mechanisms are separable from the response text alone."
+ }
+}

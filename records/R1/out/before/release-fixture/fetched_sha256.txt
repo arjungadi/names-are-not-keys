@@ -1,0 +1,1 @@
+fetched_sha256 SHA256_R1_P_A_ARTIFACT

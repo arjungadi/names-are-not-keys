@@ -1,0 +1,3 @@
+$ env NODE_PATH=$SCRATCHDIR/r2/js/node_modules node harness/js_verify.js inputs/trusted_root.json inputs/poc-B.bundle.jsonl https://github.com/fixture-name-poc/pkg/.github/workflows/attest.yml@refs/heads/main https://token.actions.githubusercontent.com
+ACCEPT
+exit=0

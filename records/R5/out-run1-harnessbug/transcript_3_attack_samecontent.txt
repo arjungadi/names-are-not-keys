@@ -1,0 +1,13 @@
+
+Initializing the backend...
+
+Initializing provider plugins...
+- Reusing previous version of registry.nak.local/nak-corp/demo from the dependency lock file
+- Installing registry.nak.local/nak-corp/demo v1.0.0...
+
+Error: Failed to install provider
+
+Error while installing registry.nak.local/nak-corp/demo v1.0.0: the provider
+is not signed with a valid signing key; please contact the provider author
+(authentication signature from unknown issuer)
+

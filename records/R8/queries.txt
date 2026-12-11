@@ -1,0 +1,17 @@
+# One GitHub code-search query per line (REST /search/code). Each is run as-is and, where the API caps results
+# at 1,000, again with each suffix in suffixes.txt appended, to partition the result set.
+"gh attestation verify" "--owner"
+"gh attestation verify" "--repo"
+"gh attestation verify" "-R"
+"gh attestation verify" "--signer-repo"
+"gh attestation verify" "--signer-workflow"
+"--certificate-identity" "token.actions.githubusercontent.com"
+"--certificate-identity-regexp" "github.com"
+"certificate-identity" "https://github.com/"
+"subjectRegExp" "https://github.com/"
+"ClusterImagePolicy" "https://github.com/"
+"verifyImages" "https://github.com/"
+"githubActions" "owner:"
+"matchOIDCIdentity" "https://github.com/"
+"--source-uri" "github.com/"
+"--cert-identity" "https://github.com/"

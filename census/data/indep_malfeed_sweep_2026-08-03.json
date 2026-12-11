@@ -1,0 +1,50 @@
+{
+ "run_date": "2026-08-03",
+ "instrument": "DataDog/malicious-software-packages-dataset name manifests (npm, PyPI)",
+ "source": "https://raw.githubusercontent.com/DataDog/malicious-software-packages-dataset/main/samples/{npm|pypi}/manifest.json",
+ "manifest_sha256": {
+  "pypi": "fdc563d54e6f63bb6077377ffb56f1c6a3dad779001d3720f43620fae6fa514c",
+  "npm": "3dfe4e291edf0c1e906d08e0c001c6f1233ebd16fe64627547892499b1998c8e"
+ },
+ "corpus_size": {
+  "PyPI": 1832,
+  "npm": 46706
+ },
+ "set_A_freed_identity_packages": {
+  "denominator": 3477,
+  "queried": 3476,
+  "skipped_ecosystem_unsupported": 1,
+  "hits_n": 3,
+  "hits_by_ecosystem": {
+   "npm": 3
+  },
+  "hits_distinct_signing_owners": 2
+ },
+ "set_B_rereg86_packages": {
+  "denominator": 325,
+  "queried": 325,
+  "skipped_ecosystem_unsupported": 0,
+  "hits_n": 0,
+  "hits_by_ecosystem": {},
+  "hits_distinct_signing_owners": 0
+ },
+ "set_C_downstream_dependents": {
+  "denominator": 1818,
+  "queried": 1818,
+  "skipped_ecosystem_unsupported": 0,
+  "hits_n": 0,
+  "hits_by_ecosystem": {},
+  "hits_distinct_signing_owners": 0
+ },
+ "set_CTL_positive_control": {
+  "denominator": 13,
+  "queried": 13,
+  "skipped_ecosystem_unsupported": 0,
+  "hits_n": 2,
+  "hits_by_ecosystem": {
+   "npm": 2
+  },
+  "hits_distinct_signing_owners": 1
+ },
+ "note_names_withheld": "Per-hit rows (package name + signing owner account) are third-party identifiers and are not released; the counts here are computed from them."
+}

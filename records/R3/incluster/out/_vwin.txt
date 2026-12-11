@@ -1,0 +1,6 @@
+WARNING: Skipping tlog verification is an insecure practice that lacks of transparency and auditability verification for the signature.
+
+Verification for 172.18.0.3:5000/pkg@sha256:30a397e5e7329ce631b824b3e916541c61535f4d3db5548440e52e17cd3dc5a7 --
+The following checks were performed on each of these signatures:
+  - The cosign claims were validated
+  - The code-signing certificate was verified using trusted certificate authority certificates

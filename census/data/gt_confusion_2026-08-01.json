@@ -1,0 +1,1144 @@
+{
+ "_release_note": "Release copy: per-record `name`, `signup_msg` (echoes the name), `web_loc` (enterprise redirect slug) and `enterprise` (enterprise organisation slug) removed; each record carries a GT-NNN index instead. Counts unchanged.",
+ "accuracy": 1.0,
+ "confusion": {
+  "FN": 0,
+  "FP": 0,
+  "TN": 78,
+  "TP": 31
+ },
+ "generated": "2026-08-01",
+ "n": 109,
+ "per_class": {
+  "CANARY_FREE": {
+   "correct": 30,
+   "misclassified": [],
+   "n": 30,
+   "truth": "FREE"
+  },
+  "FREED_BY_US": {
+   "correct": 1,
+   "misclassified": [],
+   "n": 1,
+   "truth": "FREE"
+  },
+  "GITHUB_RESERVED": {
+   "correct": 36,
+   "misclassified": [],
+   "n": 36,
+   "truth": "NOT_FREE"
+  },
+  "HELD_BY_US": {
+   "correct": 2,
+   "misclassified": [],
+   "n": 2,
+   "truth": "NOT_FREE"
+  },
+  "KNOWN_LIVE_EMU": {
+   "correct": 20,
+   "misclassified": [],
+   "n": 20,
+   "truth": "NOT_FREE"
+  },
+  "KNOWN_LIVE_PUBLIC": {
+   "correct": 20,
+   "misclassified": [],
+   "n": 20,
+   "truth": "NOT_FREE"
+  }
+ },
+ "precision": 1.0,
+ "recall": 1.0,
+ "records": [
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "HELD_BY_US",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-001",
+   "live": "LIVE",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 200
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "HELD_BY_US",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-002",
+   "live": "LIVE",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 200
+  },
+  {
+   "claimable": "AVAILABLE",
+   "gt_class": "FREED_BY_US",
+   "gt_truth": "FREE",
+   "id": "GT-003",
+   "live": "ABSENT",
+   "predicted": "FREE",
+   "signup": 200,
+   "web": 404
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "GITHUB_RESERVED",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-004",
+   "live": "ABSENT",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 404
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "GITHUB_RESERVED",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-005",
+   "live": "REDIRECT_OTHER",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 301
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "GITHUB_RESERVED",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-006",
+   "live": "REDIRECT_OTHER",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 301
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "GITHUB_RESERVED",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-007",
+   "live": "LIVE",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 200
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "GITHUB_RESERVED",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-008",
+   "live": "REDIRECT_OTHER",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 302
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "GITHUB_RESERVED",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-009",
+   "live": "LIVE",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 200
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "GITHUB_RESERVED",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-010",
+   "live": "LIVE",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 200
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "GITHUB_RESERVED",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-011",
+   "live": "ERR",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 403
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "GITHUB_RESERVED",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-012",
+   "live": "REDIRECT_OTHER",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 302
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "GITHUB_RESERVED",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-013",
+   "live": "LIVE",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 200
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "GITHUB_RESERVED",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-014",
+   "live": "LIVE",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 200
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "GITHUB_RESERVED",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-015",
+   "live": "LIVE",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 200
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "GITHUB_RESERVED",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-016",
+   "live": "LIVE",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 200
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "GITHUB_RESERVED",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-017",
+   "live": "ERR",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 400
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "GITHUB_RESERVED",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-018",
+   "live": "REDIRECT_OTHER",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 301
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "GITHUB_RESERVED",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-019",
+   "live": "LIVE",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 200
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "GITHUB_RESERVED",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-020",
+   "live": "LIVE",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 200
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "GITHUB_RESERVED",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-021",
+   "live": "LIVE",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 200
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "GITHUB_RESERVED",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-022",
+   "live": "REDIRECT_OTHER",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 302
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "GITHUB_RESERVED",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-023",
+   "live": "REDIRECT_OTHER",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 302
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "GITHUB_RESERVED",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-024",
+   "live": "ABSENT",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 404
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "GITHUB_RESERVED",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-025",
+   "live": "REDIRECT_OTHER",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 302
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "GITHUB_RESERVED",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-026",
+   "live": "ABSENT",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 404
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "GITHUB_RESERVED",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-027",
+   "live": "REDIRECT_OTHER",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 301
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "GITHUB_RESERVED",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-028",
+   "live": "REDIRECT_OTHER",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 301
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "GITHUB_RESERVED",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-029",
+   "live": "ABSENT",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 404
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "GITHUB_RESERVED",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-030",
+   "live": "ABSENT",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 404
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "GITHUB_RESERVED",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-031",
+   "live": "LIVE",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 200
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "GITHUB_RESERVED",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-032",
+   "live": "ABSENT",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 404
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "GITHUB_RESERVED",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-033",
+   "live": "REDIRECT_OTHER",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 302
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "GITHUB_RESERVED",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-034",
+   "live": "LIVE",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 200
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "GITHUB_RESERVED",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-035",
+   "live": "ABSENT",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 404
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "GITHUB_RESERVED",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-036",
+   "live": "ABSENT",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 404
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "GITHUB_RESERVED",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-037",
+   "live": "REDIRECT_OTHER",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 302
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "GITHUB_RESERVED",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-038",
+   "live": "REDIRECT_OTHER",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 302
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "GITHUB_RESERVED",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-039",
+   "live": "REDIRECT_OTHER",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 302
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "KNOWN_LIVE_PUBLIC",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-040",
+   "live": "LIVE",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 200
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "KNOWN_LIVE_PUBLIC",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-041",
+   "live": "LIVE",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 200
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "KNOWN_LIVE_PUBLIC",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-042",
+   "live": "LIVE",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 200
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "KNOWN_LIVE_PUBLIC",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-043",
+   "live": "LIVE",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 200
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "KNOWN_LIVE_PUBLIC",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-044",
+   "live": "LIVE",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 200
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "KNOWN_LIVE_PUBLIC",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-045",
+   "live": "LIVE",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 200
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "KNOWN_LIVE_PUBLIC",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-046",
+   "live": "LIVE",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 200
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "KNOWN_LIVE_PUBLIC",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-047",
+   "live": "LIVE",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 200
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "KNOWN_LIVE_PUBLIC",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-048",
+   "live": "LIVE",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 200
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "KNOWN_LIVE_PUBLIC",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-049",
+   "live": "LIVE",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 200
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "KNOWN_LIVE_PUBLIC",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-050",
+   "live": "LIVE",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 200
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "KNOWN_LIVE_PUBLIC",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-051",
+   "live": "LIVE",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 200
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "KNOWN_LIVE_PUBLIC",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-052",
+   "live": "LIVE",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 200
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "KNOWN_LIVE_PUBLIC",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-053",
+   "live": "LIVE",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 200
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "KNOWN_LIVE_PUBLIC",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-054",
+   "live": "LIVE",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 200
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "KNOWN_LIVE_PUBLIC",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-055",
+   "live": "LIVE",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 200
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "KNOWN_LIVE_PUBLIC",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-056",
+   "live": "LIVE",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 200
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "KNOWN_LIVE_PUBLIC",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-057",
+   "live": "LIVE",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 200
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "KNOWN_LIVE_PUBLIC",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-058",
+   "live": "LIVE",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 200
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "KNOWN_LIVE_PUBLIC",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-059",
+   "live": "LIVE",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 200
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "KNOWN_LIVE_EMU",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-060",
+   "live": "LIVE_EMU",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 302
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "KNOWN_LIVE_EMU",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-061",
+   "live": "LIVE_EMU",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 302
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "KNOWN_LIVE_EMU",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-062",
+   "live": "LIVE_EMU",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 302
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "KNOWN_LIVE_EMU",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-063",
+   "live": "LIVE_EMU",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 302
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "KNOWN_LIVE_EMU",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-064",
+   "live": "LIVE_EMU",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 302
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "KNOWN_LIVE_EMU",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-065",
+   "live": "LIVE_EMU",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 302
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "KNOWN_LIVE_EMU",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-066",
+   "live": "LIVE_EMU",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 302
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "KNOWN_LIVE_EMU",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-067",
+   "live": "LIVE_EMU",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 302
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "KNOWN_LIVE_EMU",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-068",
+   "live": "LIVE_EMU",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 302
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "KNOWN_LIVE_EMU",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-069",
+   "live": "LIVE_EMU",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 302
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "KNOWN_LIVE_EMU",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-070",
+   "live": "LIVE_EMU",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 302
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "KNOWN_LIVE_EMU",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-071",
+   "live": "LIVE_EMU",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 302
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "KNOWN_LIVE_EMU",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-072",
+   "live": "LIVE_EMU",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 302
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "KNOWN_LIVE_EMU",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-073",
+   "live": "LIVE_EMU",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 302
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "KNOWN_LIVE_EMU",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-074",
+   "live": "LIVE_EMU",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 302
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "KNOWN_LIVE_EMU",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-075",
+   "live": "LIVE_EMU",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 302
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "KNOWN_LIVE_EMU",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-076",
+   "live": "LIVE_EMU",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 302
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "KNOWN_LIVE_EMU",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-077",
+   "live": "LIVE_EMU",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 302
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "KNOWN_LIVE_EMU",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-078",
+   "live": "LIVE_EMU",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 302
+  },
+  {
+   "claimable": "NOT_AVAILABLE",
+   "gt_class": "KNOWN_LIVE_EMU",
+   "gt_truth": "NOT_FREE",
+   "id": "GT-079",
+   "live": "LIVE_EMU",
+   "predicted": "NOT_FREE",
+   "signup": 422,
+   "web": 302
+  },
+  {
+   "claimable": "AVAILABLE",
+   "gt_class": "CANARY_FREE",
+   "gt_truth": "FREE",
+   "id": "GT-080",
+   "live": "ABSENT",
+   "predicted": "FREE",
+   "signup": 200,
+   "web": 404
+  },
+  {
+   "claimable": "AVAILABLE",
+   "gt_class": "CANARY_FREE",
+   "gt_truth": "FREE",
+   "id": "GT-081",
+   "live": "ABSENT",
+   "predicted": "FREE",
+   "signup": 200,
+   "web": 404
+  },
+  {
+   "claimable": "AVAILABLE",
+   "gt_class": "CANARY_FREE",
+   "gt_truth": "FREE",
+   "id": "GT-082",
+   "live": "ABSENT",
+   "predicted": "FREE",
+   "signup": 200,
+   "web": 404
+  },
+  {
+   "claimable": "AVAILABLE",
+   "gt_class": "CANARY_FREE",
+   "gt_truth": "FREE",
+   "id": "GT-083",
+   "live": "ABSENT",
+   "predicted": "FREE",
+   "signup": 200,
+   "web": 404
+  },
+  {
+   "claimable": "AVAILABLE",
+   "gt_class": "CANARY_FREE",
+   "gt_truth": "FREE",
+   "id": "GT-084",
+   "live": "ABSENT",
+   "predicted": "FREE",
+   "signup": 200,
+   "web": 404
+  },
+  {
+   "claimable": "AVAILABLE",
+   "gt_class": "CANARY_FREE",
+   "gt_truth": "FREE",
+   "id": "GT-085",
+   "live": "ABSENT",
+   "predicted": "FREE",
+   "signup": 200,
+   "web": 404
+  },
+  {
+   "claimable": "AVAILABLE",
+   "gt_class": "CANARY_FREE",
+   "gt_truth": "FREE",
+   "id": "GT-086",
+   "live": "ABSENT",
+   "predicted": "FREE",
+   "signup": 200,
+   "web": 404
+  },
+  {
+   "claimable": "AVAILABLE",
+   "gt_class": "CANARY_FREE",
+   "gt_truth": "FREE",
+   "id": "GT-087",
+   "live": "ABSENT",
+   "predicted": "FREE",
+   "signup": 200,
+   "web": 404
+  },
+  {
+   "claimable": "AVAILABLE",
+   "gt_class": "CANARY_FREE",
+   "gt_truth": "FREE",
+   "id": "GT-088",
+   "live": "ABSENT",
+   "predicted": "FREE",
+   "signup": 200,
+   "web": 404
+  },
+  {
+   "claimable": "AVAILABLE",
+   "gt_class": "CANARY_FREE",
+   "gt_truth": "FREE",
+   "id": "GT-089",
+   "live": "ABSENT",
+   "predicted": "FREE",
+   "signup": 200,
+   "web": 404
+  },
+  {
+   "claimable": "AVAILABLE",
+   "gt_class": "CANARY_FREE",
+   "gt_truth": "FREE",
+   "id": "GT-090",
+   "live": "ABSENT",
+   "predicted": "FREE",
+   "signup": 200,
+   "web": 404
+  },
+  {
+   "claimable": "AVAILABLE",
+   "gt_class": "CANARY_FREE",
+   "gt_truth": "FREE",
+   "id": "GT-091",
+   "live": "ABSENT",
+   "predicted": "FREE",
+   "signup": 200,
+   "web": 404
+  },
+  {
+   "claimable": "AVAILABLE",
+   "gt_class": "CANARY_FREE",
+   "gt_truth": "FREE",
+   "id": "GT-092",
+   "live": "ABSENT",
+   "predicted": "FREE",
+   "signup": 200,
+   "web": 404
+  },
+  {
+   "claimable": "AVAILABLE",
+   "gt_class": "CANARY_FREE",
+   "gt_truth": "FREE",
+   "id": "GT-093",
+   "live": "ABSENT",
+   "predicted": "FREE",
+   "signup": 200,
+   "web": 404
+  },
+  {
+   "claimable": "AVAILABLE",
+   "gt_class": "CANARY_FREE",
+   "gt_truth": "FREE",
+   "id": "GT-094",
+   "live": "ABSENT",
+   "predicted": "FREE",
+   "signup": 200,
+   "web": 404
+  },
+  {
+   "claimable": "AVAILABLE",
+   "gt_class": "CANARY_FREE",
+   "gt_truth": "FREE",
+   "id": "GT-095",
+   "live": "ABSENT",
+   "predicted": "FREE",
+   "signup": 200,
+   "web": 404
+  },
+  {
+   "claimable": "AVAILABLE",
+   "gt_class": "CANARY_FREE",
+   "gt_truth": "FREE",
+   "id": "GT-096",
+   "live": "ABSENT",
+   "predicted": "FREE",
+   "signup": 200,
+   "web": 404
+  },
+  {
+   "claimable": "AVAILABLE",
+   "gt_class": "CANARY_FREE",
+   "gt_truth": "FREE",
+   "id": "GT-097",
+   "live": "ABSENT",
+   "predicted": "FREE",
+   "signup": 200,
+   "web": 404
+  },
+  {
+   "claimable": "AVAILABLE",
+   "gt_class": "CANARY_FREE",
+   "gt_truth": "FREE",
+   "id": "GT-098",
+   "live": "ABSENT",
+   "predicted": "FREE",
+   "signup": 200,
+   "web": 404
+  },
+  {
+   "claimable": "AVAILABLE",
+   "gt_class": "CANARY_FREE",
+   "gt_truth": "FREE",
+   "id": "GT-099",
+   "live": "ABSENT",
+   "predicted": "FREE",
+   "signup": 200,
+   "web": 404
+  },
+  {
+   "claimable": "AVAILABLE",
+   "gt_class": "CANARY_FREE",
+   "gt_truth": "FREE",
+   "id": "GT-100",
+   "live": "ABSENT",
+   "predicted": "FREE",
+   "signup": 200,
+   "web": 404
+  },
+  {
+   "claimable": "AVAILABLE",
+   "gt_class": "CANARY_FREE",
+   "gt_truth": "FREE",
+   "id": "GT-101",
+   "live": "ABSENT",
+   "predicted": "FREE",
+   "signup": 200,
+   "web": 404
+  },
+  {
+   "claimable": "AVAILABLE",
+   "gt_class": "CANARY_FREE",
+   "gt_truth": "FREE",
+   "id": "GT-102",
+   "live": "ABSENT",
+   "predicted": "FREE",
+   "signup": 200,
+   "web": 404
+  },
+  {
+   "claimable": "AVAILABLE",
+   "gt_class": "CANARY_FREE",
+   "gt_truth": "FREE",
+   "id": "GT-103",
+   "live": "ABSENT",
+   "predicted": "FREE",
+   "signup": 200,
+   "web": 404
+  },
+  {
+   "claimable": "AVAILABLE",
+   "gt_class": "CANARY_FREE",
+   "gt_truth": "FREE",
+   "id": "GT-104",
+   "live": "ABSENT",
+   "predicted": "FREE",
+   "signup": 200,
+   "web": 404
+  },
+  {
+   "claimable": "AVAILABLE",
+   "gt_class": "CANARY_FREE",
+   "gt_truth": "FREE",
+   "id": "GT-105",
+   "live": "ABSENT",
+   "predicted": "FREE",
+   "signup": 200,
+   "web": 404
+  },
+  {
+   "claimable": "AVAILABLE",
+   "gt_class": "CANARY_FREE",
+   "gt_truth": "FREE",
+   "id": "GT-106",
+   "live": "ABSENT",
+   "predicted": "FREE",
+   "signup": 200,
+   "web": 404
+  },
+  {
+   "claimable": "AVAILABLE",
+   "gt_class": "CANARY_FREE",
+   "gt_truth": "FREE",
+   "id": "GT-107",
+   "live": "ABSENT",
+   "predicted": "FREE",
+   "signup": 200,
+   "web": 404
+  },
+  {
+   "claimable": "AVAILABLE",
+   "gt_class": "CANARY_FREE",
+   "gt_truth": "FREE",
+   "id": "GT-108",
+   "live": "ABSENT",
+   "predicted": "FREE",
+   "signup": 200,
+   "web": 404
+  },
+  {
+   "claimable": "AVAILABLE",
+   "gt_class": "CANARY_FREE",
+   "gt_truth": "FREE",
+   "id": "GT-109",
+   "live": "ABSENT",
+   "predicted": "FREE",
+   "signup": 200,
+   "web": 404
+  }
+ ]
+}

@@ -1,0 +1,104 @@
+{
+ "schema": "nak/false_reject_cost_summary/1",
+ "corpus": {
+  "source": "data/timeline.csv (de-confounded: Fulcio .1.16 owner == SAN owner)",
+  "self_signing_handles": 208432,
+  "self_signed_attestations": 310211902,
+  "window_first": "2024-01-09 22:53:56",
+  "window_last": "2026-07-30 19:26:07",
+  "window_days": 932,
+  "window_years": 2.552
+ },
+ "q1_population_at_risk": {
+  "realized_handles": 86,
+  "realized_handovers": 91,
+  "realized_successor_attestations": 1413225,
+  "realized_handle_pct": 0.04126,
+  "realized_attestation_pct": 0.45557,
+  "latent_handles": 640,
+  "latent_attestations_already_on_those_handles": 79664,
+  "latent_handle_pct": 0.30705
+ },
+ "q2_hand_labels": {
+  "sample_source": "silent_handover.csv",
+  "sample_n": 60,
+  "sample_population": 640,
+  "counts": {
+   "INDETERMINATE": 35,
+   "SAME_ENTITY": 24,
+   "DIFFERENT_PARTY": 1
+  },
+  "rates": {
+   "INDETERMINATE": {
+    "k_": 35,
+    "n": 60,
+    "p": 0.5833,
+    "wilson95": [
+     0.4573,
+     0.6994
+    ],
+    "extrapolated_to_640": [
+     292,
+     448
+    ]
+   },
+   "SAME_ENTITY": {
+    "k_": 24,
+    "n": 60,
+    "p": 0.4,
+    "wilson95": [
+     0.2857,
+     0.5263
+    ],
+    "extrapolated_to_640": [
+     182,
+     337
+    ]
+   },
+   "DIFFERENT_PARTY": {
+    "k_": 1,
+    "n": 60,
+    "p": 0.0167,
+    "wilson95": [
+     0.0029,
+     0.0886
+    ],
+    "extrapolated_to_640": [
+     1,
+     57
+    ]
+   },
+   "PUBLIC_HANDOVER_NOTICE": {
+    "k_": 11,
+    "n": 60,
+    "p": 0.1833,
+    "wilson95": [
+     0.1056,
+     0.2992
+    ],
+    "extrapolated_to_640": [
+     67,
+     192
+    ]
+   }
+  },
+  "transportability": "ZERO overlap: the 60 hand-labelled cases are all drawn from the 640 LATENT handovers, which are disjoint from the 86 REALIZED ones by construction (silent_handover requires the current holder never self-signed). The labelled rates describe the latent population only."
+ },
+ "q3_who_the_false_rejects_are": {
+  "brandcluster_handovers": 12,
+  "brandcluster_successor_attestations": 1377476,
+  "brandcluster_share_of_all_false_rejected_attestations_pct": 97.47,
+  "non_brandcluster_successor_attestations": 35749,
+  "non_brandcluster_attestation_pct": 0.011524,
+  "note": "brand-cluster handle strings are not released (false_reject_cost.json)."
+ },
+ "q4_rotation_demand": {
+  "rotation_events_realized_plus_latent": 731,
+  "distinct_handles": 725,
+  "rotations_per_1000_pinned_owners_per_year": 1.374,
+  "auto_verifiable_share_pct": [
+   10.56,
+   29.92
+  ]
+ }
+}

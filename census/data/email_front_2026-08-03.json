@@ -1,0 +1,101 @@
+{
+ "meta": {
+  "generated_by": "scripts/email_front.py",
+  "date": "2026-08-03",
+  "census_snapshot": "public Rekor via BigQuery, 2026-07-30 (data/email_domains.csv, sql/exp_domains_full.sql)",
+  "psl": "public_suffix_list_2026-08-03.dat",
+  "rdap_bootstrap_publication": "2026-07-23T02:00:03Z",
+  "method": "DNS NS (dig) + authoritative-registry RDAP (IANA bootstrap) + port-43 WHOIS. 'available' requires NXDOMAIN AND a positive registry-side not-found. Read-only; nothing was registered.",
+  "basis": "CENSUS of the ordinary-DNS tail - every registrable name was probed, so no sampling error and no confidence interval."
+ },
+ "corpus": {
+  "email_front_attestations": 152583354,
+  "rekor_log_entries": 2311741982,
+  "email_front_pct_of_whole_log": 6.6004,
+  "distinct_email_domains": 2648,
+  "distinct_signer_addresses": 7599,
+  "denominator_warning": "The e-mail front and the GitHub-Actions front (311,581,466) are DISJOINT. Never divide one by the other. Shares of 'the log' use the 2,311,741,982-entry whole-log denominator; shares of 'the e-mail front' use 152,583,354 and say so in the key name."
+ },
+ "populations": {
+  "cloud_gsa": {
+   "domains": 273,
+   "attestations": 151673299,
+   "signers": 581
+  },
+  "ordinary": {
+   "domains": 2341,
+   "attestations": 907279,
+   "signers": 6966
+  },
+  "provider_tenant": {
+   "domains": 20,
+   "attestations": 77,
+   "signers": 21
+  },
+  "reserved": {
+   "domains": 14,
+   "attestations": 2699,
+   "signers": 31
+  }
+ },
+ "populations_pct_of_attestations": {
+  "cloud_gsa": 99.4036,
+  "ordinary": 0.5946,
+  "provider_tenant": 0.0001,
+  "reserved": 0.0018
+ },
+ "ordinary_detail": {
+  "observed_domains": 2341,
+  "observed_is_itself_a_public_suffix": {
+   "domains": 1,
+   "attestations": 3,
+   "signers": 1
+  },
+  "distinct_registrable_names": 2315,
+  "probed": 2315,
+  "single_signer_observed_domains": 2063,
+  "attestations_pct_of_email_front": 0.5946,
+  "attestations_pct_of_whole_log": 0.03925
+ },
+ "reregistrability": {
+  "available": {
+   "domains": 9,
+   "attestations": 149,
+   "signers": 13
+  },
+  "registered": {
+   "domains": 2302,
+   "attestations": 907113,
+   "signers": 6948
+  },
+  "undetermined": {
+   "domains": 4,
+   "attestations": 14,
+   "signers": 4
+  },
+  "available_rate_pct_of_probed": 0.3888,
+  "available_attestations_pct_of_email_front": 9.8e-05,
+  "available_attestations_pct_of_whole_log": 6.45e-06
+ },
+ "available_evidence_breakdown": {
+  "rdap_404+nxdomain": 8,
+  "whois_notfound+nxdomain": 1
+ },
+ "registry_expiry": {
+  "registered_probed": 2302,
+  "with_rdap_expiry_date": 1616,
+  "coverage_pct_of_registered": 70.2,
+  "no_rdap_service": 612,
+  "expiry_already_past": {
+   "domains": 3,
+   "attestations": 18674
+  },
+  "expiry_within_90_days": {
+   "horizon": "2026-10-31",
+   "domains": 204,
+   "attestations": 12457
+  },
+  "note": "An expiry date in the past means the registry record has not yet been purged (auto-renew grace / redemption). Such a name is NOT re-registrable today and is NOT counted as available; it is reported only as the near-term flow into the available set."
+ },
+ "note_names_withheld": "Per-domain verdicts and the available list name third parties and are not released (email_front_detail_2026-08-03.json)."
+}

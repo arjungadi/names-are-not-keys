@@ -1,0 +1,93 @@
+== start 2026-11-16T18:36:54Z host Darwin 24.4.0 x86_64
+== tool versions
+gh version 2.104.0 (2026-11-12)
+GitVersion:    v3.1.4
+GitVersion:    2.7.1
+sigstore-python 4.5.1
+@sigstore/verify 4.1.3
+require github.com/sigstore/sigstore-go v1.4.0
+== tool hashes
+5c8fd50bd8371289df00142e3638860b540d26c0ca228fb43da6c01146d5fd08  tools/gh_2.104.0_macOS_amd64/bin/gh
+9d1e4abe2b6be279ed0d2ff706fde1ccd738747c834e3e6d44039c238867334f  $HOME/bin/cosign
+4baf25415727821f847a38bccedc86c3e5b17cbfc2eb534cd554feb6c856d6f1  tools/slsa-verifier-darwin-amd64
+69bb19f81a301c109251c63eaa673f8f8160388347bccf3c8814da08d61e4e04  $SCRATCHDIR/r2/go/go_verify
+== input hashes
+SHA256_E3_P_ARTIFACT  inputs/e3-P.artifact.bin
+409379706b8b933106917a404427b2bf28b60eedefb3539b7cc73beb657a6ca4  inputs/e3-P.bundle.jsonl
+SHA256_E3_S_ARTIFACT  inputs/e3-S.artifact.bin
+748d3653384463fb7eb30923fe9632d4947adbbe389ea0890a39700e09dd42fc  inputs/e3-S.bundle.jsonl
+e9f59f97d5c1cf762bd1beac560c4d048bf4c1e13f73065a353c065d03dd827f  inputs/poc-A.bundle.jsonl
+SHA256_POC_B_ARTIFACT  inputs/poc-B.artifact.bin
+f57fcc2850e0263bbdff2eb605ca2acefe70137f4ca9010275402f0a6e86f404  inputs/poc-B.bundle.jsonl
+6494e21ea73fa7ee769f85f57d5a3e6a08725eae1e38c755fc3517c9e6bc0b66  inputs/trusted_root.json
+3c2cc7f357dc064ec527fdcd78da6e9245c21a381e1abaa0f2b62b186bcac1a1  inputs/trusted_root.jsonl
+aa7e22a344957f1589fa558172e90a3fdc8ee9523a13c39763cc5871088b9970  harness/cases.py
+ee8160ba451d8f6651c513634b64dd1e944cb03719987420dad9baaf84cd413f  harness/py_verify.py
+55b581410d0fdfb022563a61cf1415b59550b1e3622324224f4fac5e795205f5  harness/js_verify.js
+9d8ee68a6c3aa6c0641fed3dee5393f903f26364fd9ee1081d83a7a402c6d8ef  harness/go_verify/main.go
+== case poc-B  logIndex=LOGINDEX_POC_B  .1.17=S_OWNER_ID_POC  predecessor-pin=P_OWNER_ID_POC
+poc-B.gh.owner                                                 exit=0  
+poc-B.gh.repo                                                  exit=0  
+poc-B.gh.cert-identity                                         exit=1  
+poc-B.cosign.identity                                          exit=1  Error: invalid predicate type, expected custom got https://slsa.de
+poc-B.cosign.identity-regexp-owner                             exit=1  Error: invalid predicate type, expected custom got https://slsa.de
+poc-B.slsa-verifier                                            exit=1  
+poc-B.nak-verify.pred-id                                       exit=2  
+poc-B.sigstore-python.name                                     exit=0  ACCEPT
+poc-B.sigstore-python.name+pred-id                             exit=1  REJECT
+poc-B.sigstore-python.name+own-id                              exit=0  ACCEPT
+poc-B.sigstore-go.name                                         exit=0  ACCEPT
+poc-B.sigstore-go.name+pred-id                                 exit=1  REJECT
+poc-B.sigstore-go.name+own-id                                  exit=0  ACCEPT
+poc-B.sigstore-js.name                                         exit=0  ACCEPT
+poc-B.sigstore-js.name+pred-id-der                             exit=1  REJECT
+poc-B.sigstore-js.name+own-id-der                              exit=0  ACCEPT
+== case e3-S  logIndex=LOGINDEX_E3_S  .1.17=S_OWNER_ID_E3  predecessor-pin=P_OWNER_ID_E3
+e3-S.gh.owner                                                  exit=0  
+e3-S.gh.repo                                                   exit=0  
+e3-S.gh.cert-identity                                          exit=1  
+e3-S.cosign.identity                                           exit=1  Error: invalid predicate type, expected custom got https://slsa.de
+e3-S.cosign.identity-regexp-owner                              exit=1  Error: invalid predicate type, expected custom got https://slsa.de
+e3-S.slsa-verifier                                             exit=1  
+e3-S.nak-verify.pred-id                                        exit=2  
+e3-S.sigstore-python.name                                      exit=0  ACCEPT
+e3-S.sigstore-python.name+pred-id                              exit=1  REJECT
+e3-S.sigstore-python.name+own-id                               exit=0  ACCEPT
+e3-S.sigstore-go.name                                          exit=0  ACCEPT
+e3-S.sigstore-go.name+pred-id                                  exit=1  REJECT
+e3-S.sigstore-go.name+own-id                                   exit=0  ACCEPT
+e3-S.sigstore-js.name                                          exit=0  ACCEPT
+e3-S.sigstore-js.name+pred-id-der                              exit=1  REJECT
+e3-S.sigstore-js.name+own-id-der                               exit=0  ACCEPT
+== case e3-P  logIndex=LOGINDEX_E3_P  .1.17=P_OWNER_ID_E3  predecessor-pin=P_OWNER_ID_E3
+e3-P.gh.owner                                                  exit=0  
+e3-P.gh.repo                                                   exit=0  
+e3-P.gh.cert-identity                                          exit=1  
+e3-P.cosign.identity                                           exit=1  Error: invalid predicate type, expected custom got https://slsa.de
+e3-P.cosign.identity-regexp-owner                              exit=1  Error: invalid predicate type, expected custom got https://slsa.de
+e3-P.slsa-verifier                                             exit=1  
+e3-P.nak-verify.pred-id                                        exit=1  
+e3-P.sigstore-python.name                                      exit=0  ACCEPT
+e3-P.sigstore-python.name+pred-id                              exit=0  ACCEPT
+e3-P.sigstore-python.name+own-id                               exit=0  ACCEPT
+e3-P.sigstore-go.name                                          exit=0  ACCEPT
+e3-P.sigstore-go.name+pred-id                                  exit=0  ACCEPT
+e3-P.sigstore-go.name+own-id                                   exit=0  ACCEPT
+e3-P.sigstore-js.name                                          exit=0  ACCEPT
+e3-P.sigstore-js.name+pred-id-der                              exit=0  ACCEPT
+e3-P.sigstore-js.name+own-id-der                               exit=0  ACCEPT
+== case poc-A  logIndex=LOGINDEX_POC_A  .1.17=P_OWNER_ID_POC  predecessor-pin=P_OWNER_ID_POC
+poc-A.sigstore-python.name                                     exit=0  ACCEPT
+poc-A.sigstore-python.name+pred-id                             exit=0  ACCEPT
+poc-A.sigstore-python.name+own-id                              exit=0  ACCEPT
+poc-A.sigstore-go.name                                         exit=0  ACCEPT
+poc-A.sigstore-go.name+pred-id                                 exit=0  ACCEPT
+poc-A.sigstore-go.name+own-id                                  exit=0  ACCEPT
+poc-A.sigstore-js.name                                         exit=0  ACCEPT
+poc-A.sigstore-js.name+pred-id-der                             exit=0  ACCEPT
+poc-A.sigstore-js.name+own-id-der                              exit=0  ACCEPT
+== flag inventory
+0
+gh: no owner-id/repository-id flag
+cosign: no owner-id/repository-id flag
+== end 2026-11-16T18:37:23Z

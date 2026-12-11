@@ -1,0 +1,9 @@
+### G2
+$ /home/ubuntu/nak/venv/bin/python inputs/ownerid_gate.py inputs/cert_B.pem
+cert=inputs/cert_B.pem
+  name-pin (SAN+issuer) match : True   (what policy-controller/Kyverno check)
+  presented .1.17 owner-id    : S_OWNER_ID_POC
+  trusted   .1.17 owner-id    : P_OWNER_ID_POC
+  owner-id continuity         : False
+  VERDICT                     : REJECT
+exit=1

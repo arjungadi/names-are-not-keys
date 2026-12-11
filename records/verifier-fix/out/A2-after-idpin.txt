@@ -1,0 +1,5 @@
+$ python3 nak_idpin.py bundle ../../../the pinned public Sigstore trust root ../E3-MIN/evidence/after/sha256:SHA256_E3_S_ARTIFACT.jsonl https://token.actions.githubusercontent.com P_OWNER_ID_E3
+crypto checklist: PASS (fulcio-chain, sct, rekor-inclusion+checkpoint, cert-validity-window, dsse)
+observed .1.17 = S_OWNER_ID_E3   pinned = P_OWNER_ID_E3
+VERDICT: REJECT (owner id S_OWNER_ID_E3 != pinned P_OWNER_ID_E3, no hand-off (identity rebinding))
+exit=1

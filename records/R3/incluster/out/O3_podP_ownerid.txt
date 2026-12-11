@@ -1,0 +1,7 @@
+Error from server: error when creating "STDIN": admission webhook "mutate.kyverno.svc-fail" denied the request: 
+
+resource Pod/nak-demo/p-ownerid was blocked due to the following policies 
+
+nak-ownerid:
+  check: 'failed to verify image 172.18.0.3:5000/pkg@sha256:30a397e5e7329ce631b824b3e916541c61535f4d3db5548440e52e17cd3dc5a7:
+    .attestors[0].entries[0].keyless: invalid certificate extension 1.3.6.1.4.1.57264.1.17'

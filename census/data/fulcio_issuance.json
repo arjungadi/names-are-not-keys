@@ -1,0 +1,23 @@
+{
+  "schema": "nak/fulcio_issuance/1",
+  "description": "Fulcio certificate issuance by calendar quarter from the public Rekor transparency log (bigquery-public-data.rekor.Identities, counted by NotBefore). These are the accretion figures reported in Section 6.5 of the paper.",
+  "source_query": "sql/fulcio_issuance_by_quarter.sql",
+  "source_dataset": "bigquery-public-data.rekor.Identities (same public dataset as the census, sql/census.sql)",
+  "provenance": "Computed against the public Rekor dataset with sql/fulcio_issuance_by_quarter.sql. Complete-quarter counts are stored rounded to 0.1M as the paper reports them; re-run the query for the exact per-quarter counts.",
+  "unit_note": "complete_quarters_millions are in millions of certificates, rounded to 0.1M as reported; partial_quarter.fulcio_certificates is an exact integer count.",
+  "complete_quarters_millions": {
+    "2025-Q3": 306.3,
+    "2025-Q4": 200.6,
+    "2026-Q1": 402.0,
+    "2026-Q2": 797.0
+  },
+  "partial_quarter": {
+    "label": "2026-Q3 (partial)",
+    "range": "2026-07-01..2026-08-03",
+    "fulcio_certificates": 290358478
+  },
+  "notes": [
+    "Issuance roughly doubled in each of the last two complete quarters (402.0M then 797.0M); 2025-Q3 (306.3M) was higher than 2025-Q4 (200.6M), so this is not a clean monotonic doubling.",
+    "These are TOTAL Fulcio issuance across all SANs, a superset of the 311,581,466 GitHub-workflow attestations the census enumerates."
+  ]
+}

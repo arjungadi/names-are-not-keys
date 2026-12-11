@@ -1,0 +1,1 @@
+san_extension_der_sha256 SANDER_SHA256_R1_A

@@ -1,0 +1,5 @@
+$ tools/slsa-verifier-darwin-amd64 verify-artifact inputs/poc-B.artifact.bin --provenance-path inputs/poc-B.bundle.jsonl --source-uri github.com/fixture-name-poc/pkg
+Verifying artifact inputs/poc-B.artifact.bin: FAILED: untrusted reusable workflow: https://github.com/fixture-name-poc/pkg/.github/workflows/attest.yml with builderID provided: false
+
+FAILED: SLSA verification failed: untrusted reusable workflow: https://github.com/fixture-name-poc/pkg/.github/workflows/attest.yml with builderID provided: false
+exit=1

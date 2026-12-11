@@ -1,0 +1,63 @@
+Script started on 2026-11-25 19:07:26+00:00 [COMMAND="bash r2lin-run.sh" <not executed on terminal>]
+===== R2-linux verifier matrix (offline) =====
+2026-11-25T19:07:26Z
+Linux 7.0.0-1018-aws x86_64
+== tool versions
+gh version 2.104.0 (2026-11-12)
+GitVersion:    v3.1.4
+GitVersion:    2.7.1
+sigstore-python 4.5.1
+== tool hashes
+fca7ac8a8386e3ad65c9a96a96cbf272d1dcc4f76de174dae91d54e50729e240  /home/ubuntu/nak/bin/gh
+424e2c97d0b45fd7a6b608a87f090f35633f4c23ece5f092d48bba11aaf4bbfa  /home/ubuntu/nak/bin/cosign
+946dbec729094195e88ef78e1734324a27869f03e2c6bd2f61cbc06bd5350339  /home/ubuntu/nak/bin/slsa-verifier
+== input hashes
+SHA256_E3_P_ARTIFACT  inputs/e3-P.artifact.bin
+409379706b8b933106917a404427b2bf28b60eedefb3539b7cc73beb657a6ca4  inputs/e3-P.bundle.jsonl
+SHA256_E3_S_ARTIFACT  inputs/e3-S.artifact.bin
+748d3653384463fb7eb30923fe9632d4947adbbe389ea0890a39700e09dd42fc  inputs/e3-S.bundle.jsonl
+e9f59f97d5c1cf762bd1beac560c4d048bf4c1e13f73065a353c065d03dd827f  inputs/poc-A.bundle.jsonl
+SHA256_POC_B_ARTIFACT  inputs/poc-B.artifact.bin
+f57fcc2850e0263bbdff2eb605ca2acefe70137f4ca9010275402f0a6e86f404  inputs/poc-B.bundle.jsonl
+6494e21ea73fa7ee769f85f57d5a3e6a08725eae1e38c755fc3517c9e6bc0b66  inputs/trusted_root.json
+3c2cc7f357dc064ec527fdcd78da6e9245c21a381e1abaa0f2b62b186bcac1a1  inputs/trusted_root.jsonl
+c55af500fc0cce9b34f5018c4a71badcd975ce447c41acadecb749bd6a33b061  nak-verify.py
+aa7e22a344957f1589fa558172e90a3fdc8ee9523a13c39763cc5871088b9970  harness/cases.py
+ee8160ba451d8f6651c513634b64dd1e944cb03719987420dad9baaf84cd413f  harness/py_verify.py
+== case poc-B  .1.17(own)=S_OWNER_ID_POC  predecessor-pin=P_OWNER_ID_POC  SAN=https://github.com/fixture-name-poc/pkg/.github/workflows/attest.yml@refs/heads/main
+poc-B.gh.owner-namepin                                 exit=0 [exit=0]
+poc-B.gh.cert-identity-namepin                         exit=0 [exit=0]
+poc-B.cosign.identity-namepin                          Verified OK [exit=0]
+poc-B.slsa.source-namepin                              exit=1 [exit=1]
+poc-B.nak-verify.pred-id                               "verdict": "REJECT" [exit=2]
+poc-B.nak-verify.own-id                                "verdict": "ACCEPT" [exit=0]
+poc-B.sigstore-python.namepin                          ACCEPT [exit=0]
+poc-B.sigstore-python.pred-id                          REJECT [exit=1]
+== case e3-S  .1.17(own)=S_OWNER_ID_E3  predecessor-pin=P_OWNER_ID_E3  SAN=https://github.com/fixture-name-e3/release-fixture/.github/workflows/release.yml@refs/heads/main
+e3-S.gh.owner-namepin                                  exit=0 [exit=0]
+e3-S.gh.cert-identity-namepin                          exit=0 [exit=0]
+e3-S.cosign.identity-namepin                           Verified OK [exit=0]
+e3-S.slsa.source-namepin                               exit=1 [exit=1]
+e3-S.nak-verify.pred-id                                "verdict": "REJECT" [exit=2]
+e3-S.nak-verify.own-id                                 "verdict": "ACCEPT" [exit=0]
+e3-S.sigstore-python.namepin                           ACCEPT [exit=0]
+e3-S.sigstore-python.pred-id                           REJECT [exit=1]
+== case e3-P  .1.17(own)=P_OWNER_ID_E3  predecessor-pin=P_OWNER_ID_E3  SAN=https://github.com/fixture-name-e3/release-fixture/.github/workflows/release.yml@refs/heads/main
+e3-P.gh.owner-namepin                                  exit=0 [exit=0]
+e3-P.gh.cert-identity-namepin                          exit=0 [exit=0]
+e3-P.cosign.identity-namepin                           Verified OK [exit=0]
+e3-P.slsa.source-namepin                               exit=1 [exit=1]
+e3-P.nak-verify.pred-id                                "verdict": "ACCEPT" [exit=0]
+e3-P.nak-verify.own-id                                 "verdict": "ACCEPT" [exit=0]
+e3-P.sigstore-python.namepin                           ACCEPT [exit=0]
+e3-P.sigstore-python.pred-id                           ACCEPT [exit=0]
+== case poc-A  .1.17(own)=P_OWNER_ID_POC  predecessor-pin=P_OWNER_ID_POC  SAN=https://github.com/fixture-name-poc/pkg/.github/workflows/attest.yml@refs/heads/main
+poc-A.sigstore-python.namepin                          REJECT [exit=1]
+poc-A.sigstore-python.pred-id                          REJECT [exit=1]
+== flag inventory: can gh/cosign pin the owner-id? ==
+gh: NO owner-id/repository-id flag
+cosign: NO owner-id/repository-id flag
+===== R2-linux DONE =====
+2026-11-25T19:07:38Z
+
+Script done on 2026-11-25 19:07:38+00:00 [COMMAND_EXIT_CODE="0"]

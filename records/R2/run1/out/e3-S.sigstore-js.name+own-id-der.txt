@@ -1,0 +1,3 @@
+$ env NODE_PATH=$SCRATCHDIR/r2/js/node_modules node harness/js_verify.js inputs/trusted_root.json inputs/e3-S.bundle.jsonl https://github.com/fixture-name-e3/release-fixture/.github/workflows/release.yml@refs/heads/main https://token.actions.githubusercontent.com S_OWNER_ID_E3 der
+ACCEPT
+exit=0

@@ -1,0 +1,7 @@
+Error from server: admission webhook "mutate.kyverno.svc-fail" denied the request: 
+
+resource Pod/nak-demo/b-ownerid was blocked due to the following policies 
+
+nak-verify-ownerid:
+  check-ownerid-continuity: 'failed to verify image ghcr.io/fixture-name-poc/pkg@sha256:IMG_DIGEST_POC_B:
+    .attestors[0].entries[0].keyless: invalid certificate extension 1.3.6.1.4.1.57264.1.17'

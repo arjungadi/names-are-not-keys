@@ -1,0 +1,2 @@
+$ tools/gh_2.104.0_macOS_amd64/bin/gh attestation verify inputs/e3-S.artifact.bin --bundle inputs/e3-S.bundle.jsonl --owner fixture-name-e3 --custom-trusted-root inputs/trusted_root.jsonl
+exit=0

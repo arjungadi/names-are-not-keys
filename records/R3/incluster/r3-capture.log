@@ -1,0 +1,44 @@
+Script started on 2026-11-25 18:51:20+00:00 [COMMAND="bash r3-capture.sh" <not executed on terminal>]
+===== R3 IN-CLUSTER ORDERED CAPTURE =====
+2026-11-25T18:51:20Z
+Linux 7.0.0-1018-aws x86_64
+kyverno: reg.kyverno.io/kyverno/kyverno:v1.18.2
+predictions sha256:
+88c7fc14d3729c74ae80d4f25c8ba2d15310a06a3e66435500123cfe3b8590ff  PREDICTIONS.md
+imgP=172.18.0.3:5000/pkg@sha256:30a397e5e7329ce631b824b3e916541c61535f4d3db5548440e52e17cd3dc5a7
+imgS=172.18.0.3:5000/pkg@sha256:1725cd034a301d90cac0027d4e155ff6c8b1286e9819376cf7367cc17fbc4b59
+
+############ PHASE N: NAME PIN (SAN+issuer only) ############
+[18:51:22Z] N1: apply name-pin policy
+clusterpolicy.kyverno.io/nak-namepin created
+[18:51:25Z] N2: create pod S (successor) under name-pin  -> expect ADMIT
+pod/s-namepin created
+[18:51:25Z] N3: create pod P (predecessor) under name-pin -> expect ADMIT
+pod/p-namepin created
+
+############ PHASE O: OWNER-ID PIN (.1.17 == 100001 = P) ############
+[18:51:28Z] O1: apply owner-id policy  -> expect APPLY SUCCEEDS (the Listing-1 correction)
+clusterpolicy.kyverno.io/nak-ownerid created
+[18:51:31Z] O2: create pod S (successor) under owner-id  -> expect DENY at admission (.1.17 mismatch)
+Error from server: error when creating "STDIN": admission webhook "mutate.kyverno.svc-fail" denied the request: 
+
+resource Pod/nak-demo/s-ownerid was blocked due to the following policies 
+
+nak-ownerid:
+  check: 'failed to verify image 172.18.0.3:5000/pkg@sha256:1725cd034a301d90cac0027d4e155ff6c8b1286e9819376cf7367cc17fbc4b59:
+    .attestors[0].entries[0].keyless: invalid certificate extension 1.3.6.1.4.1.57264.1.17'
+[18:51:32Z] O3: create pod P (predecessor) under owner-id -> expect ADMIT
+Error from server: error when creating "STDIN": admission webhook "mutate.kyverno.svc-fail" denied the request: 
+
+resource Pod/nak-demo/p-ownerid was blocked due to the following policies 
+
+nak-ownerid:
+  check: 'failed to verify image 172.18.0.3:5000/pkg@sha256:30a397e5e7329ce631b824b3e916541c61535f4d3db5548440e52e17cd3dc5a7:
+    .attestors[0].entries[0].keyless: invalid certificate extension 1.3.6.1.4.1.57264.1.17'
+
+---- evidence: admission logs, policy reports, pod yaml ----
+
+===== DONE =====
+2026-11-25T18:51:32Z
+
+Script done on 2026-11-25 18:51:32+00:00 [COMMAND_EXIT_CODE="0"]

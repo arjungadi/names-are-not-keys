@@ -1,0 +1,12 @@
+==============================================================================
+evidence/after/sha256:SHA256_E3_S_ARTIFACT.jsonl
+  SAN      https://github.com/fixture-name-e3/release-fixture/.github/workflows/release.yml@refs/heads/main identity the verifier pins
+  .1.8     https://token.actions.githubusercontent.com          issuer
+  .1.9     https://github.com/fixture-name-e3/release-fixture/.github/workflows/release.yml@refs/heads/main build signer URI (MUST)
+  .1.12    https://github.com/fixture-name-e3/release-fixture        source repo URI (mutable)
+  .1.15    S_REPO_ID_E3                                           source repo ID (immutable)
+  .1.16    https://github.com/fixture-name-e3                        source repo owner URI (mutable)
+  .1.17    S_OWNER_ID_E3                                            source repo owner ID (immutable)
+  .1.24    repo:fixture-name-e3@S_OWNER_ID_E3/release-fixture@S_REPO_ID_E3:ref:refs/heads/main token subject (raw sub)
+  regime   immutable                                            .1.24 immutable-subject regime
+  SANs     1                                                    count (spec requires exactly 1)

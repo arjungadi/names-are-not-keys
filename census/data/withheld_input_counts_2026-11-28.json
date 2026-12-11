@@ -1,0 +1,45 @@
+{
+ "schema": "nak/withheld_input_counts/1",
+ "note": "counts only, computed from per-identity inputs that are not released",
+ "section4_population": {
+  "census_rows": 208541,
+  "scanned": 208520,
+  "unscanned": 21,
+  "unscanned_empty_owner": 1,
+  "unscanned_enterprise_short_codes": 20,
+  "rows_with_last_seen_after_window": 3,
+  "entries_on_those_rows": 7
+ },
+ "section4_false_positives": {
+  "unresolvable_names_checked": 8451,
+  "freed": 8046,
+  "enterprise_managed_resolving_via_sso": 398,
+  "resolved_on_reprobe": 7,
+  "false_positives_removed": 405,
+  "registrable": 4401
+ },
+ "section5_4_pin_locations": {
+  "pin_locations": 20098,
+  "in_markdown_files": 6778,
+  "rule": "documentation = file extension .md (case-insensitive); the rest are scripts and configuration",
+  "in_other_documentation_like_extensions": 333
+ },
+ "section5_3_exact_san": {
+  "exact_case_owner_match": {
+   "owners": 4401,
+   "distinct_exact_sans": 24064,
+   "distinct_repositories": 6860,
+   "sans_per_owner_median": 1,
+   "sans_per_owner_max": 906,
+   "owners_with_one_san": 2399
+  },
+  "case_insensitive_owner_match": {
+   "owners": 4402,
+   "distinct_exact_sans": 24066,
+   "distinct_repositories": 6862,
+   "sans_per_owner_median": 1.0,
+   "sans_per_owner_max": 906,
+   "owners_with_one_san": 2399
+  }
+ }
+}

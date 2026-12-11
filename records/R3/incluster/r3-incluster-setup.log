@@ -1,0 +1,18 @@
+Script started on 2026-11-25 18:46:03+00:00 [COMMAND="bash r3-incluster-setup.sh" <not executed on terminal>]
+===== R3 IN-CLUSTER SETUP =====
+2026-11-25T18:46:03Z
+REG=172.18.0.3:5000
+--- enable Kyverno --allowInsecureRegistry=true on admission controller ---
+jq: error (at <stdin>:367): Cannot iterate over null (null)
+error: no objects passed to apply
+error: timed out waiting for the condition
+Waiting for deployment "kyverno-admission-controller" rollout to finish: 1 old replicas are pending termination...
+--- confirm flag ---
+--- configure containerd on kind node for the insecure registry (so admitted pods can pull) ---
+deployment "kyverno-admission-controller" successfully rolled out
+NAME                STATUS   ROLES           AGE   VERSION
+nak-control-plane   Ready    control-plane   31m   v1.31.0
+===== SETUP DONE =====
+2026-11-25T18:49:24Z
+
+Script done on 2026-11-25 18:49:24+00:00 [COMMAND_EXIT_CODE="0"]

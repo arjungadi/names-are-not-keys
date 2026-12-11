@@ -1,0 +1,4 @@
+$ $HOME/bin/cosign verify-blob-attestation inputs/e3-P.artifact.bin --bundle inputs/e3-P.bundle.jsonl --new-bundle-format --type https://slsa.dev/provenance/v1 --trusted-root inputs/trusted_root.json --certificate-identity https://github.com/fixture-name-e3/release-fixture/.github/workflows/release.yml@refs/heads/main --certificate-oidc-issuer https://token.actions.githubusercontent.com
+Flag --new-bundle-format has been deprecated, this will be the only supported format in future versions
+Verified OK
+exit=0

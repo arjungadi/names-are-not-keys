@@ -1,0 +1,7 @@
+Transitive-dependents query method (deps.dev, 2026-07-31)
+
+- The deps.dev Dependents table (88.5 TB) is partitioned by SnapshotAt (day) with no clustering; each weekly snapshot is about 717 GB. Querying the DependentsLatest view scans about 59 TB.
+- sql/freed_dep_edges.sql instead queries the base table with a partition range filter [2026-07-20, 2026-07-21),
+  which scans one snapshot; with columnar pruning to the five referenced columns, 542.9 GB were billed per scan.
+- The query returns raw (package -> dependent) edges for the freed packages; it was run with --max_rows=5000000,
+  because the bq default of 100 rows truncates the result.

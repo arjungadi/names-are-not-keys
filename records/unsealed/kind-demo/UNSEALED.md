@@ -1,0 +1,5 @@
+# kind-demo: not sealed
+
+This folder (run 2026-08-02) was never sealed. Contents: the local kind cluster admission demo with policy-controller and Kyverno against a self-owned image signed by the successor account: environment, name-pin and owner-id policies, admission results, webhook log, the owner-id gate script and its outputs.
+
+Evidence class: output of our own experiment runs (raw observations), **not hash-sealed at run time**. Integrity before this release rests on our local copy only; the hashes in `ORIGINAL-SHA256SUMS` were computed at release-build time (2026-11-28), not when the run happened. `SANITIZATION.tsv` lists every original file with its status (verbatim / redacted / withheld). Fixture account names, numeric ids, Rekor log indices, run ids, commit and subject digests are replaced by labels in the text files; the production Sigstore bundles, attestations and certificates of the fixture accounts ship unchanged (status `verbatim`), next to `*.withheld.json` stubs with derived, labelled fields.

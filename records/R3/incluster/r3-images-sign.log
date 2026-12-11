@@ -1,0 +1,44 @@
+Script started on 2026-11-25 18:43:32+00:00 [COMMAND="bash r3-images-sign.sh" <not executed on terminal>]
+===== R3 LOCAL REGISTRY + IMAGES + KEYLESS SIGNING =====
+2026-11-25T18:43:32Z
+--- start local registry on kind network ---
+Unable to find image 'registry:2' locally
+2: Pulling from library/registry
+
+[1A[2K6d464ea18732: Pulling fs layer [1B
+[1A[2K3493bf46cdec: Pulling fs layer [1B
+[1A[2K44cf07d57ee4: Pulling fs layer [1B
+[1A[2Kbbbdd6c6894b: Pulling fs layer [1B
+[1A[2K8e82f80af0de: Pulling fs layer [1B[1A[2K8e82f80af0de: Downloading [================>                                  ]  2.097MB/6.404MB[1B[4A[2K3493bf46cdec: Download complete [4B[1A[2K8e82f80af0de: Download complete [1B[2A[2Kbbbdd6c6894b: Download complete [2B[5A[2K6d464ea18732: Download complete [5B[3A[2K44cf07d57ee4: Download complete [3B[3A[2K44cf07d57ee4: Extracting 1 s[3B[3A[2K44cf07d57ee4: Extracting 1 s[3B[3A[2K44cf07d57ee4: Extracting 1 s[3B[1A[2K8e82f80af0de: Extracting 1 s[1B[2A[2Kbbbdd6c6894b: Pull complete [2B[3A[2K44cf07d57ee4: Pull complete [3B
+[1A[2K32a76c78501f: Download complete [1B
+[1A[2Kb537bf6d1146: Download complete [1B[6A[2K3493bf46cdec: Pull complete [6B[3A[2K8e82f80af0de: Pull complete [3B[7A[2K6d464ea18732: Extracting 1 s[7B[7A[2K6d464ea18732: Pull complete [7BDigest: sha256:a3d8aaa63ed8681a604f1dea0aa03f100d5895b6a58ace528858a7b332415373
+Status: Downloaded newer image for registry:2
+REGIP=172.18.0.3
+--- build two tiny images (different content -> different digests) ---
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            Install the buildx component to build images with BuildKit:
+            https://docs.docker.com/go/buildx/
+
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            Install the buildx component to build images with BuildKit:
+            https://docs.docker.com/go/buildx/
+
+--- push to local registry (insecure http) ---
+time="2026-11-25T18:43:37Z" level=fatal msg="initializing source docker-daemon:172.18.0.3:5000/pkg:p: loading image from docker engine: Error response from daemon: client version 1.41 is too old. Minimum supported API version is 1.44, please upgrade your client to a newer version"
+time="2026-11-25T18:43:38Z" level=fatal msg="initializing source docker-daemon:172.18.0.3:5000/pkg:s: loading image from docker engine: Error response from daemon: client version 1.41 is too old. Minimum supported API version is 1.44, please upgrade your client to a newer version"
+digest P=
+digest S=
+--- cosign keyless sign each image with matching identity (local Fulcio; no CT, no tlog) ---
+Error: signing [172.18.0.3:5000/pkg@]: parsing reference: could not parse reference: 172.18.0.3:5000/pkg@
+main.go:74: error during command execution: signing [172.18.0.3:5000/pkg@]: parsing reference: could not parse reference: 172.18.0.3:5000/pkg@
+Error: signing [172.18.0.3:5000/pkg@]: parsing reference: could not parse reference: 172.18.0.3:5000/pkg@
+main.go:74: error during command execution: signing [172.18.0.3:5000/pkg@]: parsing reference: could not parse reference: 172.18.0.3:5000/pkg@
+--- confirm signatures present in registry ---
+(sig tags via triangulate)
+--- export local Fulcio root cert (for Kyverno keyless roots) ---
+-----BEGIN CERTIFICATE-----
+fulcio-root.pem bytes: 785
+===== DONE =====
+2026-11-25T18:43:38Z
+
+Script done on 2026-11-25 18:43:38+00:00 [COMMAND_EXIT_CODE="0"]

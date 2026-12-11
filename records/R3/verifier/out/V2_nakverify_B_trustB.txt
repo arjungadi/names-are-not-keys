@@ -1,0 +1,38 @@
+### V2
+$ /home/ubuntu/nak/venv/bin/python nak-verify.py verify inputs/poc-B.bundle.jsonl S_OWNER_ID_POC --artifact inputs/poc-B.artifact.bin --san https://github.com/fixture-name-poc/pkg/.github/workflows/attest.yml@refs/heads/main --trusted-root trust/trusted_root.json
+{
+  "tool": "nak-verify v3",
+  "bundle": "inputs/poc-B.bundle.jsonl",
+  "trusted_owner_id": "S_OWNER_ID_POC",
+  "verdict": "ACCEPT",
+  "reason": "all 1 attestation(s) fully verified; owner-id continuous (S_OWNER_ID_POC)",
+  "checks": [
+    "fulcio-chain",
+    "sct",
+    "rekor-inclusion-proof+checkpoint",
+    "rekor-set",
+    "cert-validity-window",
+    "dsse-signature",
+    "log-entry-consistency",
+    "owner-id-continuity(.1.17)",
+    "artifact-subject-digest"
+  ],
+  "artifact": "inputs/poc-B.artifact.bin",
+  "artifact_binding": true,
+  "san_pinned": "https://github.com/fixture-name-poc/pkg/.github/workflows/attest.yml@refs/heads/main",
+  "trusted_root": "trust/trusted_root.json",
+  "attestations": [
+    {
+      "index": 0,
+      "verdict": "ACCEPT",
+      "owner_id": "S_OWNER_ID_POC",
+      "san": "https://github.com/fixture-name-poc/pkg/.github/workflows/attest.yml@refs/heads/main",
+      "payload_type": "application/vnd.in-toto+json",
+      "subject_digests": [
+        "sha256:SHA256_POC_B_ARTIFACT"
+      ]
+    }
+  ],
+  "mode": "OFFLINE full Sigstore verification + id-pin (.1.17), TOCTOU-proof"
+}
+exit=0

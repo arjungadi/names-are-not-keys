@@ -1,0 +1,5 @@
+# Canonical phase exits (run 2), derived from out/transcript_*.txt key-ID / error lines
+phase1 baseline:    key ID A93E89C783D8D619  (exit 0)
+phase2 upgrade:     key ID B91871A2DF559A9D  (exit 0)
+phase3 samecontent: key ID B91871A2DF559A9D  (exit 0)
+phase4 tamper:      checksums previously recorded  (exit 1)

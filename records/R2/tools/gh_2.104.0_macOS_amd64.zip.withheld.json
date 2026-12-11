@@ -1,0 +1,12 @@
+{
+ "withheld_file": "tools/gh_2.104.0_macOS_amd64.zip",
+ "category": "third-party-binary",
+ "original_size_bytes": 15683594,
+ "reason": "Third-party binary; obtain it from the upstream release and compare its sha256.",
+ "upstream": "cli/cli (GitHub CLI) release v2.104.0",
+ "asset": "gh_2.104.0_macOS_amd64.zip",
+ "upstream_checksum_file": "tools/gh_2.104.0_checksums.txt",
+ "observed_sha256": "a8c2a708dbae89dc7c05ba7b0beafc95bd8d09ab4a3505467b77d32ebf364dc6",
+ "upstream_checksum_line": "a8c2a708dbae89dc7c05ba7b0beafc95bd8d09ab4a3505467b77d32ebf364dc6  gh_2.104.0_macOS_amd64.zip",
+ "matches_upstream_checksum": true
+}

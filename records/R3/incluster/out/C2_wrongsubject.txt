@@ -1,0 +1,8 @@
+Error from server: error when creating "STDIN": admission webhook "mutate.kyverno.svc-fail" denied the request: 
+
+resource Pod/nak-demo/c2-wrongsubj was blocked due to the following policies 
+
+c2:
+  check: 'failed to verify image 172.18.0.3:5000/pkg@sha256:1725cd034a301d90cac0027d4e155ff6c8b1286e9819376cf7367cc17fbc4b59:
+    .attestors[0].entries[0].keyless: subject mismatch: expected https://github.com/OTHER-OWNER/pkg/.github/workflows/attest.yml@refs/heads/main,
+    received https://github.com/nak-demo/pkg/.github/workflows/attest.yml@refs/heads/main'

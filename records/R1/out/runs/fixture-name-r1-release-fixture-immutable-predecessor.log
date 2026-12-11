@@ -1,0 +1,284 @@
+build	Set up job	﻿2026-11-26T11:09:35.7778791Z Current runner version: '2.338.2'
+build	Set up job	2026-11-26T11:09:35.7800680Z ##[group]Runner Image Provisioner
+build	Set up job	2026-11-26T11:09:35.7801468Z Hosted Compute Agent
+build	Set up job	2026-11-26T11:09:35.7801954Z Version: 20261111.635
+build	Set up job	2026-11-26T11:09:35.7802485Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+build	Set up job	2026-11-26T11:09:35.7803172Z Build Date: 2026-11-11T01:49:01Z
+build	Set up job	2026-11-26T11:09:35.7803786Z Worker ID: {356bfe38-8b3b-4bdf-a853-49f05c5cd2c6}
+build	Set up job	2026-11-26T11:09:35.7804433Z Region: eastus2
+build	Set up job	2026-11-26T11:09:35.7804890Z Cloud: Azure
+build	Set up job	2026-11-26T11:09:35.7805317Z ##[endgroup]
+build	Set up job	2026-11-26T11:09:35.7807014Z ##[group]Operating System
+build	Set up job	2026-11-26T11:09:35.7807554Z Ubuntu
+build	Set up job	2026-11-26T11:09:35.7808044Z 26.04.1
+build	Set up job	2026-11-26T11:09:35.7808473Z LTS
+build	Set up job	2026-11-26T11:09:35.7808932Z ##[endgroup]
+build	Set up job	2026-11-26T11:09:35.7809459Z ##[group]Runner Image
+build	Set up job	2026-11-26T11:09:35.7809961Z Image: ubuntu-26.04
+build	Set up job	2026-11-26T11:09:35.7810491Z Version: 20261116.202.1
+build	Set up job	2026-11-26T11:09:35.7811380Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261116.202/images/ubuntu/Ubuntu2604-Readme.md
+build	Set up job	2026-11-26T11:09:35.7812835Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261116.202
+build	Set up job	2026-11-26T11:09:35.7813655Z ##[endgroup]
+build	Set up job	2026-11-26T11:09:35.7815205Z ##[group]GITHUB_TOKEN Permissions
+build	Set up job	2026-11-26T11:09:35.7817376Z Attestations: write
+build	Set up job	2026-11-26T11:09:35.7818018Z Contents: write
+build	Set up job	2026-11-26T11:09:35.7818609Z Metadata: read
+build	Set up job	2026-11-26T11:09:35.7819111Z Packages: write
+build	Set up job	2026-11-26T11:09:35.7819630Z ##[endgroup]
+build	Set up job	2026-11-26T11:09:35.7821622Z Secret source: Actions
+build	Set up job	2026-11-26T11:09:35.7822391Z Cache mode: write
+build	Set up job	2026-11-26T11:09:35.7823135Z Prepare workflow directory
+build	Set up job	2026-11-26T11:09:35.8129940Z Prepare all required actions
+build	Set up job	2026-11-26T11:09:35.8168725Z Getting action download info
+build	Set up job	2026-11-26T11:09:35.9891403Z Download action repository 'actions/attest-build-provenance@v2' (SHA:e8998f949152b193b063cb0ec769d69d929409be)
+build	Set up job	2026-11-26T11:09:36.2611951Z Getting action download info
+build	Set up job	2026-11-26T11:09:36.3587178Z Download action repository 'actions/attest-build-provenance@1176ef556905f349f669722abf30bce1a6e16e01' (SHA:1176ef556905f349f669722abf30bce1a6e16e01)
+build	Set up job	2026-11-26T11:09:36.5086743Z Download action repository 'actions/attest@ce27ba3b4a9a139d9a20a4a07d69fabb52f1e5bc' (SHA:ce27ba3b4a9a139d9a20a4a07d69fabb52f1e5bc)
+build	Set up job	2026-11-26T11:09:36.7082601Z Getting action download info
+build	Set up job	2026-11-26T11:09:36.8220357Z Complete job name: build
+build	Build a benign research artifact	﻿2026-11-26T11:09:36.8839306Z ##[group]Run {
+build	Build a benign research artifact	2026-11-26T11:09:36.8839758Z ^[[36;1m{^[[0m
+build	Build a benign research artifact	2026-11-26T11:09:36.8840366Z ^[[36;1m  echo "FIXTURE-TEXT-REDACTED"^[[0m
+build	Build a benign research artifact	2026-11-26T11:09:36.8841150Z ^[[36;1m  echo "this file is a test fixture and is not software"^[[0m
+build	Build a benign research artifact	2026-11-26T11:09:36.8841706Z ^[[36;1m  echo "built_by_marker: predecessor"^[[0m
+build	Build a benign research artifact	2026-11-26T11:09:36.8842308Z ^[[36;1m  echo "repository: fixture-name-r1/release-fixture-immutable"^[[0m
+build	Build a benign research artifact	2026-11-26T11:09:36.8842969Z ^[[36;1m  echo "repository_owner_id: P_OWNER_ID_R1"^[[0m
+build	Build a benign research artifact	2026-11-26T11:09:36.8843454Z ^[[36;1m  echo "run_id: RUNID_R1_P_B"^[[0m
+build	Build a benign research artifact	2026-11-26T11:09:36.8843904Z ^[[36;1m} > artifact.bin^[[0m
+build	Build a benign research artifact	2026-11-26T11:09:36.8844307Z ^[[36;1msha256sum artifact.bin^[[0m
+build	Build a benign research artifact	2026-11-26T11:09:36.8876250Z shell: /usr/bin/bash -e {0}
+build	Build a benign research artifact	2026-11-26T11:09:36.8876864Z env:
+build	Build a benign research artifact	2026-11-26T11:09:36.8877192Z   TAG: v1
+build	Build a benign research artifact	2026-11-26T11:09:36.8877514Z ##[endgroup]
+build	Build a benign research artifact	2026-11-26T11:09:36.9002584Z SHA256_R1_P_B_ARTIFACT  artifact.bin
+build	Attest the release asset	﻿2026-11-26T11:09:36.9192676Z ##[group]Run actions/attest-build-provenance@v2
+build	Attest the release asset	2026-11-26T11:09:36.9193236Z with:
+build	Attest the release asset	2026-11-26T11:09:36.9193588Z   subject-path: artifact.bin
+build	Attest the release asset	2026-11-26T11:09:36.9194011Z   push-to-registry: false
+build	Attest the release asset	2026-11-26T11:09:36.9194405Z   show-summary: true
+build	Attest the release asset	2026-11-26T11:09:36.9197660Z   github-token: ***
+build	Attest the release asset	2026-11-26T11:09:36.9198034Z env:
+build	Attest the release asset	2026-11-26T11:09:36.9198352Z   TAG: v1
+build	Attest the release asset	2026-11-26T11:09:36.9198678Z ##[endgroup]
+build	Attest the release asset	2026-11-26T11:09:36.9249468Z ##[start-action display=Run actions/attest-build-provenance/predicate@1176ef556905f349f669722abf30bce1a6e16e01;id=__actions_attest-build-provenance.generate-build-provenance-predicate]
+build	Attest the release asset	2026-11-26T11:09:36.9294814Z ##[group]Run actions/attest-build-provenance/predicate@1176ef556905f349f669722abf30bce1a6e16e01
+build	Attest the release asset	2026-11-26T11:09:36.9295705Z env:
+build	Attest the release asset	2026-11-26T11:09:36.9296035Z   TAG: v1
+build	Attest the release asset	2026-11-26T11:09:36.9296361Z ##[endgroup]
+build	Attest the release asset	2026-11-26T11:09:37.6217377Z ##[end-action id=__actions_attest-build-provenance.generate-build-provenance-predicate;outcome=success;conclusion=success;duration_ms=696]
+build	Attest the release asset	2026-11-26T11:09:37.6226375Z ##[start-action display=Run actions/attest@ce27ba3b4a9a139d9a20a4a07d69fabb52f1e5bc;id=__actions_attest-build-provenance.attest]
+build	Attest the release asset	2026-11-26T11:09:37.6385766Z ##[group]Run actions/attest@ce27ba3b4a9a139d9a20a4a07d69fabb52f1e5bc
+build	Attest the release asset	2026-11-26T11:09:37.6387184Z with:
+build	Attest the release asset	2026-11-26T11:09:37.6388020Z   subject-path: artifact.bin
+build	Attest the release asset	2026-11-26T11:09:37.6389217Z   predicate-type: https://slsa.dev/provenance/v1
+build	Attest the release asset	2026-11-26T11:09:37.6400959Z   predicate: {"buildDefinition":{"buildType":"https://actions.github.io/buildtypes/workflow/v1","externalParameters":{"workflow":{"ref":"refs/heads/main","repository":"https://github.com/fixture-name-r1/release-fixture-immutable","path":".github/workflows/release.yml"}},"internalParameters":{"github":{"event_name":"workflow_dispatch","repository_id":"P_REPO_B_ID_R1","repository_owner_id":"P_OWNER_ID_R1","runner_environment":"github-hosted"}},"resolvedDependencies":[{"uri":"git+https://github.com/fixture-name-r1/release-fixture-immutable@refs/heads/main","digest":{"gitCommit":"COMMIT_R1_P_B"}}]},"runDetails":{"builder":{"id":"https://github.com/fixture-name-r1/release-fixture-immutable/.github/workflows/release.yml@refs/heads/main"},"metadata":{"invocationId":"https://github.com/fixture-name-r1/release-fixture-immutable/actions/runs/RUNID_R1_P_B/attempts/1"}}}
+build	Attest the release asset	2026-11-26T11:09:37.6412341Z   push-to-registry: false
+build	Attest the release asset	2026-11-26T11:09:37.6413315Z   show-summary: true
+build	Attest the release asset	2026-11-26T11:09:37.6421339Z   github-token: ***
+build	Attest the release asset	2026-11-26T11:09:37.6422233Z env:
+build	Attest the release asset	2026-11-26T11:09:37.6423028Z   TAG: v1
+build	Attest the release asset	2026-11-26T11:09:37.6423834Z ##[endgroup]
+build	Attest the release asset	2026-11-26T11:09:39.1499664Z Attestation created for artifact.bin@sha256:SHA256_R1_P_B_ARTIFACT
+build	Attest the release asset	2026-11-26T11:09:39.1599576Z ##[group]^[[36mAttestation signed using certificate from Public Good Sigstore instance^[[39m
+build	Attest the release asset	2026-11-26T11:09:39.1600274Z -----BEGIN CERTIFICATE-----
+build	Attest the release asset	2026-11-26T11:09:39.1600675Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the release asset	2026-11-26T11:09:39.1601212Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the release asset	2026-11-26T11:09:39.1601677Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the release asset	2026-11-26T11:09:39.1602134Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the release asset	2026-11-26T11:09:39.1602619Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the release asset	2026-11-26T11:09:39.1603078Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the release asset	2026-11-26T11:09:39.1603529Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the release asset	2026-11-26T11:09:39.1604009Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the release asset	2026-11-26T11:09:39.1604480Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the release asset	2026-11-26T11:09:39.1604930Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the release asset	2026-11-26T11:09:39.1605403Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the release asset	2026-11-26T11:09:39.1606319Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the release asset	2026-11-26T11:09:39.1607167Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the release asset	2026-11-26T11:09:39.1607642Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the release asset	2026-11-26T11:09:39.1608117Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the release asset	2026-11-26T11:09:39.1608560Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the release asset	2026-11-26T11:09:39.1609000Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the release asset	2026-11-26T11:09:39.1609437Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the release asset	2026-11-26T11:09:39.1609877Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the release asset	2026-11-26T11:09:39.1610440Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the release asset	2026-11-26T11:09:39.1610873Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the release asset	2026-11-26T11:09:39.1611317Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the release asset	2026-11-26T11:09:39.1611768Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the release asset	2026-11-26T11:09:39.1612225Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the release asset	2026-11-26T11:09:39.1612650Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the release asset	2026-11-26T11:09:39.1613086Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the release asset	2026-11-26T11:09:39.1613577Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the release asset	2026-11-26T11:09:39.1614092Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the release asset	2026-11-26T11:09:39.1614526Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the release asset	2026-11-26T11:09:39.1614960Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the release asset	2026-11-26T11:09:39.1615388Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the release asset	2026-11-26T11:09:39.1616015Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the release asset	2026-11-26T11:09:39.1616469Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the release asset	2026-11-26T11:09:39.1616909Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the release asset	2026-11-26T11:09:39.1617359Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the release asset	2026-11-26T11:09:39.1617787Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the release asset	2026-11-26T11:09:39.1618202Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the release asset	2026-11-26T11:09:39.1618600Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the release asset	2026-11-26T11:09:39.1619011Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the release asset	2026-11-26T11:09:39.1619421Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the release asset	2026-11-26T11:09:39.1619801Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the release asset	2026-11-26T11:09:39.1620095Z -----END CERTIFICATE-----
+build	Attest the release asset	2026-11-26T11:09:39.1620247Z 
+build	Attest the release asset	2026-11-26T11:09:39.1620618Z ##[endgroup]
+build	Attest the release asset	2026-11-26T11:09:39.1620990Z ^[[36mAttestation signature uploaded to Rekor transparency log^[[39m
+build	Attest the release asset	2026-11-26T11:09:39.1621486Z https://search.sigstore.dev?logIndex=LOGINDEX_R1_P_B
+build	Attest the release asset	2026-11-26T11:09:39.1621838Z ^[[36mAttestation uploaded to repository^[[39m
+build	Attest the release asset	2026-11-26T11:09:39.1622262Z https://github.com/fixture-name-r1/release-fixture-immutable/attestations/ATTEST_ID_R1_P_B_1
+build	Attest the release asset	2026-11-26T11:09:39.2015308Z ##[end-action id=__actions_attest-build-provenance.attest;outcome=success;conclusion=success;duration_ms=1578]
+build	Publish the release asset at a stable URL	﻿2026-11-26T11:09:39.2073853Z ##[group]Run gh release create "$TAG" artifact.bin --repo "$GITHUB_REPOSITORY" --notes "research fixture" \
+build	Publish the release asset at a stable URL	2026-11-26T11:09:39.2074511Z ^[[36;1mgh release create "$TAG" artifact.bin --repo "$GITHUB_REPOSITORY" --notes "research fixture" \^[[0m
+build	Publish the release asset at a stable URL	2026-11-26T11:09:39.2075051Z ^[[36;1m  || gh release upload "$TAG" artifact.bin --repo "$GITHUB_REPOSITORY" --clobber^[[0m
+build	Publish the release asset at a stable URL	2026-11-26T11:09:39.2106328Z shell: /usr/bin/bash -e {0}
+build	Publish the release asset at a stable URL	2026-11-26T11:09:39.2106611Z env:
+build	Publish the release asset at a stable URL	2026-11-26T11:09:39.2106815Z   TAG: v1
+build	Publish the release asset at a stable URL	2026-11-26T11:09:39.2108980Z   GH_TOKEN: ***
+build	Publish the release asset at a stable URL	2026-11-26T11:09:39.2109215Z ##[endgroup]
+build	Publish the release asset at a stable URL	2026-11-26T11:09:41.8759565Z https://github.com/fixture-name-r1/release-fixture-immutable/releases/tag/v1
+build	Build and push a container image carrying the same artifact	﻿2026-11-26T11:09:41.8813361Z ##[group]Run IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}"
+build	Build and push a container image carrying the same artifact	2026-11-26T11:09:41.8813739Z ^[[36;1mIMAGE="ghcr.io/${GITHUB_REPOSITORY,,}"^[[0m
+build	Build and push a container image carrying the same artifact	2026-11-26T11:09:41.8814089Z ^[[36;1mprintf 'FROM scratch\nCOPY artifact.bin /artifact.bin\n' > Dockerfile^[[0m
+build	Build and push a container image carrying the same artifact	2026-11-26T11:09:41.8814515Z ^[[36;1mecho "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin^[[0m
+build	Build and push a container image carrying the same artifact	2026-11-26T11:09:41.8814859Z ^[[36;1mdocker build -t "$IMAGE:$TAG" .^[[0m
+build	Build and push a container image carrying the same artifact	2026-11-26T11:09:41.8815088Z ^[[36;1mdocker push "$IMAGE:$TAG"^[[0m
+build	Build and push a container image carrying the same artifact	2026-11-26T11:09:41.8815429Z ^[[36;1mDIGEST=$(docker inspect --format='{{index .RepoDigests 0}}' "$IMAGE:$TAG" | cut -d@ -f2)^[[0m
+build	Build and push a container image carrying the same artifact	2026-11-26T11:09:41.8816381Z ^[[36;1mecho "name=$IMAGE" >> "$GITHUB_OUTPUT"^[[0m
+build	Build and push a container image carrying the same artifact	2026-11-26T11:09:41.8816647Z ^[[36;1mecho "digest=$DIGEST" >> "$GITHUB_OUTPUT"^[[0m
+build	Build and push a container image carrying the same artifact	2026-11-26T11:09:41.8847084Z shell: /usr/bin/bash -e {0}
+build	Build and push a container image carrying the same artifact	2026-11-26T11:09:41.8847308Z env:
+build	Build and push a container image carrying the same artifact	2026-11-26T11:09:41.8847470Z   TAG: v1
+build	Build and push a container image carrying the same artifact	2026-11-26T11:09:41.8849537Z   GH_TOKEN: ***
+build	Build and push a container image carrying the same artifact	2026-11-26T11:09:41.8849723Z ##[endgroup]
+build	Build and push a container image carrying the same artifact	2026-11-26T11:09:42.1498644Z 
+build	Build and push a container image carrying the same artifact	2026-11-26T11:09:42.1499481Z WARNING! Your credentials are stored unencrypted in '/home/runner/.docker/config.json'.
+build	Build and push a container image carrying the same artifact	2026-11-26T11:09:42.1499965Z Configure a credential helper to remove this warning. See
+build	Build and push a container image carrying the same artifact	2026-11-26T11:09:42.1500329Z https://docs.docker.com/go/credential-store/
+build	Build and push a container image carrying the same artifact	2026-11-26T11:09:42.1500501Z 
+build	Build and push a container image carrying the same artifact	2026-11-26T11:09:42.1500587Z Login Succeeded
+build	Build and push a container image carrying the same artifact	2026-11-26T11:09:43.0302152Z #0 building with "default" instance using docker driver
+build	Build and push a container image carrying the same artifact	2026-11-26T11:09:43.0302450Z 
+build	Build and push a container image carrying the same artifact	2026-11-26T11:09:43.0302673Z #1 [internal] load build definition from Dockerfile
+build	Build and push a container image carrying the same artifact	2026-11-26T11:09:43.1562830Z #1 transferring dockerfile:
+build	Build and push a container image carrying the same artifact	2026-11-26T11:09:43.2599152Z #1 transferring dockerfile: 82B done
+build	Build and push a container image carrying the same artifact	2026-11-26T11:09:43.2599610Z #1 DONE 0.3s
+build	Build and push a container image carrying the same artifact	2026-11-26T11:09:43.2599768Z 
+build	Build and push a container image carrying the same artifact	2026-11-26T11:09:43.2599932Z #2 [internal] load .dockerignore
+build	Build and push a container image carrying the same artifact	2026-11-26T11:09:43.2600609Z #2 transferring context: 2B done
+build	Build and push a container image carrying the same artifact	2026-11-26T11:09:43.2600922Z #2 DONE 0.0s
+build	Build and push a container image carrying the same artifact	2026-11-26T11:09:43.2601068Z 
+build	Build and push a container image carrying the same artifact	2026-11-26T11:09:43.2601209Z #3 [internal] load build context
+build	Build and push a container image carrying the same artifact	2026-11-26T11:09:43.2601553Z #3 transferring context: 302B done
+build	Build and push a container image carrying the same artifact	2026-11-26T11:09:43.2601819Z #3 DONE 0.0s
+build	Build and push a container image carrying the same artifact	2026-11-26T11:09:43.2603242Z 
+build	Build and push a container image carrying the same artifact	2026-11-26T11:09:43.2603377Z #4 [1/1] COPY artifact.bin /artifact.bin
+build	Build and push a container image carrying the same artifact	2026-11-26T11:09:43.2603672Z #4 DONE 0.0s
+build	Build and push a container image carrying the same artifact	2026-11-26T11:09:43.2603800Z 
+build	Build and push a container image carrying the same artifact	2026-11-26T11:09:43.2603897Z #5 exporting to image
+build	Build and push a container image carrying the same artifact	2026-11-26T11:09:43.2604211Z #5 exporting layers 0.0s done
+build	Build and push a container image carrying the same artifact	2026-11-26T11:09:43.2604715Z #5 exporting manifest sha256:IMG_MANIFEST_R1_P_B done
+build	Build and push a container image carrying the same artifact	2026-11-26T11:09:43.2605660Z #5 exporting config sha256:IMG_CONFIG_R1_P_B done
+build	Build and push a container image carrying the same artifact	2026-11-26T11:09:43.2606571Z #5 exporting attestation manifest sha256:IMG_ATTMANIFEST_R1_P_B done
+build	Build and push a container image carrying the same artifact	2026-11-26T11:09:43.2607521Z #5 exporting manifest list sha256:IMG_INDEX_R1_P_B done
+build	Build and push a container image carrying the same artifact	2026-11-26T11:09:43.2608247Z #5 naming to ghcr.io/fixture-name-r1/release-fixture-immutable:v1 done
+build	Build and push a container image carrying the same artifact	2026-11-26T11:09:43.2608833Z #5 unpacking to ghcr.io/fixture-name-r1/release-fixture-immutable:v1 done
+build	Build and push a container image carrying the same artifact	2026-11-26T11:09:43.2609277Z #5 DONE 0.1s
+build	Build and push a container image carrying the same artifact	2026-11-26T11:09:43.3307416Z The push refers to repository [ghcr.io/fixture-name-r1/release-fixture-immutable]
+build	Build and push a container image carrying the same artifact	2026-11-26T11:09:43.4329784Z b1dc15c9eb70: Waiting
+build	Build and push a container image carrying the same artifact	2026-11-26T11:09:43.4330166Z bf6c1a8137e8: Waiting
+build	Build and push a container image carrying the same artifact	2026-11-26T11:09:43.5324965Z b1dc15c9eb70: Waiting
+build	Build and push a container image carrying the same artifact	2026-11-26T11:09:43.5325427Z bf6c1a8137e8: Waiting
+build	Build and push a container image carrying the same artifact	2026-11-26T11:09:43.6321716Z b1dc15c9eb70: Waiting
+build	Build and push a container image carrying the same artifact	2026-11-26T11:09:43.6322067Z bf6c1a8137e8: Waiting
+build	Build and push a container image carrying the same artifact	2026-11-26T11:09:43.7323663Z bf6c1a8137e8: Waiting
+build	Build and push a container image carrying the same artifact	2026-11-26T11:09:44.8321671Z b1dc15c9eb70: Pushed
+build	Build and push a container image carrying the same artifact	2026-11-26T11:09:44.8322084Z bf6c1a8137e8: Pushed
+build	Build and push a container image carrying the same artifact	2026-11-26T11:09:46.7857879Z v1: digest: sha256:IMG_INDEX_R1_P_B size: 855
+build	Attest the image and push the attestation to the registry	﻿2026-11-26T11:09:46.8241890Z ##[group]Run actions/attest-build-provenance@v2
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:46.8242173Z with:
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:46.8242413Z   subject-name: ghcr.io/fixture-name-r1/release-fixture-immutable
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:46.8242829Z   subject-digest: sha256:IMG_INDEX_R1_P_B
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:46.8243182Z   push-to-registry: true
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:46.8243373Z   show-summary: true
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:46.8245323Z   github-token: ***
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:46.8245690Z env:
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:46.8245854Z   TAG: v1
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:46.8246016Z ##[endgroup]
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:46.8249963Z ##[start-action display=Run actions/attest-build-provenance/predicate@1176ef556905f349f669722abf30bce1a6e16e01;id=__actions_attest-build-provenance_2.generate-build-provenance-predicate]
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:46.8272047Z ##[group]Run actions/attest-build-provenance/predicate@1176ef556905f349f669722abf30bce1a6e16e01
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:46.8272418Z env:
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:46.8272577Z   TAG: v1
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:46.8272732Z ##[endgroup]
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:47.3431266Z ##[end-action id=__actions_attest-build-provenance_2.generate-build-provenance-predicate;outcome=success;conclusion=success;duration_ms=518]
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:47.3433919Z ##[start-action display=Run actions/attest@ce27ba3b4a9a139d9a20a4a07d69fabb52f1e5bc;id=__actions_attest-build-provenance_2.attest]
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:47.3466521Z ##[group]Run actions/attest@ce27ba3b4a9a139d9a20a4a07d69fabb52f1e5bc
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:47.3466969Z with:
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:47.3467429Z   subject-digest: sha256:IMG_INDEX_R1_P_B
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:47.3467933Z   subject-name: ghcr.io/fixture-name-r1/release-fixture-immutable
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:47.3468407Z   predicate-type: https://slsa.dev/provenance/v1
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:47.3470944Z   predicate: {"buildDefinition":{"buildType":"https://actions.github.io/buildtypes/workflow/v1","externalParameters":{"workflow":{"ref":"refs/heads/main","repository":"https://github.com/fixture-name-r1/release-fixture-immutable","path":".github/workflows/release.yml"}},"internalParameters":{"github":{"event_name":"workflow_dispatch","repository_id":"P_REPO_B_ID_R1","repository_owner_id":"P_OWNER_ID_R1","runner_environment":"github-hosted"}},"resolvedDependencies":[{"uri":"git+https://github.com/fixture-name-r1/release-fixture-immutable@refs/heads/main","digest":{"gitCommit":"COMMIT_R1_P_B"}}]},"runDetails":{"builder":{"id":"https://github.com/fixture-name-r1/release-fixture-immutable/.github/workflows/release.yml@refs/heads/main"},"metadata":{"invocationId":"https://github.com/fixture-name-r1/release-fixture-immutable/actions/runs/RUNID_R1_P_B/attempts/1"}}}
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:47.3473264Z   push-to-registry: true
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:47.3473474Z   show-summary: true
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:47.3475442Z   github-token: ***
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:47.3475947Z env:
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:47.3476110Z   TAG: v1
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:47.3476275Z ##[endgroup]
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:52.7992088Z Attestation created for ghcr.io/fixture-name-r1/release-fixture-immutable@sha256:IMG_INDEX_R1_P_B
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:52.7994548Z ##[group]^[[36mAttestation signed using certificate from Public Good Sigstore instance^[[39m
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:52.7995051Z -----BEGIN CERTIFICATE-----
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:52.7995656Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:52.7996302Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:52.7996981Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:52.7997654Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:52.7998272Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:52.7998892Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:52.7999590Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:52.8000322Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:52.8000981Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:52.8002019Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:52.8002705Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:52.8003370Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:52.8004022Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:52.8004674Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:52.8005330Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:52.8006120Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:52.8006796Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:52.8007765Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:52.8008456Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:52.8009121Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:52.8009715Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:52.8010335Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:52.8010915Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:52.8011538Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:52.8012131Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:52.8012738Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:52.8013377Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:52.8013967Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:52.8014608Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:52.8015183Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:52.8015976Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:52.8016643Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:52.8017284Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:52.8017940Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:52.8018631Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:52.8019267Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:52.8019894Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:52.8020549Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:52.8021152Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:52.8021761Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:52.8022338Z WITHHELD-B64-FIXTURE-CERTIFICATE
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:52.8022781Z -----END CERTIFICATE-----
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:52.8022978Z 
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:52.8023338Z ##[endgroup]
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:52.8023869Z ^[[36mAttestation signature uploaded to Rekor transparency log^[[39m
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:52.8024414Z https://search.sigstore.dev?logIndex=LOGINDEX_R1_P_B_IMG
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:52.8024929Z ^[[36mAttestation uploaded to repository^[[39m
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:52.8025645Z https://github.com/fixture-name-r1/release-fixture-immutable/attestations/ATTEST_ID_R1_P_B_2
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:52.8026308Z ^[[36mAttestation uploaded to registry^[[39m
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:52.8027090Z ghcr.io/fixture-name-r1/release-fixture-immutable@sha256:IMG_ATTEST_SUBJECT_R1_P_B
+build	Attest the image and push the attestation to the registry	2026-11-26T11:09:52.8113997Z ##[end-action id=__actions_attest-build-provenance_2.attest;outcome=success;conclusion=success;duration_ms=5467]
+build	Complete job	﻿2026-11-26T11:09:52.8180474Z Cleaning up orphan processes
+build	Complete job	2026-11-26T11:09:52.8503846Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/attest-build-provenance/predicate@1176ef556905f349f669722abf30bce1a6e16e01, actions/attest@ce27ba3b4a9a139d9a20a4a07d69fabb52f1e5bc. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

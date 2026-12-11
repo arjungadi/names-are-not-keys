@@ -1,0 +1,33 @@
+$ $HOME/nak-tools/venv/bin/python <nak-verify v3>/nak-verify.py verify out/after/release-fixture/bundle.jsonl P_OWNER_ID_R1 --artifact out/after/release-fixture/artifact.bin --san https://github.com/fixture-name-r1/release-fixture/.github/workflows/release.yml@refs/heads/main --trusted-root out/after/release-fixture/trusted_root.json
+{
+  "tool": "nak-verify v3",
+  "bundle": "out/after/release-fixture/bundle.jsonl",
+  "trusted_owner_id": "P_OWNER_ID_R1",
+  "verdict": "REJECT",
+  "reason": "1/1 attestation(s) rejected: VerificationError: Certificate's OIDCSourceRepositoryOwnerIdentifier does not match (got S_OWNER_ID_R1, expected P_OWNER_ID_R1)",
+  "checks": [
+    "fulcio-chain",
+    "sct",
+    "rekor-inclusion-proof+checkpoint",
+    "rekor-set",
+    "cert-validity-window",
+    "dsse-signature",
+    "log-entry-consistency",
+    "owner-id-continuity(.1.17)",
+    "artifact-subject-digest"
+  ],
+  "artifact": "out/after/release-fixture/artifact.bin",
+  "artifact_binding": true,
+  "san_pinned": "https://github.com/fixture-name-r1/release-fixture/.github/workflows/release.yml@refs/heads/main",
+  "trusted_root": "out/after/release-fixture/trusted_root.json",
+  "attestations": [
+    {
+      "index": 0,
+      "verdict": "REJECT",
+      "reason": "VerificationError: Certificate's OIDCSourceRepositoryOwnerIdentifier does not match (got S_OWNER_ID_R1, expected P_OWNER_ID_R1)",
+      "observed_owner_id_UNTRUSTED": "S_OWNER_ID_R1"
+    }
+  ],
+  "mode": "OFFLINE full Sigstore verification + id-pin (.1.17), TOCTOU-proof"
+}
+exit=2

@@ -1,0 +1,11 @@
+hand-off material size (bytes):
+  handoff-P-to-1002.json            158
+  handoff-P-to-1002.sig              70
+  handoff-P-to-1002.cert.pem       2089
+  (sealed R3b total: 2317 B = statement 158 + signature 70 + certificate 2089 PEM)
+
+verify time, 500 reps, no hand-off:
+bench n=500 median_us=641.1 p90_us=735.0
+verify time, 500 reps, WITH hand-off P->1002:
+bench n=500 median_us=1252.8 p90_us=1581.9
+  (sealed R3b medians: 675.5 us without, 1277.7 us with; p90 1238.8 / 2353.0 us)

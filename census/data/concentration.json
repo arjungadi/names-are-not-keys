@@ -1,0 +1,256 @@
+{
+  "cohort": "FREED = the 8,046 genuinely-freed identities (claimability live == 'ABSENT'). Every `freed_*` figure in this file, including single_org_concentration and top20_freed, is over that cohort and is the same cohort the paper prints. The raw DANGLING_404 signal (8,451 handles / 9,716,382 attestations) is NOT used here except under the explicitly labelled superseded_raw_dangling404_cohort key.",
+  "all_github_identities": {
+    "gini": 0.9882,
+    "top1_share": 69.058,
+    "top5_share": 79.832,
+    "top10_share": 82.128,
+    "top16_share": 83.479,
+    "top50_share": 86.374,
+    "top100_share": 88.012,
+    "top963_share": 92.898,
+    "top1000_share": 92.973,
+    "n_identities_for_50pct_of_mass": 1,
+    "n_identities_for_90pct_of_mass": 239,
+    "n": 208541,
+    "total": 311581466
+  },
+  "freed_identities": {
+    "gini": 0.9927,
+    "top1_share": 51.989,
+    "top5_share": 89.36,
+    "top10_share": 93.092,
+    "top16_share": 94.046,
+    "top50_share": 95.956,
+    "top100_share": 96.775,
+    "top963_share": 99.226,
+    "top1000_share": 99.255,
+    "n_identities_for_50pct_of_mass": 1,
+    "n_identities_for_90pct_of_mass": 6,
+    "n": 8046,
+    "total": 8828046
+  },
+  "freed_identities_packages_consumed": {
+    "gini": 0.5355,
+    "top1_share": 4.557,
+    "top5_share": 12.714,
+    "top10_share": 17.91,
+    "top16_share": 22.119,
+    "top50_share": 35.994,
+    "top100_share": 46.531,
+    "top963_share": 88.621,
+    "top1000_share": 89.695,
+    "n_identities_for_50pct_of_mass": 123,
+    "n_identities_for_90pct_of_mass": 1011,
+    "n": 1355,
+    "total": 3445
+  },
+  "downstream_weekly_downloads": {
+    "gini": 0.983,
+    "top1_share": 33.783,
+    "top5_share": 94.647,
+    "top10_share": 98.69,
+    "top16_share": 99.101,
+    "top50_share": 99.741,
+    "top100_share": 99.945,
+    "n_identities_for_50pct_of_mass": 2,
+    "n_identities_for_90pct_of_mass": 4,
+    "n": 258,
+    "total": 2806159
+  },
+  "note": "Gini is over attestation COUNT per identity. A Gini near 1.0 means the exploitable mass is carried by a handful of identities.",
+  "single_org_concentration": {
+    "largest_identity_overall": {
+      "owner": "TOP-SIGNER-1",
+      "attestations": 215172834,
+      "pct_of_311_6M": 69.06
+    },
+    "top_signer_two_handles_pct": 76.13,
+    "lfh_family_freed_handles": 16,
+    "lfh_family_freed_attestations": 7911056,
+    "lfh_family_pct_of_freed_mass": 89.61,
+    "freed_mass_excluding_lfh_family": 916990,
+    "freed_handles_excluding_lfh_family": 8030,
+    "consequential_ge100_total": 807,
+    "consequential_ge100_lfh_family": 14,
+    "consequential_ge100_non_lfh": 793,
+    "lfh_family_list": [
+      {
+        "owner": "ID-024",
+        "attestations": 4589627
+      },
+      {
+        "owner": "ID-025",
+        "attestations": 1835463
+      },
+      {
+        "owner": "ID-026",
+        "attestations": 614497
+      },
+      {
+        "owner": "ID-027",
+        "attestations": 604937
+      },
+      {
+        "owner": "ID-029",
+        "attestations": 129613
+      },
+      {
+        "owner": "ID-030",
+        "attestations": 124806
+      },
+      {
+        "owner": "ID-021",
+        "attestations": 6072
+      },
+      {
+        "owner": "ID-189",
+        "attestations": 2971
+      },
+      {
+        "owner": "ID-190",
+        "attestations": 1093
+      },
+      {
+        "owner": "ID-191",
+        "attestations": 687
+      },
+      {
+        "owner": "ID-192",
+        "attestations": 492
+      },
+      {
+        "owner": "ID-193",
+        "attestations": 336
+      },
+      {
+        "owner": "ID-194",
+        "attestations": 274
+      },
+      {
+        "owner": "ID-195",
+        "attestations": 122
+      },
+      {
+        "owner": "ID-196",
+        "attestations": 38
+      },
+      {
+        "owner": "ID-197",
+        "attestations": 28
+      }
+    ],
+    "verdict": "Over the genuinely-freed 8,046 cohort: the 8,828,046 exploitable mass is 89.61% one company's freed org handles and the 311.6M ceiling is ~69% one company's handle. The COUNT-based results (8,046 freed handles; 807 consequential, 793 of them non-LFH) are the robust ones."
+  },
+  "superseded_raw_dangling404_cohort": {
+    "n": 8451,
+    "total": 9716382,
+    "gini": 0.9917,
+    "lfh_family_freed_handles": 16,
+    "lfh_family_freed_attestations": 7911056,
+    "lfh_family_pct_of_freed_mass": 81.42,
+    "note": "The raw DANGLING_404 cohort, before the 405 live enterprise-managed false positives were removed. Superseded by the 8,046 cohort above."
+  },
+  "top20_freed": [
+    {
+      "owner": "ID-024",
+      "attestations": 4589627,
+      "pct_of_freed_mass": 51.989
+    },
+    {
+      "owner": "ID-025",
+      "attestations": 1835463,
+      "pct_of_freed_mass": 20.791
+    },
+    {
+      "owner": "ID-026",
+      "attestations": 614497,
+      "pct_of_freed_mass": 6.961
+    },
+    {
+      "owner": "ID-027",
+      "attestations": 604937,
+      "pct_of_freed_mass": 6.852
+    },
+    {
+      "owner": "ID-028",
+      "attestations": 244253,
+      "pct_of_freed_mass": 2.767
+    },
+    {
+      "owner": "ID-029",
+      "attestations": 129613,
+      "pct_of_freed_mass": 1.468
+    },
+    {
+      "owner": "ID-030",
+      "attestations": 124806,
+      "pct_of_freed_mass": 1.414
+    },
+    {
+      "owner": "ID-014",
+      "attestations": 26705,
+      "pct_of_freed_mass": 0.303
+    },
+    {
+      "owner": "ID-031",
+      "attestations": 26426,
+      "pct_of_freed_mass": 0.299
+    },
+    {
+      "owner": "ID-032",
+      "attestations": 21870,
+      "pct_of_freed_mass": 0.248
+    },
+    {
+      "owner": "ID-015",
+      "attestations": 20631,
+      "pct_of_freed_mass": 0.234
+    },
+    {
+      "owner": "ID-273",
+      "attestations": 16714,
+      "pct_of_freed_mass": 0.189
+    },
+    {
+      "owner": "ID-274",
+      "attestations": 14441,
+      "pct_of_freed_mass": 0.164
+    },
+    {
+      "owner": "ID-016",
+      "attestations": 11237,
+      "pct_of_freed_mass": 0.127
+    },
+    {
+      "owner": "ID-017",
+      "attestations": 10774,
+      "pct_of_freed_mass": 0.122
+    },
+    {
+      "owner": "ID-275",
+      "attestations": 10432,
+      "pct_of_freed_mass": 0.118
+    },
+    {
+      "owner": "ID-018",
+      "attestations": 9442,
+      "pct_of_freed_mass": 0.107
+    },
+    {
+      "owner": "ID-019",
+      "attestations": 9265,
+      "pct_of_freed_mass": 0.105
+    },
+    {
+      "owner": "ID-276",
+      "attestations": 8623,
+      "pct_of_freed_mass": 0.098
+    },
+    {
+      "owner": "ID-277",
+      "attestations": 7794,
+      "pct_of_freed_mass": 0.088
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "schema": "nak/both_axes/2",
+  "convention": "case-folded owner join (GitHub handles are case-insensitive) -- CANONICAL; exact-case companion also emitted",
+  "renamed_freed_owners": 3568,
+  "both_axes_packages": {
+    "total": 2614,
+    "by_system": {
+      "NPM": 1817,
+      "PYPI": 796,
+      "RUBYGEMS": 1
+    }
+  },
+  "registrable_today_subset": {
+    "total": 2597,
+    "by_system": {
+      "NPM": 1803,
+      "PYPI": 793,
+      "RUBYGEMS": 1
+    }
+  },
+  "owners_with_consumed_pkg": {
+    "total": 1045,
+    "registrable_today": 1040
+  },
+  "depended_upon": {
+    "total": 643,
+    "by_system": {
+      "NPM": 560,
+      "PYPI": 83
+    }
+  },
+  "downstream_dependents_total": 1526,
+  "exact_case_variant": {
+    "note": "matches only when recorded cases are identical; case variants of one name count separately.",
+    "renamed_freed_owners": 3578,
+    "owners_with_consumed_pkg": {
+      "total": 1045,
+      "registrable_today": 1040
+    },
+    "both_axes_packages": {
+      "total": 2611,
+      "by_system": {
+        "NPM": 1814,
+        "PYPI": 796,
+        "RUBYGEMS": 1
+      }
+    },
+    "registrable_today_subset": {
+      "total": 2594,
+      "by_system": {
+        "NPM": 1800,
+        "PYPI": 793,
+        "RUBYGEMS": 1
+      }
+    }
+  }
+}

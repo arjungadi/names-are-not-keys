@@ -1,0 +1,45 @@
+Script started on 2026-11-25 18:08:49+00:00 [COMMAND="bash r5a-setup.sh" <not executed on terminal>]
+===== R5 SETUP =====
+2026-11-25T18:08:49Z
+Linux 7.0.0-1018-aws x86_64
+--- install tofu to /usr/local/bin ---
+OpenTofu v1.12.5
+on linux_amd64
+--- create local user nak ---
+--- place setup.sh + registry_server.py in /home/nak ---
+--- /etc/hosts entry (registry.nak.local -> 127.0.0.1) ---
+127.0.0.1 registry.nak.local
+--- run the PoC setup.sh as nak (generates CA, GPG keys X/Y, provider zips, baseline registry state) ---
+=== [1] Local CA + server cert for registry.nak.local ===
+  CA + cert created.
+=== [2] GPG keys X (owner) and Y (re-registrant) ===
+gpg: checking the trustdb
+gpg: marginals needed: 3  completes needed: 1  trust model: pgp
+gpg: depth: 0  valid:   1  signed:   0  trust: 0-, 0q, 0n, 0m, 0f, 1u
+gpg: checking the trustdb
+gpg: marginals needed: 3  completes needed: 1  trust model: pgp
+gpg: depth: 0  valid:   1  signed:   0  trust: 0-, 0q, 0n, 0m, 0f, 1u
+  X fpr=B4EB3A04D6E9557208CAA62EA93E89C783D8D619  key_id=A93E89C783D8D619
+  Y fpr=C7D1ACDE0EDB9AE38F60C69BB91871A2DF559A9D  key_id=B91871A2DF559A9D
+=== [3] Build provider zips (v1.0.0 = owner X, v1.0.1 = re-registrant Y) ===
+  built v1.0.0 and v1.0.1 zips.
+=== [4] Sign each version's SHA256SUMS (baseline: X signs 1.0.0, Y signs 1.0.1) ===
+  signed.
+=== [5] Registry state -- BASELINE: only v1.0.0 published, signed by X ===
+=== [6] Consumer tofu config pinned to the namespace ===
+DONE. FPRX=B4EB3A04D6E9557208CAA62EA93E89C783D8D619 FPRY=C7D1ACDE0EDB9AE38F60C69BB91871A2DF559A9D
+--- captured key ids (short, as tofu prints them) ---
+X.keyid=A93E89C783D8D619
+Y.keyid=B91871A2DF559A9D
+--- full fingerprints ---
+X fpr=B4EB3A04D6E9557208CAA62EA93E89C783D8D619
+Y fpr=C7D1ACDE0EDB9AE38F60C69BB91871A2DF559A9D
+--- trust the local CA system-wide ---
+Running hooks in /etc/ca-certificates/update.d...
+done.
+--- baseline registry state ---
+{ "versions": { "1.0.0": { "key": "X" } } }
+===== R5 SETUP DONE =====
+2026-11-25T18:08:50Z
+
+Script done on 2026-11-25 18:08:50+00:00 [COMMAND_EXIT_CODE="0"]

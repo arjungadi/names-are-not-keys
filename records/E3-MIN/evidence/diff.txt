@@ -1,0 +1,13 @@
+field      before -> after                                         verdict
+------------------------------------------------------------------------------------------------
+SAN        https://github.com/fixture-name-e3-trunc  -> https://github.com/fixture-name-e3-truncUNCHANGED  (identity the verifier pins)
+.1.8       https://token.actions.github  -> https://token.actions.githubUNCHANGED  (issuer)
+.1.9       https://github.com/fixture-name-e3-trunc  -> https://github.com/fixture-name-e3-truncUNCHANGED  (build signer URI (MUST))
+.1.12      https://github.com/fixture-name-e3-trunc  -> https://github.com/fixture-name-e3-truncUNCHANGED  (source repo URI (mutable))
+.1.15      P_REPO_ID_E3                    -> S_REPO_ID_E3                CHANGED    (source repo ID (immutable))
+.1.16      https://github.com/fixture-name-e3-trunc  -> https://github.com/fixture-name-e3-truncUNCHANGED  (source repo owner URI (mutable))
+.1.17      P_OWNER_ID_E3                     -> S_OWNER_ID_E3                 CHANGED    (source repo owner ID (immutable))
+.1.24      repo:fixture-name-e3@P_OWNER_ID_E3/re  -> repo:fixture-name-e3@S_OWNER_ID_E3/reCHANGED    (token subject (raw sub))
+
+.1.24 regime: immutable -> immutable
+SAN entry count: 1 -> 1 (Fulcio spec requires exactly 1)

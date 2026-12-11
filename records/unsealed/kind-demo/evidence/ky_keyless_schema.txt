@@ -1,0 +1,47 @@
+GROUP:      kyverno.io
+KIND:       ClusterPolicy
+VERSION:    v1
+
+FIELD: keyless <Object>
+
+
+DESCRIPTION:
+    Keyless is a set of attribute used to verify a Sigstore keyless attestor.
+    See https://github.com/sigstore/cosign/blob/main/KEYLESS.md.
+    
+FIELDS:
+  additionalExtensions	<map[string]string>
+    AdditionalExtensions are certificate-extensions used for keyless signing.
+
+  ctlog	<Object>
+    CTLog (certificate timestamp log) provides a configuration for validation of
+    Signed Certificate
+    Timestamps (SCTs). If the value is unset, the default behavior by Cosign is
+    used.
+
+  issuer	<string>
+    Issuer is the certificate issuer used for keyless signing.
+
+  issuerRegExp	<string>
+    IssuerRegExp is the regular expression to match certificate issuer used for
+    keyless signing.
+
+  rekor	<Object>
+    Rekor provides configuration for the Rekor transparency log service. If an
+    empty object
+    is provided the public instance of Rekor (https://rekor.sigstore.dev) is
+    used.
+
+  roots	<string>
+    Roots is an optional set of PEM encoded trusted root certificates.
+    If not provided, the system roots are used.
+
+  subject	<string>
+    Subject is the verified identity used for keyless signing, for example the
+    email address.
+
+  subjectRegExp	<string>
+    SubjectRegExp is the regular expression to match identity used for keyless
+    signing, for example the email address.
+
+

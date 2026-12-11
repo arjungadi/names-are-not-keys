@@ -1,0 +1,50 @@
+===== TOOL INSTALL =====
+2026-11-25T17:57:35Z
+Linux 7.0.0-1018-aws x86_64
+--- OpenTofu v1.12.5 ---
+OK   tofu_1.12.5_linux_amd64.zip  dade9650e6b74fc7a8b986bd8717497d32f9e09cf82e479afef4977fa3085536
+--- cosign v3.1.4 ---
+OK   cosign  424e2c97d0b45fd7a6b608a87f090f35633f4c23ece5f092d48bba11aaf4bbfa
+--- gh 2.104.0 ---
+OK   gh_2.104.0_linux_amd64.tar.gz  98cb101ad87dbbd3f6b2f2bfcbd43197ccd07643140121d8a9cfaa91eadbc24e
+--- slsa-verifier v2.7.1 ---
+slsa: computed sha256=946dbec729094195e88ef78e1734324a27869f03e2c6bd2f61cbc06bd5350339 (published checksum not auto-fetched)
+--- kind v0.24.0 ---
+OK   kind  b89aada5a39d620da3fcd16435b7f28d858927dd53f92cbac77686b0588b600d
+--- kubectl v1.31.0 ---
+OK   kubectl  7c27adc64a84d1c0cc3dcf7bf4b6e916cc00f3f576a2dbac51b318d926032437
+--- helm v3.16.3 ---
+OK   helm-v3.16.3-linux-amd64.tar.gz  f5355c79190951eed23c5432a3b920e071f4c00a64f75e077de0dd4cb7b294ea
+--- go 1.23.4 ---
+OK   go1.23.4.linux-amd64.tar.gz  6924efde5de86fe277676e929dc9917d466efa02fb934197bc2eba35d5680971
+--- versions ---
+OpenTofu v1.12.5
+on linux_amd64
+GitVersion:    v3.1.4
+gh version 2.104.0 (2026-11-12)
+GitVersion:    2.7.1
+kind version 0.24.0
+Client Version: v1.31.0
+Kustomize Version: v5.4.2
+v3.16.3+gcfd0749
+go version go1.23.4 linux/amd64
+--- binary sha256 ---
+424e2c97d0b45fd7a6b608a87f090f35633f4c23ece5f092d48bba11aaf4bbfa  /home/ubuntu/nak/bin/cosign
+fca7ac8a8386e3ad65c9a96a96cbf272d1dcc4f76de174dae91d54e50729e240  /home/ubuntu/nak/bin/gh
+6a1dffedcf78a687aedc71a918cff0af8f0988184488dddb3615e24abc4e7f2b  /home/ubuntu/nak/bin/helm
+b89aada5a39d620da3fcd16435b7f28d858927dd53f92cbac77686b0588b600d  /home/ubuntu/nak/bin/kind
+7c27adc64a84d1c0cc3dcf7bf4b6e916cc00f3f576a2dbac51b318d926032437  /home/ubuntu/nak/bin/kubectl
+946dbec729094195e88ef78e1734324a27869f03e2c6bd2f61cbc06bd5350339  /home/ubuntu/nak/bin/slsa-verifier
+36dae7ca1e4f1552a6faef27179dc16ef403203e956f31416c17b3d87a38c3f4  /home/ubuntu/nak/bin/tofu
+c4859c0d97fe48a45d348c8ceba892a5c2ca1d7f3e429cf3ea4f2c0dae5cc406  /usr/local/go/bin/go
+--- listening sockets (expect only sshd public) ---
+State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess
+LISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*          
+LISTEN 0      4096      127.0.0.54:53         0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:32835      0.0.0.0:*          
+LISTEN 0      4096         0.0.0.0:22         0.0.0.0:*          
+LISTEN 0      4096            [::]:22            [::]:*          
+===== TOOL INSTALL DONE =====
+2026-11-25T17:58:00Z
+slsa-verifier-linux-amd64 published-digest(from release .intoto.jsonl)=946dbec729094195e88ef78e1734324a27869f03e2c6bd2f61cbc06bd5350339 computed=946dbec729094195e88ef78e1734324a27869f03e2c6bd2f61cbc06bd5350339
+zip (added 2026-11-25T18:04:27Z): This is Zip 3.0 (July 5th 2008), by Info-ZIP.

@@ -1,0 +1,17 @@
+2026-11-16T18:42:22.513Z	[34mINFO[0m	app/grpc.go:242	listening on grpc at 127.0.0.1:5566
+2026-11-16T18:42:22.513Z	[34mINFO[0m	app/http.go:138	listening on http at 127.0.0.1:5565
+2026-11-16T18:42:22.513Z	[34mINFO[0m	app/grpc.go:290	listening on grpc at @fulcio-legacy-grpc-socket
+2026-11-16T18:42:27.714Z	[34mINFO[0m	server/grpc_server.go:193	Skipping CT log upload.	{"requestID": "1GzyktyL"}
+2026-11-16T18:42:27.715Z	[35mDEBUG[0m	log/log.go:106	finished unary call with code OK	{"grpc.start_time": "2026-11-16T18:42:27Z", "system": "grpc", "span.kind": "server", "grpc.service": "dev.sigstore.fulcio.v2.CA", "grpc.method": "CreateSigningCertificate", "grpc.code": "OK", "requestID": "1GzyktyL", "grpc.time_ms": 3.32}
+2026-11-16T18:42:28.033Z	[34mINFO[0m	server/grpc_server.go:193	Skipping CT log upload.	{"requestID": "h4CUuKtO"}
+2026-11-16T18:42:28.033Z	[35mDEBUG[0m	log/log.go:106	finished unary call with code OK	{"grpc.start_time": "2026-11-16T18:42:28Z", "system": "grpc", "span.kind": "server", "grpc.service": "dev.sigstore.fulcio.v2.CA", "grpc.method": "CreateSigningCertificate", "grpc.code": "OK", "requestID": "h4CUuKtO", "grpc.time_ms": 1.314}
+2026-11-16T18:42:28.341Z	[34mINFO[0m	server/grpc_server.go:193	Skipping CT log upload.	{"requestID": "RylaiyJP"}
+2026-11-16T18:42:28.341Z	[35mDEBUG[0m	log/log.go:106	finished unary call with code OK	{"grpc.start_time": "2026-11-16T18:42:28Z", "system": "grpc", "span.kind": "server", "grpc.service": "dev.sigstore.fulcio.v2.CA", "grpc.method": "CreateSigningCertificate", "grpc.code": "OK", "requestID": "RylaiyJP", "grpc.time_ms": 1.368}
+2026-11-16T18:42:28.655Z	[34mINFO[0m	server/grpc_server.go:193	Skipping CT log upload.	{"requestID": "eowHZaoN"}
+2026-11-16T18:42:28.655Z	[35mDEBUG[0m	log/log.go:106	finished unary call with code OK	{"grpc.start_time": "2026-11-16T18:42:28Z", "system": "grpc", "span.kind": "server", "grpc.service": "dev.sigstore.fulcio.v2.CA", "grpc.method": "CreateSigningCertificate", "grpc.code": "OK", "requestID": "eowHZaoN", "grpc.time_ms": 1.203}
+2026-11-16T18:42:33.109Z	[34mINFO[0m	app/serve.go:563	stopped prom server
+2026-11-16T18:42:33.109Z	[34mINFO[0m	app/http.go:152	stopped http server
+2026-11-16T18:42:33.109Z	[34mINFO[0m	app/http.go:170	http server shutdown
+2026-11-16T18:42:33.109Z	[34mINFO[0m	app/serve.go:569	prom server shutdown
+2026-11-16T18:42:33.109Z	[34mINFO[0m	app/grpc.go:253	stopped grpc server
+2026-11-16T18:42:33.109Z	[34mINFO[0m	app/grpc.go:266	grpc server shutdown

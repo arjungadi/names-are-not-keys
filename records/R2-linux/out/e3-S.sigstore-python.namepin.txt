@@ -1,0 +1,3 @@
+$ /home/ubuntu/nak/venv/bin/python harness/py_verify.py inputs/trusted_root.json inputs/e3-S.bundle.jsonl inputs/e3-S.artifact.bin https://github.com/fixture-name-e3/release-fixture/.github/workflows/release.yml@refs/heads/main https://token.actions.githubusercontent.com
+ACCEPT subject.sha256=SHA256_E3_S_ARTIFACT
+exit=0

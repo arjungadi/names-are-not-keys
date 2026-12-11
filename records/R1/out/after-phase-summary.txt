@@ -1,0 +1,4 @@
+successor runs: release-fixture=RUNID_R1_S_A (success) release-fixture-immutable=RUNID_R1_S_B (failure=H-block)
+after release-fixture: fetched sha256 differs; SAN-DER identical (SANDER_SHA256_R1_A...); owner_id S_OWNER_ID_R1 (successor)
+name/owner pins N1-N4 ACCEPT; id pins I1-I3 REJECT
+immutable arm: successor could not publish v1 (H-block); release URL 404

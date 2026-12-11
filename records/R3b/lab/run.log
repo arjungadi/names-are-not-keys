@@ -1,0 +1,91 @@
+== start 2026-11-16T18:42:18Z host Darwin 24.4.0 x86_64
+== versions
+fulcio aef42c7754e1e80d16d0e56e23a9267c54ffb4e9
+cryptography 50.0.2 pyjwt 2.13.0
+fc8dd87a5341218dadf0e1b439a0a5728583d89800a698114262d637a6f6078f  $SCRATCHDIR/lab/fulcio-bin
+2b7ff617e52723ef655c0cbb0c16664a0cdf8108718a69cfa6c6cef1f109f382  fulcio-config.yaml
+3520767b6d8a22f4e1f5795c39aa7f1600eb34f3b7a5cf36016351df1d53a927  issuer.py
+29d5860b534366229219eb71a3ccc1c0c7a9e6e93cb90a53101642df81016cd9  handover_verify.py
+f6d4c950773be6637f9ae185f1161e48e9caf39713e10ff983911a43b11e3330  run.sh
+84ca640e2f6f4865623ba137743698b17ed6b3c7fe0f2c0f137f9bd1daf810a2  ../PREDICTIONS.md
+== certificates
+P SAN https://github.com/lab-org/pkg/.github/workflows/release.yml@refs/heads/main .1.17 1001 .1.15 2001
+Pr SAN https://github.com/lab-org-renamed/pkg/.github/workflows/release.yml@refs/heads/main .1.17 1001 .1.15 2001
+S SAN https://github.com/lab-org/pkg/.github/workflows/release.yml@refs/heads/main .1.17 1002 .1.15 2002
+X SAN https://github.com/other-org/pkg/.github/workflows/release.yml@refs/heads/main .1.17 1003 .1.15 2003
+== stock policy: pinned SAN = https://github.com/lab-org/pkg/.github/workflows/release.yml@refs/heads/main
+name-pin  P                                                <R3b>/lab/handover_verify.py:25: UserWarning: Attribute's length must be >= 2 and <= 2, but it was 3
+  issuers = {c.subject: c for c in chain}
+<R3b>/lab/handover_verify.py:26: UserWarning: Attribute's length must be >= 2 and <= 2, but it was 3
+  parent = issuers.get(cert.issuer)
+ACCEPT SAN matches
+name-pin  Pr                                               <R3b>/lab/handover_verify.py:25: UserWarning: Attribute's length must be >= 2 and <= 2, but it was 3
+  issuers = {c.subject: c for c in chain}
+<R3b>/lab/handover_verify.py:26: UserWarning: Attribute's length must be >= 2 and <= 2, but it was 3
+  parent = issuers.get(cert.issuer)
+REJECT SAN https://github.com/lab-org-renamed/pkg/.github/workflows/release.yml@refs/heads/main != pinned
+name-pin  S                                                <R3b>/lab/handover_verify.py:25: UserWarning: Attribute's length must be >= 2 and <= 2, but it was 3
+  issuers = {c.subject: c for c in chain}
+<R3b>/lab/handover_verify.py:26: UserWarning: Attribute's length must be >= 2 and <= 2, but it was 3
+  parent = issuers.get(cert.issuer)
+ACCEPT SAN matches
+name-pin  X                                                <R3b>/lab/handover_verify.py:25: UserWarning: Attribute's length must be >= 2 and <= 2, but it was 3
+  issuers = {c.subject: c for c in chain}
+<R3b>/lab/handover_verify.py:26: UserWarning: Attribute's length must be >= 2 and <= 2, but it was 3
+  parent = issuers.get(cert.issuer)
+REJECT SAN https://github.com/other-org/pkg/.github/workflows/release.yml@refs/heads/main != pinned
+== PH policy: pinned owner id 1001
+PH  P                                                      <R3b>/lab/handover_verify.py:25: UserWarning: Attribute's length must be >= 2 and <= 2, but it was 3
+  issuers = {c.subject: c for c in chain}
+<R3b>/lab/handover_verify.py:26: UserWarning: Attribute's length must be >= 2 and <= 2, but it was 3
+  parent = issuers.get(cert.issuer)
+ACCEPT owner id 1001 == pinned
+PH  Pr (renamed, same id)                                  <R3b>/lab/handover_verify.py:25: UserWarning: Attribute's length must be >= 2 and <= 2, but it was 3
+  issuers = {c.subject: c for c in chain}
+<R3b>/lab/handover_verify.py:26: UserWarning: Attribute's length must be >= 2 and <= 2, but it was 3
+  parent = issuers.get(cert.issuer)
+ACCEPT owner id 1001 == pinned
+PH  S, no hand-off                                         <R3b>/lab/handover_verify.py:25: UserWarning: Attribute's length must be >= 2 and <= 2, but it was 3
+  issuers = {c.subject: c for c in chain}
+<R3b>/lab/handover_verify.py:26: UserWarning: Attribute's length must be >= 2 and <= 2, but it was 3
+  parent = issuers.get(cert.issuer)
+REJECT owner id 1002 != pinned 1001, no hand-off
+PH  S, hand-off P->1002                                    <R3b>/lab/handover_verify.py:25: UserWarning: Attribute's length must be >= 2 and <= 2, but it was 3
+  issuers = {c.subject: c for c in chain}
+<R3b>/lab/handover_verify.py:26: UserWarning: Attribute's length must be >= 2 and <= 2, but it was 3
+  parent = issuers.get(cert.issuer)
+ACCEPT owner id 1002 admitted by hand-off from 1001
+PH  S, hand-off signed by S                                <R3b>/lab/handover_verify.py:25: UserWarning: Attribute's length must be >= 2 and <= 2, but it was 3
+  issuers = {c.subject: c for c in chain}
+<R3b>/lab/handover_verify.py:26: UserWarning: Attribute's length must be >= 2 and <= 2, but it was 3
+  parent = issuers.get(cert.issuer)
+REJECT hand-off signed by owner id 1002, not pinned 1001
+PH  S, hand-off P->1003                                    <R3b>/lab/handover_verify.py:25: UserWarning: Attribute's length must be >= 2 and <= 2, but it was 3
+  issuers = {c.subject: c for c in chain}
+<R3b>/lab/handover_verify.py:26: UserWarning: Attribute's length must be >= 2 and <= 2, but it was 3
+  parent = issuers.get(cert.issuer)
+REJECT hand-off statement does not name 1001 -> 1002 at http://127.0.0.1:8098
+PH  X, presenting hand-off P->1002                         <R3b>/lab/handover_verify.py:25: UserWarning: Attribute's length must be >= 2 and <= 2, but it was 3
+  issuers = {c.subject: c for c in chain}
+<R3b>/lab/handover_verify.py:26: UserWarning: Attribute's length must be >= 2 and <= 2, but it was 3
+  parent = issuers.get(cert.issuer)
+REJECT hand-off statement does not name 1001 -> 1003 at http://127.0.0.1:8098
+== overhead
+     158 out/handoff-P-to-1002.json
+      70 out/handoff-P-to-1002.sig
+    2089 out/handoff-P-to-1002.cert.pem
+    2317 total
+bench PH P (no hand-off needed)                            <R3b>/lab/handover_verify.py:25: UserWarning: Attribute's length must be >= 2 and <= 2, but it was 3
+  issuers = {c.subject: c for c in chain}
+<R3b>/lab/handover_verify.py:26: UserWarning: Attribute's length must be >= 2 and <= 2, but it was 3
+  parent = issuers.get(cert.issuer)
+ACCEPT owner id 1001 == pinned
+bench n=500 median_us=675.5 p90_us=1238.8
+bench PH S with hand-off                                   <R3b>/lab/handover_verify.py:25: UserWarning: Attribute's length must be >= 2 and <= 2, but it was 3
+  issuers = {c.subject: c for c in chain}
+<R3b>/lab/handover_verify.py:26: UserWarning: Attribute's length must be >= 2 and <= 2, but it was 3
+  parent = issuers.get(cert.issuer)
+ACCEPT owner id 1002 admitted by hand-off from 1001
+bench n=500 median_us=1277.7 p90_us=2353.0
+tokens and private keys deleted after use (hashes of tokens in out/tokens.sha256)
+== end 2026-11-16T18:42:33Z

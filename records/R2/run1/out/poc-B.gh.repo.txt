@@ -1,0 +1,2 @@
+$ tools/gh_2.104.0_macOS_amd64/bin/gh attestation verify inputs/poc-B.artifact.bin --bundle inputs/poc-B.bundle.jsonl --repo fixture-name-poc/pkg --custom-trusted-root inputs/trusted_root.jsonl
+exit=0

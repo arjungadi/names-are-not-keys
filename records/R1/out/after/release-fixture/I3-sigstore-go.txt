@@ -1,0 +1,3 @@
+$ $HOME/nak-tools/go_verify out/after/release-fixture/trusted_root.json out/after/release-fixture/bundle.jsonl SHA256_R1_S_A_ARTIFACT https://github.com/fixture-name-r1/release-fixture/.github/workflows/release.yml@refs/heads/main https://token.actions.githubusercontent.com P_OWNER_ID_R1
+REJECT failed to verify certificate identity: no matching CertificateIdentity found, last error: expected SourceRepositoryOwnerIdentifier to be "P_OWNER_ID_R1", got "S_OWNER_ID_R1"
+exit=1

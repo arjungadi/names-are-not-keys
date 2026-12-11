@@ -1,0 +1,5 @@
+# npm-poc: not sealed
+
+These folders (`npm-tp/` and `npm-tp-tofu/`, runs 2026-08-05 to 2026-08-09) were never sealed. Contents: GitHub Actions logs of the npm trusted-publishing runs on self-owned packages (baseline, the failed first attack attempt, and the successful trust-on-first-use variant), the result note, and the consumer `npm audit signatures` transcript. Secrets in the Actions logs appear masked (`***`) as GitHub printed them.
+
+Evidence class: output of our own experiment runs (raw observations), **not hash-sealed at run time**. Integrity before this release rests on our local copy only; the hashes in `ORIGINAL-SHA256SUMS` were computed at release-build time (2026-11-28), not when the run happened. `SANITIZATION.tsv` lists every original file with its status (verbatim / redacted / withheld). Fixture account names, numeric ids, Rekor log indices, run ids, commit and subject digests are replaced by labels in the text files; the production Sigstore bundles, attestations and certificates of the fixture accounts ship unchanged (status `verbatim`), next to `*.withheld.json` stubs with derived, labelled fields.

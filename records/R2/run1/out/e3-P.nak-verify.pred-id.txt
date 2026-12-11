@@ -1,0 +1,24 @@
+$ $SCRATCHDIR/r2/pyenv/bin/python <nak-verify v3>/nak-verify.py verify inputs/e3-P.bundle.jsonl P_OWNER_ID_E3 --artifact inputs/e3-P.artifact.bin --san https://github.com/fixture-name-e3/release-fixture/.github/workflows/release.yml@refs/heads/main --trusted-root inputs/trusted_root.json
+Traceback (most recent call last):
+  File "<R2>/<nak-verify v3>/nak-verify.py", line 393, in <module>
+    sys.exit(main(sys.argv[1:]))
+             ^^^^^^^^^^^^^^^^^^
+  File "<R2>/<nak-verify v3>/nak-verify.py", line 375, in main
+    return _cmd_verify(argv[1:])
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<R2>/<nak-verify v3>/nak-verify.py", line 350, in _cmd_verify
+    verdict, reason, results = verify_offline(
+                               ^^^^^^^^^^^^^^^
+  File "<R2>/<nak-verify v3>/nak-verify.py", line 242, in verify_offline
+    r = _verify_one(verifier, pol, bits, doc, trusted_owner_id, artifact_sha256)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<R2>/<nak-verify v3>/nak-verify.py", line 162, in _verify_one
+    got = check_owner_id(bundle.signing_certificate, trusted_owner_id)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<R2>/<nak-verify v3>/nak-verify.py", line 95, in check_owner_id
+    got = owner_id_of(cert)
+          ^^^^^^^^^^^^^^^^^
+  File "<R2>/<nak-verify v3>/nak-verify.py", line 75, in owner_id_of
+    from pyasn1.codec.der.decoder import decode as der_decode
+ModuleNotFoundError: No module named 'pyasn1'
+exit=1

@@ -1,0 +1,18 @@
+{
+ "schema": "nak/indeterminate_profile/1",
+ "sample_n": 60,
+ "classes": {
+  "SAME_ENTITY": 24,
+  "DIFFERENT_PARTY": 1,
+  "INDETERMINATE": 35
+ },
+ "indeterminate": 35,
+ "indeterminate_empty_no_repos_events_name_bio": 24,
+ "of_which_profile_record_missing": 1,
+ "indeterminate_with_profile_record": 34,
+ "indeterminate_no_repos": 25,
+ "indeterminate_no_events": 33,
+ "indeterminate_no_repos_and_no_events": 25,
+ "definition": "empty = public_repos 0, public event count 0, no display name, no bio (rubric of handover_classify.py)",
+ "profile_fetched": "2026-08-01"
+}

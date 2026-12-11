@@ -1,0 +1,4985 @@
+{
+ "schema": "nak/claims/1",
+ "note": "One entry per paper sentence that contains a number. 'sentence' is a verbatim excerpt (Markdown emphasis and backticks removed). 'rule' gives, per printed value: int = exact integer; dec = derived value rounded half-up to the printed number of decimals; sig2 / sig3 = two / three significant figures; word = number word; version = equal ignoring a leading v; str/date = exact string.",
+ "claims": [
+  {
+   "id": "abs-1",
+   "section": "Abs",
+   "sentence": "Of the 208,520 GitHub-workflow signing identities in the public transparency log, 8,046 have been freed and 4,401 could be registered by anyone",
+   "printed": [
+    "208,520",
+    "8,046",
+    "4,401"
+   ],
+   "derive": "expr",
+   "sources": [
+    "census/data/census.acc.json",
+    "census/data/freed_partition_2026-08-03.json"
+   ],
+   "rule": "int",
+   "rule_text": "integer count, exact; freed and re-registrable counts must agree across census.acc.json and freed_partition",
+   "args": {
+    "vars": {
+     "scanned": [
+      "census/data/census.acc.json",
+      "population",
+      "scanned"
+     ],
+     "rows": [
+      "census/data/census.acc.json",
+      "population",
+      "census_rows"
+     ],
+     "entries": [
+      "census/data/census.acc.json",
+      "population",
+      "attestations_total"
+     ],
+     "freed": [
+      "census/data/freed_partition_2026-08-03.json",
+      "n_freed"
+     ],
+     "freed_acc": [
+      "census/data/census.acc.json",
+      "freed",
+      "genuinely_absent"
+     ],
+     "reg": [
+      "census/data/freed_partition_2026-08-03.json",
+      "classes",
+      "REGISTRABLE",
+      "n"
+     ],
+     "reg_acc": [
+      "census/data/census.acc.json",
+      "claimability",
+      "claimable"
+     ]
+    },
+    "values": [
+     "scanned",
+     "freed",
+     "reg"
+    ],
+    "also": [
+     [
+      "freed",
+      "freed_acc"
+     ],
+     [
+      "reg",
+      "reg_acc"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "abs-2",
+   "section": "Abs",
+   "sentence": "The identifier that exposes the forgery is present in 99.995% of signing identities",
+   "printed": [
+    "99.995%"
+   ],
+   "derive": "expr",
+   "sources": [
+    "census/data/census.acc.json"
+   ],
+   "rule": "dec",
+   "rule_text": "percent of owner rows with a .1.17 value, rounded half-up to the printed decimals",
+   "args": {
+    "vars": {
+     "wid": [
+      "census/data/census.acc.json",
+      "owner_id_coverage",
+      "identities_with_owner_id"
+     ],
+     "ids": [
+      "census/data/census.acc.json",
+      "owner_id_coverage",
+      "identities"
+     ]
+    },
+    "values": [
+     "100 * wid / ids"
+    ],
+    "also": []
+   }
+  },
+  {
+   "id": "abs-3",
+   "section": "Abs",
+   "sentence": "Pinning it would require at most 1.37 manual approvals per 1,000 pinned owners per year",
+   "printed": [
+    "1.37"
+   ],
+   "derive": "expr",
+   "sources": [
+    "census/data/false_reject_cost.summary.json"
+   ],
+   "rule": "dec",
+   "rule_text": "events / (owners x window years) x 1000, window = window_days/365.25; rounded to 2 decimals",
+   "args": {
+    "vars": {
+     "ev": [
+      "census/data/false_reject_cost.summary.json",
+      "q4_rotation_demand",
+      "rotation_events_realized_plus_latent"
+     ],
+     "own": [
+      "census/data/false_reject_cost.summary.json",
+      "corpus",
+      "self_signing_handles"
+     ],
+     "days": [
+      "census/data/false_reject_cost.summary.json",
+      "corpus",
+      "window_days"
+     ],
+     "yrs": [
+      "census/data/false_reject_cost.summary.json",
+      "corpus",
+      "window_years"
+     ],
+     "real": [
+      "census/data/false_reject_cost.summary.json",
+      "q1_population_at_risk",
+      "realized_handovers"
+     ],
+     "lat": [
+      "census/data/false_reject_cost.summary.json",
+      "q1_population_at_risk",
+      "latent_handles"
+     ],
+     "fr": [
+      "census/data/false_reject_cost.summary.json",
+      "q1_population_at_risk",
+      "realized_successor_attestations"
+     ],
+     "ss": [
+      "census/data/false_reject_cost.summary.json",
+      "corpus",
+      "self_signed_attestations"
+     ],
+     "bc": [
+      "census/data/false_reject_cost.summary.json",
+      "q3_who_the_false_rejects_are",
+      "brandcluster_successor_attestations"
+     ],
+     "pk": [
+      "census/data/false_reject_cost.summary.json",
+      "q2_hand_labels",
+      "rates",
+      "PUBLIC_HANDOVER_NOTICE",
+      "k_"
+     ],
+     "pn": [
+      "census/data/false_reject_cost.summary.json",
+      "q2_hand_labels",
+      "rates",
+      "PUBLIC_HANDOVER_NOTICE",
+      "n"
+     ],
+     "pwlo": [
+      "census/data/false_reject_cost.summary.json",
+      "q2_hand_labels",
+      "rates",
+      "PUBLIC_HANDOVER_NOTICE",
+      "wilson95",
+      0
+     ],
+     "pwhi": [
+      "census/data/false_reject_cost.summary.json",
+      "q2_hand_labels",
+      "rates",
+      "PUBLIC_HANDOVER_NOTICE",
+      "wilson95",
+      1
+     ],
+     "stored_rate": [
+      "census/data/false_reject_cost.summary.json",
+      "q4_rotation_demand",
+      "rotations_per_1000_pinned_owners_per_year"
+     ]
+    },
+    "values": [
+     "1000 * ev / (own * days / 365.25)"
+    ],
+    "also": [
+     [
+      "real + lat",
+      "ev"
+     ],
+     [
+      "abs(1000 * ev / (own * days / 365.25) - stored_rate) < 0.001",
+      "1 == 1"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "abs-4",
+   "section": "Abs",
+   "sentence": "apply them to 145 identity-binding systems, 39 of which are exposed",
+   "printed": [
+    "145",
+    "39"
+   ],
+   "derive": "appc_tally",
+   "sources": [
+    "classification/systems.csv"
+   ],
+   "rule": "int",
+   "rule_text": "row count and count of verdict 'exposed'",
+   "args": {
+    "fields": [
+     "total",
+     "exposed"
+    ]
+   }
+  },
+  {
+   "id": "abs-5",
+   "section": "Abs",
+   "sentence": "no verification policy by a third party in public code that depends on any of the 4,401 names",
+   "printed": [
+    "4,401"
+   ],
+   "derive": "expr",
+   "sources": [
+    "census/data/census.acc.json",
+    "census/data/freed_partition_2026-08-03.json"
+   ],
+   "rule": "int",
+   "rule_text": "integer count, exact",
+   "args": {
+    "vars": {
+     "scanned": [
+      "census/data/census.acc.json",
+      "population",
+      "scanned"
+     ],
+     "rows": [
+      "census/data/census.acc.json",
+      "population",
+      "census_rows"
+     ],
+     "entries": [
+      "census/data/census.acc.json",
+      "population",
+      "attestations_total"
+     ],
+     "freed": [
+      "census/data/freed_partition_2026-08-03.json",
+      "n_freed"
+     ],
+     "freed_acc": [
+      "census/data/census.acc.json",
+      "freed",
+      "genuinely_absent"
+     ],
+     "reg": [
+      "census/data/freed_partition_2026-08-03.json",
+      "classes",
+      "REGISTRABLE",
+      "n"
+     ],
+     "reg_acc": [
+      "census/data/census.acc.json",
+      "claimability",
+      "claimable"
+     ]
+    },
+    "values": [
+     "reg"
+    ],
+    "also": [
+     [
+      "freed",
+      "freed_acc"
+     ],
+     [
+      "reg",
+      "reg_acc"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s1-1",
+   "section": "1",
+   "sentence": "The public log contains 208,520 GitHub-workflow signing identities; 8,046 of their names have been freed, and 4,401 could be registered by anyone at the time of our probe.",
+   "printed": [
+    "208,520",
+    "8,046",
+    "4,401"
+   ],
+   "derive": "expr",
+   "sources": [
+    "census/data/census.acc.json",
+    "census/data/freed_partition_2026-08-03.json"
+   ],
+   "rule": "int",
+   "rule_text": "integer count, exact",
+   "args": {
+    "vars": {
+     "scanned": [
+      "census/data/census.acc.json",
+      "population",
+      "scanned"
+     ],
+     "rows": [
+      "census/data/census.acc.json",
+      "population",
+      "census_rows"
+     ],
+     "entries": [
+      "census/data/census.acc.json",
+      "population",
+      "attestations_total"
+     ],
+     "freed": [
+      "census/data/freed_partition_2026-08-03.json",
+      "n_freed"
+     ],
+     "freed_acc": [
+      "census/data/census.acc.json",
+      "freed",
+      "genuinely_absent"
+     ],
+     "reg": [
+      "census/data/freed_partition_2026-08-03.json",
+      "classes",
+      "REGISTRABLE",
+      "n"
+     ],
+     "reg_acc": [
+      "census/data/census.acc.json",
+      "claimability",
+      "claimable"
+     ]
+    },
+    "values": [
+     "scanned",
+     "freed",
+     "reg"
+    ],
+    "also": [
+     [
+      "freed",
+      "freed_acc"
+     ],
+     [
+      "reg",
+      "reg_acc"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s1-2",
+   "section": "1",
+   "sentence": "five stock verifiers and two Kubernetes admission controllers accepted the successor's certificates",
+   "printed": [
+    "five",
+    "two"
+   ],
+   "derive": "stack_accepts",
+   "sources": [
+    "records/R2/run.log",
+    "records/unsealed/kind-demo/evidence/"
+   ],
+   "rule": "word",
+   "rule_text": "number of tools accepting S under every name pin in R2 (cosign, gh, sigstore-go/python/js), and controllers admitting the successor-signed pod in the kind demo"
+  },
+  {
+   "id": "s1-3",
+   "section": "1",
+   "sentence": "The owner identifier that tells the two signers apart is present in 99.995% of these identities",
+   "printed": [
+    "99.995%"
+   ],
+   "derive": "expr",
+   "sources": [
+    "census/data/census.acc.json"
+   ],
+   "rule": "dec",
+   "rule_text": "percent, rounded half-up",
+   "args": {
+    "vars": {
+     "wid": [
+      "census/data/census.acc.json",
+      "owner_id_coverage",
+      "identities_with_owner_id"
+     ],
+     "ids": [
+      "census/data/census.acc.json",
+      "owner_id_coverage",
+      "identities"
+     ]
+    },
+    "values": [
+     "100 * wid / ids"
+    ],
+    "also": []
+   }
+  },
+  {
+   "id": "s1-4",
+   "section": "1",
+   "sentence": "against five stock verifiers and two admission controllers (Sections 3 and 6)",
+   "printed": [
+    "five",
+    "two"
+   ],
+   "derive": "stack_accepts",
+   "sources": [
+    "records/R2/run.log",
+    "records/unsealed/kind-demo/evidence/"
+   ],
+   "rule": "word",
+   "rule_text": "as s1-2"
+  },
+  {
+   "id": "s1-5",
+   "section": "1",
+   "sentence": "The identifier that separates the two signers is recorded in 99.995% of signing identities",
+   "printed": [
+    "99.995%"
+   ],
+   "derive": "expr",
+   "sources": [
+    "census/data/census.acc.json"
+   ],
+   "rule": "dec",
+   "rule_text": "percent, rounded half-up",
+   "args": {
+    "vars": {
+     "wid": [
+      "census/data/census.acc.json",
+      "owner_id_coverage",
+      "identities_with_owner_id"
+     ],
+     "ids": [
+      "census/data/census.acc.json",
+      "owner_id_coverage",
+      "identities"
+     ]
+    },
+    "values": [
+     "100 * wid / ids"
+    ],
+    "also": []
+   }
+  },
+  {
+   "id": "s1-6",
+   "section": "1",
+   "sentence": "Four conditions explain which of 145 identity-binding systems are exposed",
+   "printed": [
+    "145"
+   ],
+   "derive": "appc_tally",
+   "sources": [
+    "classification/systems.csv"
+   ],
+   "rule": "int",
+   "rule_text": "row count",
+   "args": {
+    "fields": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "s3-1",
+   "section": "3.1",
+   "sentence": "at the time of our probe, nearly every name freed by a rename could be registered, against about one in five names freed by a deletion",
+   "printed": [
+    "five"
+   ],
+   "derive": "expr",
+   "sources": [
+    "census/data/census.acc.json"
+   ],
+   "rule": "word",
+   "rule_text": "deleted-class re-registrable share 867/4,475 = 19.37%, i.e. about one in 5 (4,475/867 = 5.16, rounded); 'nearly every' is the renamed-class 98.96% (3,533/3,570), checked as >= 95%",
+   "args": {
+    "vars": {
+     "dn": [
+      "census/data/census.acc.json",
+      "claimability",
+      "by_class",
+      "FREED_DELETED",
+      "n"
+     ],
+     "dc": [
+      "census/data/census.acc.json",
+      "claimability",
+      "by_class",
+      "FREED_DELETED",
+      "claimable"
+     ],
+     "rn": [
+      "census/data/census.acc.json",
+      "claimability",
+      "by_class",
+      "FREED_RENAMED",
+      "n"
+     ],
+     "rc": [
+      "census/data/census.acc.json",
+      "claimability",
+      "by_class",
+      "FREED_RENAMED",
+      "claimable"
+     ]
+    },
+    "values": [
+     "int(dn / dc + 0.5)"
+    ],
+    "also": [
+     [
+      "min(rc * 100 - rn * 95, 0)",
+      "0"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s4-1",
+   "section": "4",
+   "sentence": "We enumerate the GitHub-workflow signing identities in the public Rekor log between 2024-01-09 and 2026-07-30.",
+   "printed": [
+    "2024-01-09",
+    "2026-07-30"
+   ],
+   "derive": "expr",
+   "sources": [
+    "census/data/false_reject_cost.summary.json"
+   ],
+   "rule": "date",
+   "rule_text": "first and last signing timestamp of the census window (corpus.window_first/last)",
+   "args": {
+    "vars": {
+     "a": {
+      "date": [
+       "census/data/false_reject_cost.summary.json",
+       "corpus",
+       "window_first"
+      ]
+     },
+     "b": {
+      "date": [
+       "census/data/false_reject_cost.summary.json",
+       "corpus",
+       "window_last"
+      ]
+     }
+    },
+    "values": [
+     "a",
+     "b"
+    ]
+   }
+  },
+  {
+   "id": "s4-2",
+   "section": "4",
+   "sentence": "The log contains 311,581,466 such entries over 208,541 owner rows; we probe 208,520 of them",
+   "printed": [
+    "311,581,466",
+    "208,541",
+    "208,520"
+   ],
+   "derive": "expr",
+   "sources": [
+    "census/data/census.acc.json",
+    "census/data/concentration.json",
+    "census/data/freed_partition_2026-08-03.json"
+   ],
+   "rule": "int",
+   "rule_text": "integer count, exact; totals must agree with concentration.json",
+   "args": {
+    "vars": {
+     "scanned": [
+      "census/data/census.acc.json",
+      "population",
+      "scanned"
+     ],
+     "rows": [
+      "census/data/census.acc.json",
+      "population",
+      "census_rows"
+     ],
+     "entries": [
+      "census/data/census.acc.json",
+      "population",
+      "attestations_total"
+     ],
+     "freed": [
+      "census/data/freed_partition_2026-08-03.json",
+      "n_freed"
+     ],
+     "freed_acc": [
+      "census/data/census.acc.json",
+      "freed",
+      "genuinely_absent"
+     ],
+     "reg": [
+      "census/data/freed_partition_2026-08-03.json",
+      "classes",
+      "REGISTRABLE",
+      "n"
+     ],
+     "reg_acc": [
+      "census/data/census.acc.json",
+      "claimability",
+      "claimable"
+     ],
+     "c_rows": [
+      "census/data/concentration.json",
+      "all_github_identities",
+      "n"
+     ],
+     "c_tot": [
+      "census/data/concentration.json",
+      "all_github_identities",
+      "total"
+     ]
+    },
+    "values": [
+     "entries",
+     "rows",
+     "scanned"
+    ],
+    "also": [
+     [
+      "rows",
+      "c_rows"
+     ],
+     [
+      "entries",
+      "c_tot"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s4-3",
+   "section": "4",
+   "sentence": "excluding 20 enterprise-managed short codes that the public API cannot resolve and one empty owner string",
+   "printed": [
+    "20",
+    "one"
+   ],
+   "derive": "expr",
+   "sources": [
+    "census/data/census.acc.json",
+    "census/data/withheld_input_counts_2026-11-28.json"
+   ],
+   "rule": [
+    "int",
+    "word"
+   ],
+   "rule_text": "counts from the withheld census inputs (counts-only aggregate); they must sum to census rows - scanned",
+   "args": {
+    "vars": {
+     "e": [
+      "census/data/withheld_input_counts_2026-11-28.json",
+      "section4_population",
+      "unscanned_enterprise_short_codes"
+     ],
+     "o": [
+      "census/data/withheld_input_counts_2026-11-28.json",
+      "section4_population",
+      "unscanned_empty_owner"
+     ],
+     "u": [
+      "census/data/withheld_input_counts_2026-11-28.json",
+      "section4_population",
+      "unscanned"
+     ],
+     "r": [
+      "census/data/census.acc.json",
+      "population",
+      "census_rows"
+     ],
+     "sc": [
+      "census/data/census.acc.json",
+      "population",
+      "scanned"
+     ]
+    },
+    "values": [
+     "e",
+     "o"
+    ],
+    "also": [
+     [
+      "e + o",
+      "u"
+     ],
+     [
+      "r - sc",
+      "u"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s4-4",
+   "section": "4",
+   "sentence": "Identities issued to e-mail SANs (6.60% of the log) contain no owner identifier",
+   "printed": [
+    "6.60%"
+   ],
+   "derive": "expr",
+   "sources": [
+    "census/data/census.acc.json",
+    "census/data/email_front_2026-08-03.json"
+   ],
+   "rule": "dec",
+   "rule_text": "e-mail-SAN entries / all Rekor entries, percent",
+   "args": {
+    "vars": {
+     "e": [
+      "census/data/email_front_2026-08-03.json",
+      "corpus",
+      "email_front_attestations"
+     ],
+     "t": [
+      "census/data/email_front_2026-08-03.json",
+      "corpus",
+      "rekor_log_entries"
+     ],
+     "x": [
+      "census/data/census.acc.json",
+      "exposure",
+      "idless_attestations_email_san"
+     ]
+    },
+    "values": [
+     "100 * e / t"
+    ],
+    "also": [
+     [
+      "e",
+      "x"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s4-5",
+   "section": "4",
+   "sentence": "Three owner rows (7 entries) have certificates valid for one to ten years",
+   "printed": [
+    "Three",
+    "7"
+   ],
+   "derive": "expr",
+   "sources": [
+    "census/data/withheld_input_counts_2026-11-28.json"
+   ],
+   "rule": [
+    "word",
+    "int"
+   ],
+   "rule_text": "owner rows whose last_seen (= MAX(NotAfter)) falls after the census window, and their entries; the aggregate records the symptom (NotAfter beyond the window); the validity length itself is not stored",
+   "args": {
+    "vars": {
+     "n": [
+      "census/data/withheld_input_counts_2026-11-28.json",
+      "section4_population",
+      "rows_with_last_seen_after_window"
+     ],
+     "e": [
+      "census/data/withheld_input_counts_2026-11-28.json",
+      "section4_population",
+      "entries_on_those_rows"
+     ]
+    },
+    "values": [
+     "n",
+     "e"
+    ],
+    "also": []
+   }
+  },
+  {
+   "id": "s4-6",
+   "section": "4",
+   "sentence": "one read-only availability check through GitHub's signup path on 1 August 2026",
+   "printed": [
+    "1 August 2026"
+   ],
+   "derive": "expr",
+   "sources": [
+    "census/data/census.acc.json"
+   ],
+   "rule": "date",
+   "rule_text": "date of the claimability snapshot the census used (census.acc.json meta.claimability_snapshot)",
+   "args": {
+    "vars": {
+     "d": {
+      "date": [
+       "census/data/census.acc.json",
+       "meta",
+       "claimability_snapshot"
+      ],
+      "fmt": "dmy"
+     }
+    },
+    "values": [
+     "d"
+    ]
+   }
+  },
+  {
+   "id": "s4-7",
+   "section": "4",
+   "sentence": "We removed 405 such false positives",
+   "printed": [
+    "405"
+   ],
+   "derive": "expr",
+   "sources": [
+    "census/data/census.acc.json"
+   ],
+   "rule": "int",
+   "rule_text": "integer count, exact; must equal probed - freed",
+   "args": {
+    "vars": {
+     "fp": [
+      "census/data/census.acc.json",
+      "freed",
+      "live_false_positives"
+     ],
+     "pr": [
+      "census/data/census.acc.json",
+      "claimability",
+      "probed"
+     ],
+     "fr": [
+      "census/data/census.acc.json",
+      "freed",
+      "genuinely_absent"
+     ]
+    },
+    "values": [
+     "fp"
+    ],
+    "also": [
+     [
+      "pr - fr",
+      "fp"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s4-8",
+   "section": "4",
+   "sentence": "398 enterprise-managed organizations that resolve only through their single-sign-on redirect and 7 accounts that resolved on a fresh re-probe",
+   "printed": [
+    "398",
+    "7"
+   ],
+   "derive": "expr",
+   "sources": [
+    "census/data/census.acc.json",
+    "census/data/withheld_input_counts_2026-11-28.json"
+   ],
+   "rule": "int",
+   "rule_text": "integer count, exact (counts from withheld inputs); 398 + 7 must equal census.acc.json's 405",
+   "args": {
+    "vars": {
+     "m": [
+      "census/data/withheld_input_counts_2026-11-28.json",
+      "section4_false_positives",
+      "enterprise_managed_resolving_via_sso"
+     ],
+     "l": [
+      "census/data/withheld_input_counts_2026-11-28.json",
+      "section4_false_positives",
+      "resolved_on_reprobe"
+     ],
+     "fp": [
+      "census/data/census.acc.json",
+      "freed",
+      "live_false_positives"
+     ],
+     "pr": [
+      "census/data/census.acc.json",
+      "claimability",
+      "probed"
+     ],
+     "gp": [
+      "census/data/withheld_input_counts_2026-11-28.json",
+      "section4_false_positives",
+      "unresolvable_names_checked"
+     ]
+    },
+    "values": [
+     "m",
+     "l"
+    ],
+    "also": [
+     [
+      "m + l",
+      "fp"
+     ],
+     [
+      "gp",
+      "pr"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s4-9",
+   "section": "4",
+   "sentence": "On a ground-truth set of 109 names whose status we knew (31 available names, of which 30 random names that were never registered and one name we freed ourselves, and 78 taken names",
+   "printed": [
+    "109",
+    "31",
+    "30",
+    "one",
+    "78"
+   ],
+   "derive": "expr",
+   "sources": [
+    "census/data/census.acc.json",
+    "census/data/gt_confusion_2026-08-01.json"
+   ],
+   "rule": [
+    "int",
+    "int",
+    "int",
+    "word",
+    "int"
+   ],
+   "rule_text": "integer count, exact; 30 + 1 = 31 and the matrix in gt_confusion must equal census.acc.json",
+   "args": {
+    "vars": {
+     "n": [
+      "census/data/census.acc.json",
+      "ground_truth_validation",
+      "n"
+     ],
+     "tp": [
+      "census/data/census.acc.json",
+      "ground_truth_validation",
+      "tp"
+     ],
+     "tn": [
+      "census/data/census.acc.json",
+      "ground_truth_validation",
+      "tn"
+     ],
+     "fp": [
+      "census/data/census.acc.json",
+      "ground_truth_validation",
+      "fp"
+     ],
+     "fn": [
+      "census/data/census.acc.json",
+      "ground_truth_validation",
+      "fn"
+     ],
+     "canary": [
+      "census/data/gt_confusion_2026-08-01.json",
+      "per_class",
+      "CANARY_FREE",
+      "n"
+     ],
+     "ours": [
+      "census/data/gt_confusion_2026-08-01.json",
+      "per_class",
+      "FREED_BY_US",
+      "n"
+     ],
+     "gtn": [
+      "census/data/gt_confusion_2026-08-01.json",
+      "n"
+     ],
+     "gtp": [
+      "census/data/gt_confusion_2026-08-01.json",
+      "confusion",
+      "TP"
+     ]
+    },
+    "values": [
+     "n",
+     "tp",
+     "canary",
+     "ours",
+     "tn"
+    ],
+    "also": [
+     [
+      "canary + ours",
+      "tp"
+     ],
+     [
+      "gtn",
+      "n"
+     ],
+     [
+      "gtp",
+      "tp"
+     ],
+     [
+      "fp + fn",
+      "0"
+     ],
+     [
+      "tp + tn",
+      "n"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s4-10",
+   "section": "4",
+   "sentence": "we also took 28 third-party names that the scan had flagged and established their status independently through their numeric account identifiers: the classifier classified all 22 freed names correctly (Wilson 95% interval 85.1–100%",
+   "printed": [
+    "28",
+    "22",
+    "85.1",
+    "100%"
+   ],
+   "derive": "expr",
+   "sources": [
+    "census/data/gt_organic_freed_2026-08-09.json"
+   ],
+   "rule": [
+    "int",
+    "int",
+    "dec",
+    "dec"
+   ],
+   "rule_text": "counts exact; Wilson 95% score interval recomputed from TP/(TP+FN), percent rounded to printed decimals",
+   "args": {
+    "vars": {
+     "n": [
+      "census/data/gt_organic_freed_2026-08-09.json",
+      "n"
+     ],
+     "tp": [
+      "census/data/gt_organic_freed_2026-08-09.json",
+      "confusion",
+      "TP"
+     ],
+     "fn": [
+      "census/data/gt_organic_freed_2026-08-09.json",
+      "confusion",
+      "FN"
+     ],
+     "tn": [
+      "census/data/gt_organic_freed_2026-08-09.json",
+      "confusion",
+      "TN"
+     ],
+     "fp": [
+      "census/data/gt_organic_freed_2026-08-09.json",
+      "confusion",
+      "FP"
+     ],
+     "lo": [
+      "census/data/gt_organic_freed_2026-08-09.json",
+      "recall_wilson95",
+      0
+     ],
+     "hi": [
+      "census/data/gt_organic_freed_2026-08-09.json",
+      "recall_wilson95",
+      1
+     ]
+    },
+    "values": [
+     "n",
+     "tp",
+     "wilson_lo(tp, tp + fn)",
+     "wilson_hi(tp, tp + fn)"
+    ],
+    "also": [
+     [
+      "abs(wilson_lo(tp, tp + fn) - lo) < 0.05",
+      "1 == 1"
+     ],
+     [
+      "fp + fn",
+      "0"
+     ],
+     [
+      "tp + tn",
+      "n"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s4-11",
+   "section": "4",
+   "sentence": "and rejected all 6 enterprise-owned controls",
+   "printed": [
+    "6"
+   ],
+   "derive": "expr",
+   "sources": [
+    "census/data/gt_organic_freed_2026-08-09.json"
+   ],
+   "rule": "int",
+   "rule_text": "integer count, exact",
+   "args": {
+    "vars": {
+     "n": [
+      "census/data/gt_organic_freed_2026-08-09.json",
+      "n"
+     ],
+     "tp": [
+      "census/data/gt_organic_freed_2026-08-09.json",
+      "confusion",
+      "TP"
+     ],
+     "fn": [
+      "census/data/gt_organic_freed_2026-08-09.json",
+      "confusion",
+      "FN"
+     ],
+     "tn": [
+      "census/data/gt_organic_freed_2026-08-09.json",
+      "confusion",
+      "TN"
+     ],
+     "fp": [
+      "census/data/gt_organic_freed_2026-08-09.json",
+      "confusion",
+      "FP"
+     ],
+     "lo": [
+      "census/data/gt_organic_freed_2026-08-09.json",
+      "recall_wilson95",
+      0
+     ],
+     "hi": [
+      "census/data/gt_organic_freed_2026-08-09.json",
+      "recall_wilson95",
+      1
+     ]
+    },
+    "values": [
+     "tn"
+    ],
+    "also": [
+     [
+      "abs(wilson_lo(tp, tp + fn) - lo) < 0.05",
+      "1 == 1"
+     ],
+     [
+      "fp + fn",
+      "0"
+     ],
+     [
+      "tp + tn",
+      "n"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s51-1",
+   "section": "5.1",
+   "sentence": "Of the 208,520 identities, 8,046 (3.86%) are freed and 4,401 (54.7% of the freed) could be registered",
+   "printed": [
+    "208,520",
+    "8,046",
+    "3.86%",
+    "4,401",
+    "54.7%"
+   ],
+   "derive": "expr",
+   "sources": [
+    "census/data/census.acc.json",
+    "census/data/freed_partition_2026-08-03.json"
+   ],
+   "rule": [
+    "int",
+    "int",
+    "dec",
+    "int",
+    "dec"
+   ],
+   "rule_text": "counts exact; shares recomputed and rounded half-up",
+   "args": {
+    "vars": {
+     "scanned": [
+      "census/data/census.acc.json",
+      "population",
+      "scanned"
+     ],
+     "rows": [
+      "census/data/census.acc.json",
+      "population",
+      "census_rows"
+     ],
+     "entries": [
+      "census/data/census.acc.json",
+      "population",
+      "attestations_total"
+     ],
+     "freed": [
+      "census/data/freed_partition_2026-08-03.json",
+      "n_freed"
+     ],
+     "freed_acc": [
+      "census/data/census.acc.json",
+      "freed",
+      "genuinely_absent"
+     ],
+     "reg": [
+      "census/data/freed_partition_2026-08-03.json",
+      "classes",
+      "REGISTRABLE",
+      "n"
+     ],
+     "reg_acc": [
+      "census/data/census.acc.json",
+      "claimability",
+      "claimable"
+     ]
+    },
+    "values": [
+     "scanned",
+     "freed",
+     "100 * freed / scanned",
+     "reg",
+     "100 * reg / freed"
+    ],
+    "also": [
+     [
+      "freed",
+      "freed_acc"
+     ],
+     [
+      "reg",
+      "reg_acc"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s51-2",
+   "section": "5.1",
+   "sentence": "The remainder are TAKEN by an account not visible to anonymous requests (3,559), RESERVED (77), or blocked by name policy (9).",
+   "printed": [
+    "3,559",
+    "77",
+    "9"
+   ],
+   "derive": "expr",
+   "sources": [
+    "census/data/freed_partition_2026-08-03.json"
+   ],
+   "rule": "int",
+   "rule_text": "integer count, exact; the four classes must sum to the freed count",
+   "args": {
+    "vars": {
+     "n": [
+      "census/data/freed_partition_2026-08-03.json",
+      "n_freed"
+     ],
+     "reg": [
+      "census/data/freed_partition_2026-08-03.json",
+      "classes",
+      "REGISTRABLE",
+      "n"
+     ],
+     "tk": [
+      "census/data/freed_partition_2026-08-03.json",
+      "classes",
+      "TAKEN",
+      "n"
+     ],
+     "rs": [
+      "census/data/freed_partition_2026-08-03.json",
+      "classes",
+      "RESERVED",
+      "n"
+     ],
+     "np": [
+      "census/data/freed_partition_2026-08-03.json",
+      "classes",
+      "NAME_POLICY",
+      "n"
+     ]
+    },
+    "values": [
+     "tk",
+     "rs",
+     "np"
+    ],
+    "also": [
+     [
+      "reg + tk + rs + np",
+      "n"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s51-3",
+   "section": "5.1",
+   "sentence": "2,614 packages in that graph (npm 1,817, PyPI 796, RubyGems 1; owner names matched case-insensitively, as GitHub treats them) were signed under freed owners whose account was renamed, 2,597 of them under a name re-registrable at the probe; 643 of these packages are direct dependencies of other packages.",
+   "printed": [
+    "2,614",
+    "1,817",
+    "796",
+    "1",
+    "2,597",
+    "643"
+   ],
+   "derive": "expr",
+   "sources": [
+    "census/data/both_axes.json"
+   ],
+   "rule": "int",
+   "rule_text": "integer count, exact; ecosystems must sum to the total",
+   "args": {
+    "vars": {
+     "t": [
+      "census/data/both_axes.json",
+      "both_axes_packages",
+      "total"
+     ],
+     "n": [
+      "census/data/both_axes.json",
+      "both_axes_packages",
+      "by_system",
+      "NPM"
+     ],
+     "p": [
+      "census/data/both_axes.json",
+      "both_axes_packages",
+      "by_system",
+      "PYPI"
+     ],
+     "r": [
+      "census/data/both_axes.json",
+      "both_axes_packages",
+      "by_system",
+      "RUBYGEMS"
+     ],
+     "g": [
+      "census/data/both_axes.json",
+      "registrable_today_subset",
+      "total"
+     ],
+     "d": [
+      "census/data/both_axes.json",
+      "depended_upon",
+      "total"
+     ]
+    },
+    "values": [
+     "t",
+     "n",
+     "p",
+     "r",
+     "g",
+     "d"
+    ],
+    "also": [
+     [
+      "n + p + r",
+      "t"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "f2",
+   "section": "Fig2",
+   "sentence": "208,520 identities -> 8,046 freed -> 4,401 re-registrable; side panel in a different unit: 2,614 consumed packages -> 643 depended upon.",
+   "printed": [
+    "208,520",
+    "8,046",
+    "4,401",
+    "2,614",
+    "643"
+   ],
+   "derive": "expr",
+   "sources": [
+    "census/data/both_axes.json",
+    "census/data/census.acc.json",
+    "census/data/freed_partition_2026-08-03.json"
+   ],
+   "rule": "int",
+   "rule_text": "integer count, exact",
+   "args": {
+    "vars": {
+     "scanned": [
+      "census/data/census.acc.json",
+      "population",
+      "scanned"
+     ],
+     "rows": [
+      "census/data/census.acc.json",
+      "population",
+      "census_rows"
+     ],
+     "entries": [
+      "census/data/census.acc.json",
+      "population",
+      "attestations_total"
+     ],
+     "freed": [
+      "census/data/freed_partition_2026-08-03.json",
+      "n_freed"
+     ],
+     "freed_acc": [
+      "census/data/census.acc.json",
+      "freed",
+      "genuinely_absent"
+     ],
+     "reg": [
+      "census/data/freed_partition_2026-08-03.json",
+      "classes",
+      "REGISTRABLE",
+      "n"
+     ],
+     "reg_acc": [
+      "census/data/census.acc.json",
+      "claimability",
+      "claimable"
+     ],
+     "t": [
+      "census/data/both_axes.json",
+      "both_axes_packages",
+      "total"
+     ],
+     "d": [
+      "census/data/both_axes.json",
+      "depended_upon",
+      "total"
+     ]
+    },
+    "values": [
+     "scanned",
+     "freed",
+     "reg",
+     "t",
+     "d"
+    ],
+    "also": [
+     [
+      "freed",
+      "freed_acc"
+     ],
+     [
+      "reg",
+      "reg_acc"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s52-1",
+   "section": "5.2",
+   "sentence": "Fulcio records the owner identifier .1.17 for 99.995% of these identities (208,531 of 208,541 rows), and the newer token-subject extension .1.24 appears on 99.08% of a systematic sample of 543 GitHub Actions certificates issued since 2026-05-26.",
+   "printed": [
+    "99.995%",
+    "208,531",
+    "208,541",
+    "99.08%",
+    "543",
+    "2026-05-26"
+   ],
+   "derive": "expr",
+   "sources": [
+    "census/data/census.acc.json",
+    "census/data/oid_124_2026-08-03.json"
+   ],
+   "rule": [
+    "dec",
+    "int",
+    "int",
+    "dec",
+    "int",
+    "date"
+   ],
+   "rule_text": "percent rounded half-up; counts exact; sample window start date",
+   "args": {
+    "vars": {
+     "wid": [
+      "census/data/census.acc.json",
+      "owner_id_coverage",
+      "identities_with_owner_id"
+     ],
+     "ids": [
+      "census/data/census.acc.json",
+      "owner_id_coverage",
+      "identities"
+     ],
+     "w": [
+      "census/data/oid_124_2026-08-03.json",
+      "by_issuer",
+      "https://token.actions.githubusercontent.com",
+      "with_124"
+     ],
+     "n": [
+      "census/data/oid_124_2026-08-03.json",
+      "by_issuer",
+      "https://token.actions.githubusercontent.com",
+      "n"
+     ],
+     "d": {
+      "date": [
+       "census/data/oid_124_2026-08-03.json",
+       "window_start_utc"
+      ]
+     }
+    },
+    "values": [
+     "100 * wid / ids",
+     "wid",
+     "ids",
+     "100 * w / n",
+     "n",
+     "d"
+    ],
+    "also": []
+   }
+  },
+  {
+   "id": "s53-1",
+   "section": "5.3",
+   "sentence": "All 4,401 re-registrable owners appear in the signing history, under 24,064 distinct exact SANs across 6,860 repositories",
+   "printed": [
+    "4,401",
+    "24,064",
+    "6,860"
+   ],
+   "derive": "r9_exact",
+   "sources": [
+    "census/data/withheld_input_counts_2026-11-28.json",
+    "records/R9/r9-aggregate.json"
+   ],
+   "rule": "int",
+   "rule_text": "exact-case join of the per-owner R9 result with the REGISTRABLE names: matched owners, sum of distinct SANs, sum of distinct repositories",
+   "args": {
+    "fields": [
+     "owners",
+     "sans",
+     "repos"
+    ]
+   }
+  },
+  {
+   "id": "s53-2",
+   "section": "5.3",
+   "sentence": "(24,066 and 6,862 if SAN owners are matched to these names case-insensitively)",
+   "printed": [
+    "24,066",
+    "6,862"
+   ],
+   "derive": "expr",
+   "sources": [
+    "records/R9/r9-aggregate.json"
+   ],
+   "rule": "int",
+   "rule_text": "integer count, exact (sealed R9 aggregate, case-insensitive join)",
+   "args": {
+    "vars": {
+     "s": [
+      "records/R9/r9-aggregate.json",
+      "distinct_exact_sans_total"
+     ],
+     "r": [
+      "records/R9/r9-aggregate.json",
+      "distinct_repositories_total"
+     ]
+    },
+    "values": [
+     "s",
+     "r"
+    ],
+    "also": []
+   }
+  },
+  {
+   "id": "s53-3",
+   "section": "5.3",
+   "sentence": "The median owner signed under one SAN, and 2,399 owners signed under exactly one.",
+   "printed": [
+    "one",
+    "2,399"
+   ],
+   "derive": "r9_exact",
+   "sources": [
+    "census/data/withheld_input_counts_2026-11-28.json",
+    "records/R9/r9-aggregate.json"
+   ],
+   "rule": [
+    "word",
+    "int"
+   ],
+   "rule_text": "exact-case median distinct SANs per owner; owners with exactly one SAN",
+   "args": {
+    "fields": [
+     "median",
+     "one"
+    ]
+   }
+  },
+  {
+   "id": "s53-4",
+   "section": "5.3",
+   "sentence": "we therefore treat the 24,064 SANs as an upper bound on exact-identity exposure and the 4,401 owners as the owner-level count",
+   "printed": [
+    "24,064",
+    "4,401"
+   ],
+   "derive": "r9_exact",
+   "sources": [
+    "census/data/withheld_input_counts_2026-11-28.json",
+    "records/R9/r9-aggregate.json"
+   ],
+   "rule": "int",
+   "rule_text": "as s53-1",
+   "args": {
+    "fields": [
+     "sans",
+     "owners"
+    ]
+   }
+  },
+  {
+   "id": "s54-1",
+   "section": "5.4",
+   "sentence": "We found 20,098 pinning locations",
+   "printed": [
+    "20,098"
+   ],
+   "derive": "expr",
+   "sources": [
+    "records/R8/r8-aggregate.json"
+   ],
+   "rule": "int",
+   "rule_text": "integer count, exact",
+   "args": {
+    "vars": {
+     "p": [
+      "records/R8/r8-aggregate.json",
+      "pin_locations"
+     ]
+    },
+    "values": [
+     "p"
+    ],
+    "also": []
+   }
+  },
+  {
+   "id": "s54-2",
+   "section": "5.4",
+   "sentence": "(6,778 of them in documentation, the rest in scripts and configuration)",
+   "printed": [
+    "6,778"
+   ],
+   "derive": "expr",
+   "sources": [
+    "census/data/withheld_input_counts_2026-11-28.json",
+    "records/R8/r8-aggregate.json"
+   ],
+   "rule": "int",
+   "rule_text": "pin locations in .md files (rule stated in the aggregate); total must equal the sealed R8 count",
+   "args": {
+    "vars": {
+     "d": [
+      "census/data/withheld_input_counts_2026-11-28.json",
+      "section5_4_pin_locations",
+      "in_markdown_files"
+     ],
+     "t": [
+      "census/data/withheld_input_counts_2026-11-28.json",
+      "section5_4_pin_locations",
+      "pin_locations"
+     ],
+     "r8": [
+      "records/R8/r8-aggregate.json",
+      "pin_locations"
+     ]
+    },
+    "values": [
+     "d"
+    ],
+    "also": [
+     [
+      "t",
+      "r8"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s54-3",
+   "section": "5.4",
+   "sentence": "covering 2,768 census identities, 603 of which are pinned by an account other than the signer",
+   "printed": [
+    "2,768",
+    "603"
+   ],
+   "derive": "expr",
+   "sources": [
+    "records/R8/r8-aggregate.json"
+   ],
+   "rule": "int",
+   "rule_text": "integer count, exact",
+   "args": {
+    "vars": {
+     "c": [
+      "records/R8/r8-aggregate.json",
+      "pinned_owners_that_are_census_signing_identities"
+     ],
+     "x": [
+      "records/R8/r8-aggregate.json",
+      "of_which_externally_pinned_by_id"
+     ]
+    },
+    "values": [
+     "c",
+     "x"
+    ],
+    "also": []
+   }
+  },
+  {
+   "id": "s54-4",
+   "section": "5.4",
+   "sentence": "Seven freed, re-registrable identities are pinned, all of them only by their own former account, as instructions left behind after a rename; none is pinned by another party.",
+   "printed": [
+    "Seven",
+    "none"
+   ],
+   "derive": "expr",
+   "sources": [
+    "records/R8/r8-aggregate.json"
+   ],
+   "rule": "word",
+   "rule_text": "counts, compared by owner id; self-only must equal all",
+   "args": {
+    "vars": {
+     "r": [
+      "records/R8/r8-aggregate.json",
+      "of_which_reregistrable"
+     ],
+     "s": [
+      "records/R8/r8-aggregate.json",
+      "freed_reregistrable_pinned_only_by_self_by_id"
+     ],
+     "e": [
+      "records/R8/r8-aggregate.json",
+      "freed_reregistrable_pinned_externally_by_id"
+     ]
+    },
+    "values": [
+     "r",
+     "e"
+    ],
+    "also": [
+     [
+      "s",
+      "r"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s54-5",
+   "section": "5.4",
+   "sentence": "The 4,401 names remain exposed to any consumer that uses the configuration the projects document",
+   "printed": [
+    "4,401"
+   ],
+   "derive": "expr",
+   "sources": [
+    "census/data/census.acc.json",
+    "census/data/freed_partition_2026-08-03.json"
+   ],
+   "rule": "int",
+   "rule_text": "integer count, exact",
+   "args": {
+    "vars": {
+     "scanned": [
+      "census/data/census.acc.json",
+      "population",
+      "scanned"
+     ],
+     "rows": [
+      "census/data/census.acc.json",
+      "population",
+      "census_rows"
+     ],
+     "entries": [
+      "census/data/census.acc.json",
+      "population",
+      "attestations_total"
+     ],
+     "freed": [
+      "census/data/freed_partition_2026-08-03.json",
+      "n_freed"
+     ],
+     "freed_acc": [
+      "census/data/census.acc.json",
+      "freed",
+      "genuinely_absent"
+     ],
+     "reg": [
+      "census/data/freed_partition_2026-08-03.json",
+      "classes",
+      "REGISTRABLE",
+      "n"
+     ],
+     "reg_acc": [
+      "census/data/census.acc.json",
+      "claimability",
+      "claimable"
+     ]
+    },
+    "values": [
+     "reg"
+    ],
+    "also": [
+     [
+      "freed",
+      "freed_acc"
+     ],
+     [
+      "reg",
+      "reg_acc"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s55-1",
+   "section": "5.5",
+   "sentence": "94 owner names (86 when case is matched exactly) have signatures from two or more distinct numeric accounts",
+   "printed": [
+    "94",
+    "86"
+   ],
+   "derive": "timeline_metrics",
+   "sources": [
+    "records/census-metrics/timeline_metrics.log"
+   ],
+   "rule": "int",
+   "rule_text": "names signed under >=2 owner ids, case-folded and exact-case",
+   "args": {
+    "fields": [
+     "fold",
+     "exact"
+    ]
+   }
+  },
+  {
+   "id": "s55-2",
+   "section": "5.5",
+   "sentence": "The 86 exact-case names account for 91 such handovers, and we reviewed all of them: 67 were the same organization moving between its own accounts, 24 could not be attributed, and none was attributable to an unrelated party.",
+   "printed": [
+    "86",
+    "91",
+    "67",
+    "24",
+    "none"
+   ],
+   "derive": "handover91",
+   "sources": [
+    "census/data/handover_91_review.json",
+    "census/data/takeover_summary.json",
+    "records/census-metrics/timeline_metrics.log"
+   ],
+   "rule": [
+    "int",
+    "int",
+    "int",
+    "int",
+    "word"
+   ],
+   "rule_text": "recount of the per-case labels; owners and cases must agree with takeover_summary and timeline_metrics",
+   "args": {
+    "fields": [
+     "owners",
+     "n",
+     "same",
+     "indet",
+     "diff"
+    ]
+   }
+  },
+  {
+   "id": "s55-3",
+   "section": "5.5",
+   "sentence": "98.96% of names freed by a rename (3,533 of 3,570) could be registered, against 19.37% of names freed by deletion (867 of 4,475), a 5.1-fold difference",
+   "printed": [
+    "98.96%",
+    "3,533",
+    "3,570",
+    "19.37%",
+    "867",
+    "4,475",
+    "5.1"
+   ],
+   "derive": "expr",
+   "sources": [
+    "census/data/census.acc.json"
+   ],
+   "rule": [
+    "dec",
+    "int",
+    "int",
+    "dec",
+    "int",
+    "int",
+    "dec"
+   ],
+   "rule_text": "counts exact; shares and their ratio recomputed, rounded half-up",
+   "args": {
+    "vars": {
+     "rk": [
+      "census/data/census.acc.json",
+      "claimability",
+      "by_class",
+      "FREED_RENAMED",
+      "claimable"
+     ],
+     "rn": [
+      "census/data/census.acc.json",
+      "claimability",
+      "by_class",
+      "FREED_RENAMED",
+      "n"
+     ],
+     "dk": [
+      "census/data/census.acc.json",
+      "claimability",
+      "by_class",
+      "FREED_DELETED",
+      "claimable"
+     ],
+     "dn": [
+      "census/data/census.acc.json",
+      "claimability",
+      "by_class",
+      "FREED_DELETED",
+      "n"
+     ]
+    },
+    "values": [
+     "100 * rk / rn",
+     "rk",
+     "rn",
+     "100 * dk / dn",
+     "dk",
+     "dn",
+     "(rk / rn) / (dk / dn)"
+    ],
+    "also": []
+   }
+  },
+  {
+   "id": "s55-4",
+   "section": "5.5",
+   "sentence": "Of 234,449 known-malicious packages in an aggregated public corpus, 525 have keyless provenance and 14 were signed under a since-freed identity, but each of the 14 has a single owner identifier, so no rebinding occurred; a held-out corpus recovered 2 of 13 known samples",
+   "printed": [
+    "234,449",
+    "525",
+    "14",
+    "14",
+    "2",
+    "13"
+   ],
+   "derive": "expr",
+   "sources": [
+    "census/data/dharm_malware_join.summary.json",
+    "census/data/indep_malfeed_sweep_2026-08-03.json"
+   ],
+   "rule": "int",
+   "rule_text": "integer count, exact; realized rebinding = 0; renamed + deleted = 14",
+   "args": {
+    "vars": {
+     "m": [
+      "census/data/dharm_malware_join.summary.json",
+      "malware_distinct_packages"
+     ],
+     "k": [
+      "census/data/dharm_malware_join.summary.json",
+      "malware_with_keyless_provenance"
+     ],
+     "f": [
+      "census/data/dharm_malware_join.summary.json",
+      "malware_provenance_under_freed_identity"
+     ],
+     "re": [
+      "census/data/dharm_malware_join.summary.json",
+      "realized_reregistration_exploitation"
+     ],
+     "rn": [
+      "census/data/dharm_malware_join.summary.json",
+      "owner_class_split",
+      "FREED_RENAMED"
+     ],
+     "dl": [
+      "census/data/dharm_malware_join.summary.json",
+      "owner_class_split",
+      "FREED_DELETED"
+     ],
+     "h": [
+      "census/data/indep_malfeed_sweep_2026-08-03.json",
+      "set_CTL_positive_control",
+      "hits_n"
+     ],
+     "d": [
+      "census/data/indep_malfeed_sweep_2026-08-03.json",
+      "set_CTL_positive_control",
+      "denominator"
+     ]
+    },
+    "values": [
+     "m",
+     "k",
+     "f",
+     "f",
+     "h",
+     "d"
+    ],
+    "also": [
+     [
+      "re",
+      "0"
+     ],
+     [
+      "rn + dl",
+      "f"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "f3",
+   "section": "Fig3",
+   "sentence": "renamed 98.96% vs deleted 19.37% re-registrable.",
+   "printed": [
+    "98.96%",
+    "19.37%"
+   ],
+   "derive": "expr",
+   "sources": [
+    "census/data/census.acc.json"
+   ],
+   "rule": "dec",
+   "rule_text": "percent, rounded half-up",
+   "args": {
+    "vars": {
+     "rk": [
+      "census/data/census.acc.json",
+      "claimability",
+      "by_class",
+      "FREED_RENAMED",
+      "claimable"
+     ],
+     "rn": [
+      "census/data/census.acc.json",
+      "claimability",
+      "by_class",
+      "FREED_RENAMED",
+      "n"
+     ],
+     "dk": [
+      "census/data/census.acc.json",
+      "claimability",
+      "by_class",
+      "FREED_DELETED",
+      "claimable"
+     ],
+     "dn": [
+      "census/data/census.acc.json",
+      "claimability",
+      "by_class",
+      "FREED_DELETED",
+      "n"
+     ]
+    },
+    "values": [
+     "100 * rk / rn",
+     "100 * dk / dn"
+    ],
+    "also": []
+   }
+  },
+  {
+   "id": "s56-1",
+   "section": "5.6",
+   "sentence": "The Gini coefficient of entries per identity is 0.988 overall and 0.993 over the freed set; the largest project accounts for 69.06% of all entries, and 16 identities of one enterprise account for 89.61% of the entries on freed identities",
+   "printed": [
+    "0.988",
+    "0.993",
+    "69.06%",
+    "16",
+    "89.61%"
+   ],
+   "derive": "expr",
+   "sources": [
+    "census/data/census.acc.json",
+    "census/data/concentration.json"
+   ],
+   "rule": [
+    "dec",
+    "dec",
+    "dec",
+    "int",
+    "dec"
+   ],
+   "rule_text": "Gini as stored (4 decimals) rounded to 3; shares recomputed from counts; the family list must have 16 rows",
+   "args": {
+    "vars": {
+     "ga": [
+      "census/data/concentration.json",
+      "all_github_identities",
+      "gini"
+     ],
+     "gf": [
+      "census/data/concentration.json",
+      "freed_identities",
+      "gini"
+     ],
+     "top": [
+      "census/data/concentration.json",
+      "single_org_concentration",
+      "largest_identity_overall",
+      "attestations"
+     ],
+     "tot": [
+      "census/data/concentration.json",
+      "all_github_identities",
+      "total"
+     ],
+     "hn": {
+      "any": [
+       [
+        "census/data/concentration.json",
+        "single_org_concentration",
+        "lfh_family_freed_handles"
+       ]
+      ]
+     },
+     "ha": {
+      "any": [
+       [
+        "census/data/concentration.json",
+        "single_org_concentration",
+        "lfh_family_freed_attestations"
+       ]
+      ]
+     },
+     "ft": [
+      "census/data/concentration.json",
+      "freed_identities",
+      "total"
+     ],
+     "fa": [
+      "census/data/census.acc.json",
+      "exposure",
+      "attestations_on_freed"
+     ],
+     "hl": {
+      "len": {
+       "any": [
+        [
+         "census/data/concentration.json",
+         "single_org_concentration",
+         "lfh_family_list"
+        ]
+       ]
+      }
+     }
+    },
+    "values": [
+     "ga",
+     "gf",
+     "100 * top / tot",
+     "hn",
+     "100 * ha / ft"
+    ],
+    "also": [
+     [
+      "ft",
+      "fa"
+     ],
+     [
+      "hl",
+      "hn"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s56-2",
+   "section": "5.6",
+   "sentence": "The package counts are far less concentrated (Gini 0.536 over 1,355 identities), and 793 of the 807 freed identities with at least 100 entries lie outside that enterprise.",
+   "printed": [
+    "0.536",
+    "1,355",
+    "793",
+    "807",
+    "100"
+   ],
+   "derive": "expr",
+   "sources": [
+    "census/data/census.acc.json",
+    "census/data/concentration.json"
+   ],
+   "rule": [
+    "dec",
+    "int",
+    "int",
+    "int",
+    "int"
+   ],
+   "rule_text": "Gini rounded; counts exact; threshold from the source key",
+   "args": {
+    "vars": {
+     "g": [
+      "census/data/concentration.json",
+      "freed_identities_packages_consumed",
+      "gini"
+     ],
+     "n": [
+      "census/data/concentration.json",
+      "freed_identities_packages_consumed",
+      "n"
+     ],
+     "o": {
+      "any": [
+       [
+        "census/data/concentration.json",
+        "single_org_concentration",
+        "consequential_ge100_non_lfh"
+       ]
+      ]
+     },
+     "t": [
+      "census/data/concentration.json",
+      "single_org_concentration",
+      "consequential_ge100_total"
+     ],
+     "h": {
+      "any": [
+       [
+        "census/data/concentration.json",
+        "single_org_concentration",
+        "consequential_ge100_lfh_family"
+       ]
+      ]
+     },
+     "a": [
+      "census/data/census.acc.json",
+      "exposure",
+      "consequential_genuinely_freed"
+     ],
+     "thr": {
+      "keyint": [
+       "census/data/concentration.json",
+       "single_org_concentration",
+       "consequential_ge100_total"
+      ],
+      "re": "ge(\\d+)"
+     }
+    },
+    "values": [
+     "g",
+     "n",
+     "o",
+     "t",
+     "thr"
+    ],
+    "also": [
+     [
+      "o + h",
+      "t"
+     ],
+     [
+      "t",
+      "a"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s56-3",
+   "section": "5.6",
+   "sentence": "About one in 26 GitHub-workflow signing identities is freed",
+   "printed": [
+    "26"
+   ],
+   "derive": "expr",
+   "sources": [
+    "census/data/census.acc.json",
+    "census/data/freed_partition_2026-08-03.json"
+   ],
+   "rule": "dec",
+   "rule_text": "scanned / freed, rounded to an integer",
+   "args": {
+    "vars": {
+     "scanned": [
+      "census/data/census.acc.json",
+      "population",
+      "scanned"
+     ],
+     "rows": [
+      "census/data/census.acc.json",
+      "population",
+      "census_rows"
+     ],
+     "entries": [
+      "census/data/census.acc.json",
+      "population",
+      "attestations_total"
+     ],
+     "freed": [
+      "census/data/freed_partition_2026-08-03.json",
+      "n_freed"
+     ],
+     "freed_acc": [
+      "census/data/census.acc.json",
+      "freed",
+      "genuinely_absent"
+     ],
+     "reg": [
+      "census/data/freed_partition_2026-08-03.json",
+      "classes",
+      "REGISTRABLE",
+      "n"
+     ],
+     "reg_acc": [
+      "census/data/census.acc.json",
+      "claimability",
+      "claimable"
+     ]
+    },
+    "values": [
+     "scanned / freed"
+    ],
+    "also": [
+     [
+      "freed",
+      "freed_acc"
+     ],
+     [
+      "reg",
+      "reg_acc"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s61-2",
+   "section": "6.1",
+   "sentence": "Every name-valued identity field is byte-identical: the SAN and its DER encoding, the issuer, and the owner, repository, build-signer, and build-configuration URIs. Three fields differ",
+   "printed": [
+    "byte-identical",
+    "Three"
+   ],
+   "derive": "r1_fields",
+   "sources": [
+    "records/R1/out/{before,after}/<repo>/{fields.txt,san_der_sha256.txt,bundle.jsonl}"
+   ],
+   "rule": [
+    "str",
+    "word"
+   ],
+   "rule_text": "SAN, SAN DER sha256, issuer, owner and repository equal; Fulcio extensions decoded from both certificates: name-valued (.1.5/.1.8/.1.9/.1.12/.1.16/.1.18) equal, ids (.1.15/.1.17/.1.24) differ, nothing else differs except commit digests and the run URI"
+  },
+  {
+   "id": "s62-1",
+   "section": "6.2",
+   "sentence": "received S's asset (a different SHA-256), and accepted it with exit code 0, an empty error stream, and no warning",
+   "printed": [
+    "different",
+    "0",
+    "empty"
+   ],
+   "derive": "r1_delivery",
+   "sources": [
+    "records/R1/out/{before,after}/<repo>/{fetched_sha256.txt,N1-gh-repo.txt,fetch.txt}"
+   ],
+   "rule": [
+    "str",
+    "int",
+    "str"
+   ],
+   "rule_text": "fetched digests differ; N1 exit code; N1 transcript (stdout+stderr merged) has no line other than the command, the JSON and the exit line"
+  },
+  {
+   "id": "s62-2",
+   "section": "6.2",
+   "sentence": "With --format json, gh reported S's owner identifier in its own output and still accepted. A second consumer, identical except that it verified the bundle with a library policy pinning the owner identifier recorded before the rename, since gh has no option for it, rejected the same asset.",
+   "printed": [
+    "S's owner identifier",
+    "rejected"
+   ],
+   "derive": "r1_gh_owner",
+   "sources": [
+    "records/R1/out/after/<repo>/{N1-gh-repo.txt,I1-I3*.txt}"
+   ],
+   "rule": "str",
+   "rule_text": "sourceRepositoryOwnerIdentifier in gh's JSON equals S's id (not P's); every owner-id-pinned consumer accepted P and rejected S"
+  },
+  {
+   "id": "s62-3",
+   "section": "6.2",
+   "sentence": "GitHub refused with HTTP 422, stating that the tag name \"was used by an immutable release\"",
+   "printed": [
+    "422"
+   ],
+   "derive": "r1_http422",
+   "sources": [
+    "records/R1/out/"
+   ],
+   "rule": "int",
+   "rule_text": "HTTP status in a raw output of the successor's publish step"
+  },
+  {
+   "id": "s63-1",
+   "section": "6.3",
+   "sentence": "five stock verifiers accept S's certificate as P's: the cosign CLI (v3.1.4) [CITE: cosign], gh attestation verify (2.104.0, with either a repository or an owner scope) [CITE: ghcli], and the sigstore-go (1.4.0) [CITE: sigstorego], sigstore-python (4.5.1) [CITE: sigstorepython], and sigstore-js (@sigstore/verify 4.1.3)",
+   "printed": [
+    "five",
+    "v3.1.4",
+    "2.104.0",
+    "1.4.0",
+    "4.5.1",
+    "4.1.3"
+   ],
+   "derive": "r2_tools",
+   "sources": [
+    "records/R2/run.log",
+    "records/R2-linux/r2lin-run.log"
+   ],
+   "rule": [
+    "word",
+    "version",
+    "version",
+    "version",
+    "version",
+    "version"
+   ],
+   "rule_text": "count of tools accepting e3-S under every name pin; versions from the run's '== tool versions' block (R2-linux must agree)",
+   "args": {
+    "tools": [
+     "cosign",
+     "gh",
+     "sigstore-go",
+     "sigstore-python",
+     "@sigstore/verify"
+    ],
+    "count_accepts": true
+   }
+  },
+  {
+   "id": "s63-2",
+   "section": "6.3",
+   "sentence": "slsa-verifier (2.7.1) [CITE: slsaverifier] fails on both certificates",
+   "printed": [
+    "2.7.1"
+   ],
+   "derive": "r2_slsa",
+   "sources": [
+    "records/R2/run.log"
+   ],
+   "rule": "version",
+   "rule_text": "version line; slsa-verifier exit != 0 on e3-P and e3-S"
+  },
+  {
+   "id": "t5",
+   "section": "Tab5",
+   "sentence": "cosign v3.1.4 R1/R2 accept, no; gh 2.104.0 R1/R2 accept, no; sigstore-go 1.4.0 name pin R2 accept, id pin R1+R2 reject (yes, library); sigstore-python 4.5.1 name pin R2 accept, id pin R1+R2 reject (versions from R2); sigstore-js (@sigstore/verify 4.1.3) R2 accept, yes (DER-encoded extension value) reject; policy-controller v0.15.1 kind demo admit, no field; Kyverno 1.18.2 kind demo admit, no (Section 6.4); slsa-verifier 2.7.1 fails on P and S (builder), n/a",
+   "printed": [
+    "v3.1.4",
+    "2.104.0",
+    "1.4.0",
+    "4.5.1",
+    "4.1.3",
+    "v0.15.1",
+    "1.18.2",
+    "2.7.1"
+   ],
+   "derive": "table5",
+   "sources": [
+    "records/R2/run.log",
+    "records/R1/out/after/",
+    "records/unsealed/kind-demo/evidence/ENV.txt"
+   ],
+   "rule": "version",
+   "rule_text": "versions from R2 and the kind demo ENV; verdict cells re-checked: R2 name pins accept S, R1 N1-N4 accept S, R1 I1-I3 reject S, both controllers admit"
+  },
+  {
+   "id": "s64-1",
+   "section": "6.4",
+   "sentence": "In a kind [CITE: kind] cluster with policy-controller v0.15.1 [CITE: policycontroller] and Kyverno 1.18.2 [CITE: kyverno], each configured with a keyless policy that pins the signer by name [CITE: kyvernodocs; ghenforce], both admitted a pod",
+   "printed": [
+    "v0.15.1",
+    "1.18.2",
+    "both admitted"
+   ],
+   "derive": "kind_demo",
+   "sources": [
+    "records/unsealed/kind-demo/evidence/"
+   ],
+   "rule": [
+    "version",
+    "version",
+    "str"
+   ],
+   "rule_text": "controller versions from ENV.txt; pc_admit_B / ky_admit_B show the pod created"
+  },
+  {
+   "id": "s64-2",
+   "section": "6.4",
+   "sentence": "In Kyverno 1.18.2 the extension lookup recognizes only the issuer",
+   "printed": [
+    "1.18.2"
+   ],
+   "derive": "r3_kyverno",
+   "sources": [
+    "records/R3/incluster/r3-final.log"
+   ],
+   "rule": "version",
+   "rule_text": "Kyverno image tag recorded by the R3 capture"
+  },
+  {
+   "id": "s64-3",
+   "section": "6.4",
+   "sentence": "Pins on .1.5 (repository) and .1.6 (ref) admitted the legitimate image in the same setup.",
+   "printed": [
+    "admitted"
+   ],
+   "derive": "r3_pins",
+   "sources": [
+    "records/R3/incluster/out/"
+   ],
+   "rule": "str",
+   "rule_text": "D1 (.1.5) and D3 (.1.6) pods created; the .1.17 policy applied",
+   "args": {
+    "mode": "pins"
+   }
+  },
+  {
+   "id": "s64-4",
+   "section": "6.4",
+   "sentence": "Both controllers denied an image signed under a different identity, and policy-controller denied an image that no policy covered. Kyverno admitted an unsigned image that its policy did not cover and, in a second cluster with a local Fulcio, denied an unsigned image that its policy covered.",
+   "printed": [
+    "denied",
+    "denied",
+    "admitted",
+    "denied"
+   ],
+   "derive": "kind_unsigned",
+   "sources": [
+    "records/unsealed/kind-demo/evidence/",
+    "records/R3/incluster/out/C1_unsigned.txt"
+   ],
+   "rule": "str",
+   "rule_text": "kind demo: wrong-identity image denied by both controllers; policy-controller 'no matching policies' for the uncovered image; Kyverno created the uncovered unsigned pod. R3 C1 (local Fulcio): Kyverno denied the covered unsigned image ('no signatures found')."
+  },
+  {
+   "id": "l1",
+   "section": "Lst1",
+   "sentence": "denied: invalid certificate extension 1.3.6.1.4.1.57264.1.17; kubectl run successor --image=<S-signed> -> denied (same message)",
+   "printed": [
+    "1.3.6.1.4.1.57264.1.17"
+   ],
+   "derive": "r3_pins",
+   "sources": [
+    "records/R3/incluster/out/O1-O3*.txt"
+   ],
+   "rule": "str",
+   "rule_text": "the OID in Kyverno's denial for both P and S (identical messages); policy creation succeeded",
+   "args": {
+    "mode": "listing1"
+   }
+  },
+  {
+   "id": "s65-1",
+   "section": "6.5",
+   "sentence": "Fulcio issued 402.0 million certificates in the first quarter of 2026 and 797.0 million in the second",
+   "printed": [
+    "402.0",
+    "797.0"
+   ],
+   "derive": "expr",
+   "sources": [
+    "census/data/fulcio_issuance.json"
+   ],
+   "rule": "dec",
+   "rule_text": "read from the recorded BigQuery export (millions, 0.1M); the query itself cannot be rerun offline",
+   "args": {
+    "vars": {
+     "a": [
+      "census/data/fulcio_issuance.json",
+      "complete_quarters_millions",
+      "2026-Q1"
+     ],
+     "b": [
+      "census/data/fulcio_issuance.json",
+      "complete_quarters_millions",
+      "2026-Q2"
+     ]
+    },
+    "values": [
+     "a",
+     "b"
+    ],
+    "also": []
+   }
+  },
+  {
+   "id": "s71-1",
+   "section": "7.1",
+   "sentence": "We classified 145 identity-binding systems against the conditions of Section 3.3",
+   "printed": [
+    "145"
+   ],
+   "derive": "appc_tally",
+   "sources": [
+    "classification/systems.csv"
+   ],
+   "rule": "int",
+   "rule_text": "row count",
+   "args": {
+    "fields": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "s71-2",
+   "section": "7.1",
+   "sentence": "Table 6 shows 16 representative rows",
+   "printed": [
+    "16"
+   ],
+   "derive": "table6_rows",
+   "sources": [
+    "claims.json args.rows"
+   ],
+   "rule": "int",
+   "rule_text": "length of the Table 6 row list stored here",
+   "args": {
+    "rows": [
+     "GitHub->Fulcio->cosign/gh/policy-controller/Kyverno",
+     "GitHub->npm TP",
+     "GitHub->PyPI TP",
+     "GitLab->PyPI TP",
+     "OpenTofu provider-key admission",
+     "GitLab.com->Fulcio path pin",
+     "Kubewarden githubActions owner pin",
+     "Codefresh->Fulcio",
+     "CircleCI->Fulcio",
+     "Gmail->Fulcio",
+     "AWS IAM Principal",
+     "aws:PrincipalArn condition",
+     "Kubernetes RBAC ServiceAccount",
+     "Flux matchOIDCIdentity",
+     "model-signing",
+     "Android APK signing"
+    ]
+   }
+  },
+  {
+   "id": "t6",
+   "section": "Tab6",
+   "sentence": "TABLE 6 (16 rows)",
+   "printed": [
+    "16"
+   ],
+   "derive": "table6_rows",
+   "sources": [
+    "claims.json args.rows"
+   ],
+   "rule": "int",
+   "rule_text": "as s71-2",
+   "args": {
+    "rows": [
+     "GitHub->Fulcio->cosign/gh/policy-controller/Kyverno",
+     "GitHub->npm TP",
+     "GitHub->PyPI TP",
+     "GitLab->PyPI TP",
+     "OpenTofu provider-key admission",
+     "GitLab.com->Fulcio path pin",
+     "Kubewarden githubActions owner pin",
+     "Codefresh->Fulcio",
+     "CircleCI->Fulcio",
+     "Gmail->Fulcio",
+     "AWS IAM Principal",
+     "aws:PrincipalArn condition",
+     "Kubernetes RBAC ServiceAccount",
+     "Flux matchOIDCIdentity",
+     "model-signing",
+     "Android APK signing"
+    ]
+   }
+  },
+  {
+   "id": "s71-3",
+   "section": "7.1",
+   "sentence": "Across all 145 systems, 39 meet every condition and are exposed, 8 are exposed only until a first use, 16 are exposed only in a documented non-default configuration, and 67 are defended. Eleven remain undetermined because a decisive fact is not public, and 4 fall outside the class, three because they rely on a different trust mechanism (for example, a vetted certificate authority) and one because it stores no binding.",
+   "printed": [
+    "145",
+    "39",
+    "8",
+    "16",
+    "67",
+    "Eleven",
+    "4",
+    "three",
+    "one"
+   ],
+   "derive": "appc_tally",
+   "sources": [
+    "classification/systems.csv"
+   ],
+   "rule": [
+    "int",
+    "int",
+    "int",
+    "int",
+    "int",
+    "word",
+    "int",
+    "word",
+    "word"
+   ],
+   "rule_text": "verdict tallies",
+   "args": {
+    "fields": [
+     "total",
+     "exposed",
+     "first-use",
+     "non-default",
+     "defended",
+     "undetermined",
+     "outside",
+     "outside-other",
+     "outside-nobinding"
+    ]
+   }
+  },
+  {
+   "id": "s73-1",
+   "section": "7.3",
+   "sentence": "Of 3,375 provider namespaces in the public registry, 39 (1.16%) belong to freed owners and 36 of those could be registered.",
+   "printed": [
+    "3,375",
+    "39",
+    "1.16%",
+    "36"
+   ],
+   "derive": "expr",
+   "sources": [
+    "census/data/opentofu_census_2026-08-02.summary.json"
+   ],
+   "rule": [
+    "int",
+    "int",
+    "dec",
+    "int"
+   ],
+   "rule_text": "counts exact; share recomputed",
+   "args": {
+    "vars": {
+     "n": [
+      "census/data/opentofu_census_2026-08-02.summary.json",
+      "distinct_namespaces"
+     ],
+     "f": [
+      "census/data/opentofu_census_2026-08-02.summary.json",
+      "freed_absent"
+     ],
+     "r": [
+      "census/data/opentofu_census_2026-08-02.summary.json",
+      "freed_registrable_available"
+     ],
+     "fa": [
+      "census/data/opentofu_census_2026-08-02.summary.json",
+      "resolution",
+      "ABSENT"
+     ],
+     "ra": [
+      "census/data/opentofu_census_2026-08-02.summary.json",
+      "freed_claimable_breakdown",
+      "AVAILABLE"
+     ]
+    },
+    "values": [
+     "n",
+     "f",
+     "100 * f / n",
+     "r"
+    ],
+    "also": [
+     [
+      "f",
+      "fa"
+     ],
+     [
+      "r",
+      "ra"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s73-2",
+   "section": "7.3",
+   "sentence": "tofu init -upgrade (OpenTofu 1.12.5) installed, without a prompt, a new provider version signed by a key we had substituted",
+   "printed": [
+    "1.12.5"
+   ],
+   "derive": "r5",
+   "sources": [
+    "records/R5/r5b-run.log",
+    "records/R5/out/EXITS-canonical.txt"
+   ],
+   "rule": "version",
+   "rule_text": "version line; phase 2 exit 0 under a different key, phase 3 (same content re-signed) exit 0, phase 4 (changed content) blocked"
+  },
+  {
+   "id": "s73-3",
+   "section": "7.3",
+   "sentence": "39 of 145 identity-binding systems meet all the conditions",
+   "printed": [
+    "39",
+    "145"
+   ],
+   "derive": "appc_tally",
+   "sources": [
+    "classification/systems.csv"
+   ],
+   "rule": "int",
+   "rule_text": "verdict tallies",
+   "args": {
+    "fields": [
+     "exposed",
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "s81-1",
+   "section": "8.1",
+   "sentence": "the verifier accepted P and rejected S, with the full cryptographic verification passing in both cases",
+   "printed": [
+    "accepted",
+    "rejected"
+   ],
+   "derive": "nak_verify_e3",
+   "sources": [
+    "records/R2/run.log"
+   ],
+   "rule": "str",
+   "rule_text": "nak-verify pred-id pin on e3-P (exit 0) and e3-S (exit != 0)"
+  },
+  {
+   "id": "s83-1",
+   "section": "8.3",
+   "sentence": "We measured how often this occurs over the 208,432 owner names that signed from their own repositories (the certificate's source-repository owner equals the SAN owner) across 2.552 years.",
+   "printed": [
+    "208,432",
+    "2.552"
+   ],
+   "derive": "expr",
+   "sources": [
+    "census/data/false_reject_cost.summary.json"
+   ],
+   "rule": [
+    "int",
+    "dec"
+   ],
+   "rule_text": "owners exact; window_days / 365.25 rounded to 3 decimals",
+   "args": {
+    "vars": {
+     "ev": [
+      "census/data/false_reject_cost.summary.json",
+      "q4_rotation_demand",
+      "rotation_events_realized_plus_latent"
+     ],
+     "own": [
+      "census/data/false_reject_cost.summary.json",
+      "corpus",
+      "self_signing_handles"
+     ],
+     "days": [
+      "census/data/false_reject_cost.summary.json",
+      "corpus",
+      "window_days"
+     ],
+     "yrs": [
+      "census/data/false_reject_cost.summary.json",
+      "corpus",
+      "window_years"
+     ],
+     "real": [
+      "census/data/false_reject_cost.summary.json",
+      "q1_population_at_risk",
+      "realized_handovers"
+     ],
+     "lat": [
+      "census/data/false_reject_cost.summary.json",
+      "q1_population_at_risk",
+      "latent_handles"
+     ],
+     "fr": [
+      "census/data/false_reject_cost.summary.json",
+      "q1_population_at_risk",
+      "realized_successor_attestations"
+     ],
+     "ss": [
+      "census/data/false_reject_cost.summary.json",
+      "corpus",
+      "self_signed_attestations"
+     ],
+     "bc": [
+      "census/data/false_reject_cost.summary.json",
+      "q3_who_the_false_rejects_are",
+      "brandcluster_successor_attestations"
+     ],
+     "pk": [
+      "census/data/false_reject_cost.summary.json",
+      "q2_hand_labels",
+      "rates",
+      "PUBLIC_HANDOVER_NOTICE",
+      "k_"
+     ],
+     "pn": [
+      "census/data/false_reject_cost.summary.json",
+      "q2_hand_labels",
+      "rates",
+      "PUBLIC_HANDOVER_NOTICE",
+      "n"
+     ],
+     "pwlo": [
+      "census/data/false_reject_cost.summary.json",
+      "q2_hand_labels",
+      "rates",
+      "PUBLIC_HANDOVER_NOTICE",
+      "wilson95",
+      0
+     ],
+     "pwhi": [
+      "census/data/false_reject_cost.summary.json",
+      "q2_hand_labels",
+      "rates",
+      "PUBLIC_HANDOVER_NOTICE",
+      "wilson95",
+      1
+     ],
+     "stored_rate": [
+      "census/data/false_reject_cost.summary.json",
+      "q4_rotation_demand",
+      "rotations_per_1000_pinned_owners_per_year"
+     ]
+    },
+    "values": [
+     "own",
+     "days / 365.25"
+    ],
+    "also": [
+     [
+      "abs(days / 365.25 - yrs) < 0.001",
+      "1 == 1"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s83-2",
+   "section": "8.3",
+   "sentence": "Counting both realized identifier changes (91) and latent ones (640), names that now belong to a numeric account that has never signed under them, a consumer that pins every owner would need 1.37 approvals per 1,000 owners per year (731 events).",
+   "printed": [
+    "91",
+    "640",
+    "1.37",
+    "731"
+   ],
+   "derive": "expr",
+   "sources": [
+    "census/data/false_reject_cost.summary.json"
+   ],
+   "rule": [
+    "int",
+    "int",
+    "dec",
+    "int"
+   ],
+   "rule_text": "counts exact; rate recomputed",
+   "args": {
+    "vars": {
+     "ev": [
+      "census/data/false_reject_cost.summary.json",
+      "q4_rotation_demand",
+      "rotation_events_realized_plus_latent"
+     ],
+     "own": [
+      "census/data/false_reject_cost.summary.json",
+      "corpus",
+      "self_signing_handles"
+     ],
+     "days": [
+      "census/data/false_reject_cost.summary.json",
+      "corpus",
+      "window_days"
+     ],
+     "yrs": [
+      "census/data/false_reject_cost.summary.json",
+      "corpus",
+      "window_years"
+     ],
+     "real": [
+      "census/data/false_reject_cost.summary.json",
+      "q1_population_at_risk",
+      "realized_handovers"
+     ],
+     "lat": [
+      "census/data/false_reject_cost.summary.json",
+      "q1_population_at_risk",
+      "latent_handles"
+     ],
+     "fr": [
+      "census/data/false_reject_cost.summary.json",
+      "q1_population_at_risk",
+      "realized_successor_attestations"
+     ],
+     "ss": [
+      "census/data/false_reject_cost.summary.json",
+      "corpus",
+      "self_signed_attestations"
+     ],
+     "bc": [
+      "census/data/false_reject_cost.summary.json",
+      "q3_who_the_false_rejects_are",
+      "brandcluster_successor_attestations"
+     ],
+     "pk": [
+      "census/data/false_reject_cost.summary.json",
+      "q2_hand_labels",
+      "rates",
+      "PUBLIC_HANDOVER_NOTICE",
+      "k_"
+     ],
+     "pn": [
+      "census/data/false_reject_cost.summary.json",
+      "q2_hand_labels",
+      "rates",
+      "PUBLIC_HANDOVER_NOTICE",
+      "n"
+     ],
+     "pwlo": [
+      "census/data/false_reject_cost.summary.json",
+      "q2_hand_labels",
+      "rates",
+      "PUBLIC_HANDOVER_NOTICE",
+      "wilson95",
+      0
+     ],
+     "pwhi": [
+      "census/data/false_reject_cost.summary.json",
+      "q2_hand_labels",
+      "rates",
+      "PUBLIC_HANDOVER_NOTICE",
+      "wilson95",
+      1
+     ],
+     "stored_rate": [
+      "census/data/false_reject_cost.summary.json",
+      "q4_rotation_demand",
+      "rotations_per_1000_pinned_owners_per_year"
+     ]
+    },
+    "values": [
+     "real",
+     "lat",
+     "1000 * ev / (own * days / 365.25)",
+     "ev"
+    ],
+    "also": [
+     [
+      "real + lat",
+      "ev"
+     ],
+     [
+      "abs(1000 * ev / (own * days / 365.25) - stored_rate) < 0.001",
+      "1 == 1"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s83-3",
+   "section": "8.3",
+   "sentence": "a pin without handover would have falsely rejected 0.456% of the self-signed entries after the realized changes, 97.5% of them in one organization's cluster of internal transfers.",
+   "printed": [
+    "0.456%",
+    "97.5%"
+   ],
+   "derive": "expr",
+   "sources": [
+    "census/data/false_reject_cost.summary.json"
+   ],
+   "rule": "dec",
+   "rule_text": "shares recomputed from the entry counts, rounded half-up",
+   "args": {
+    "vars": {
+     "ev": [
+      "census/data/false_reject_cost.summary.json",
+      "q4_rotation_demand",
+      "rotation_events_realized_plus_latent"
+     ],
+     "own": [
+      "census/data/false_reject_cost.summary.json",
+      "corpus",
+      "self_signing_handles"
+     ],
+     "days": [
+      "census/data/false_reject_cost.summary.json",
+      "corpus",
+      "window_days"
+     ],
+     "yrs": [
+      "census/data/false_reject_cost.summary.json",
+      "corpus",
+      "window_years"
+     ],
+     "real": [
+      "census/data/false_reject_cost.summary.json",
+      "q1_population_at_risk",
+      "realized_handovers"
+     ],
+     "lat": [
+      "census/data/false_reject_cost.summary.json",
+      "q1_population_at_risk",
+      "latent_handles"
+     ],
+     "fr": [
+      "census/data/false_reject_cost.summary.json",
+      "q1_population_at_risk",
+      "realized_successor_attestations"
+     ],
+     "ss": [
+      "census/data/false_reject_cost.summary.json",
+      "corpus",
+      "self_signed_attestations"
+     ],
+     "bc": [
+      "census/data/false_reject_cost.summary.json",
+      "q3_who_the_false_rejects_are",
+      "brandcluster_successor_attestations"
+     ],
+     "pk": [
+      "census/data/false_reject_cost.summary.json",
+      "q2_hand_labels",
+      "rates",
+      "PUBLIC_HANDOVER_NOTICE",
+      "k_"
+     ],
+     "pn": [
+      "census/data/false_reject_cost.summary.json",
+      "q2_hand_labels",
+      "rates",
+      "PUBLIC_HANDOVER_NOTICE",
+      "n"
+     ],
+     "pwlo": [
+      "census/data/false_reject_cost.summary.json",
+      "q2_hand_labels",
+      "rates",
+      "PUBLIC_HANDOVER_NOTICE",
+      "wilson95",
+      0
+     ],
+     "pwhi": [
+      "census/data/false_reject_cost.summary.json",
+      "q2_hand_labels",
+      "rates",
+      "PUBLIC_HANDOVER_NOTICE",
+      "wilson95",
+      1
+     ],
+     "stored_rate": [
+      "census/data/false_reject_cost.summary.json",
+      "q4_rotation_demand",
+      "rotations_per_1000_pinned_owners_per_year"
+     ]
+    },
+    "values": [
+     "100 * fr / ss",
+     "100 * bc / fr"
+    ],
+    "also": []
+   }
+  },
+  {
+   "id": "t7",
+   "section": "Tab7",
+   "sentence": "approvals required | 1.37 per 1,000 owners per year | 731 events (91 realized, 640 latent) over 208,432 owners and 2.552 years; false rejects without handover | 0.456% of self-signed entries | 1,413,225 of 310,211,902, realized changes; of which one organization's internal transfers | 97.5% | 1,377,476 of 1,413,225; latent changes with a public handover notice | 18.3% | 11 of 60 hand-labelled (Wilson 95% 10.6–29.9%)",
+   "printed": [
+    "1.37",
+    "731",
+    "91",
+    "640",
+    "208,432",
+    "2.552",
+    "0.456%",
+    "1,413,225",
+    "310,211,902",
+    "97.5%",
+    "1,377,476",
+    "1,413,225",
+    "18.3%",
+    "11",
+    "60",
+    "10.6",
+    "29.9%"
+   ],
+   "derive": "expr",
+   "sources": [
+    "census/data/false_reject_cost.summary.json"
+   ],
+   "rule": [
+    "dec",
+    "int",
+    "int",
+    "int",
+    "int",
+    "dec",
+    "dec",
+    "int",
+    "int",
+    "dec",
+    "int",
+    "int",
+    "dec",
+    "int",
+    "int",
+    "dec",
+    "dec"
+   ],
+   "rule_text": "counts exact; rates and shares recomputed; Wilson 95% score interval recomputed and compared with the stored one",
+   "args": {
+    "vars": {
+     "ev": [
+      "census/data/false_reject_cost.summary.json",
+      "q4_rotation_demand",
+      "rotation_events_realized_plus_latent"
+     ],
+     "own": [
+      "census/data/false_reject_cost.summary.json",
+      "corpus",
+      "self_signing_handles"
+     ],
+     "days": [
+      "census/data/false_reject_cost.summary.json",
+      "corpus",
+      "window_days"
+     ],
+     "yrs": [
+      "census/data/false_reject_cost.summary.json",
+      "corpus",
+      "window_years"
+     ],
+     "real": [
+      "census/data/false_reject_cost.summary.json",
+      "q1_population_at_risk",
+      "realized_handovers"
+     ],
+     "lat": [
+      "census/data/false_reject_cost.summary.json",
+      "q1_population_at_risk",
+      "latent_handles"
+     ],
+     "fr": [
+      "census/data/false_reject_cost.summary.json",
+      "q1_population_at_risk",
+      "realized_successor_attestations"
+     ],
+     "ss": [
+      "census/data/false_reject_cost.summary.json",
+      "corpus",
+      "self_signed_attestations"
+     ],
+     "bc": [
+      "census/data/false_reject_cost.summary.json",
+      "q3_who_the_false_rejects_are",
+      "brandcluster_successor_attestations"
+     ],
+     "pk": [
+      "census/data/false_reject_cost.summary.json",
+      "q2_hand_labels",
+      "rates",
+      "PUBLIC_HANDOVER_NOTICE",
+      "k_"
+     ],
+     "pn": [
+      "census/data/false_reject_cost.summary.json",
+      "q2_hand_labels",
+      "rates",
+      "PUBLIC_HANDOVER_NOTICE",
+      "n"
+     ],
+     "pwlo": [
+      "census/data/false_reject_cost.summary.json",
+      "q2_hand_labels",
+      "rates",
+      "PUBLIC_HANDOVER_NOTICE",
+      "wilson95",
+      0
+     ],
+     "pwhi": [
+      "census/data/false_reject_cost.summary.json",
+      "q2_hand_labels",
+      "rates",
+      "PUBLIC_HANDOVER_NOTICE",
+      "wilson95",
+      1
+     ],
+     "stored_rate": [
+      "census/data/false_reject_cost.summary.json",
+      "q4_rotation_demand",
+      "rotations_per_1000_pinned_owners_per_year"
+     ]
+    },
+    "values": [
+     "1000 * ev / (own * days / 365.25)",
+     "ev",
+     "real",
+     "lat",
+     "own",
+     "days / 365.25",
+     "100 * fr / ss",
+     "fr",
+     "ss",
+     "100 * bc / fr",
+     "bc",
+     "fr",
+     "100 * pk / pn",
+     "pk",
+     "pn",
+     "wilson_lo(pk, pn)",
+     "wilson_hi(pk, pn)"
+    ],
+    "also": [
+     [
+      "real + lat",
+      "ev"
+     ],
+     [
+      "abs(1000 * ev / (own * days / 365.25) - stored_rate) < 0.001",
+      "1 == 1"
+     ],
+     [
+      "abs(wilson_lo(pk, pn) - 100 * pwlo) < 0.05",
+      "1 == 1"
+     ],
+     [
+      "abs(wilson_hi(pk, pn) - 100 * pwhi) < 0.05",
+      "1 == 1"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s84-1",
+   "section": "8.4",
+   "sentence": "The hand-off adds 2,317 bytes (statement, signature, and certificate) and raises our reference verifier's median time on laboratory certificates from 0.70 ms to 1.32 ms (500 runs, median of five trials).",
+   "printed": [
+    "2,317",
+    "0.70",
+    "1.32",
+    "500",
+    "five"
+   ],
+   "derive": "bench_overhead",
+   "sources": [
+    "verifier/bench/results.json",
+    "verifier/tests/fixtures/r3b/"
+   ],
+   "rule": [
+    "int",
+    "dec",
+    "dec",
+    "int",
+    "word"
+   ],
+   "rule_text": "size exact (sealed R3b hand-off material); medians in ms rounded to two decimals; run and trial counts exact. The R3b prototype's 0.68/1.28 ms remain in records/R3b/lab/run.log."
+  },
+  {
+   "id": "s84-2",
+   "section": "8.4",
+   "sentence": "In a hand-labelled sample of 60 latent changes, 11 (18.3%; Wilson 95% interval 10.6–29.9%) had a public handover notice",
+   "printed": [
+    "60",
+    "11",
+    "18.3%",
+    "10.6",
+    "29.9%"
+   ],
+   "derive": "expr",
+   "sources": [
+    "census/data/false_reject_cost.summary.json"
+   ],
+   "rule": [
+    "int",
+    "int",
+    "dec",
+    "dec",
+    "dec"
+   ],
+   "rule_text": "counts exact; share and Wilson 95% score interval recomputed",
+   "args": {
+    "vars": {
+     "ev": [
+      "census/data/false_reject_cost.summary.json",
+      "q4_rotation_demand",
+      "rotation_events_realized_plus_latent"
+     ],
+     "own": [
+      "census/data/false_reject_cost.summary.json",
+      "corpus",
+      "self_signing_handles"
+     ],
+     "days": [
+      "census/data/false_reject_cost.summary.json",
+      "corpus",
+      "window_days"
+     ],
+     "yrs": [
+      "census/data/false_reject_cost.summary.json",
+      "corpus",
+      "window_years"
+     ],
+     "real": [
+      "census/data/false_reject_cost.summary.json",
+      "q1_population_at_risk",
+      "realized_handovers"
+     ],
+     "lat": [
+      "census/data/false_reject_cost.summary.json",
+      "q1_population_at_risk",
+      "latent_handles"
+     ],
+     "fr": [
+      "census/data/false_reject_cost.summary.json",
+      "q1_population_at_risk",
+      "realized_successor_attestations"
+     ],
+     "ss": [
+      "census/data/false_reject_cost.summary.json",
+      "corpus",
+      "self_signed_attestations"
+     ],
+     "bc": [
+      "census/data/false_reject_cost.summary.json",
+      "q3_who_the_false_rejects_are",
+      "brandcluster_successor_attestations"
+     ],
+     "pk": [
+      "census/data/false_reject_cost.summary.json",
+      "q2_hand_labels",
+      "rates",
+      "PUBLIC_HANDOVER_NOTICE",
+      "k_"
+     ],
+     "pn": [
+      "census/data/false_reject_cost.summary.json",
+      "q2_hand_labels",
+      "rates",
+      "PUBLIC_HANDOVER_NOTICE",
+      "n"
+     ],
+     "pwlo": [
+      "census/data/false_reject_cost.summary.json",
+      "q2_hand_labels",
+      "rates",
+      "PUBLIC_HANDOVER_NOTICE",
+      "wilson95",
+      0
+     ],
+     "pwhi": [
+      "census/data/false_reject_cost.summary.json",
+      "q2_hand_labels",
+      "rates",
+      "PUBLIC_HANDOVER_NOTICE",
+      "wilson95",
+      1
+     ],
+     "stored_rate": [
+      "census/data/false_reject_cost.summary.json",
+      "q4_rotation_demand",
+      "rotations_per_1000_pinned_owners_per_year"
+     ]
+    },
+    "values": [
+     "pn",
+     "pk",
+     "100 * pk / pn",
+     "wilson_lo(pk, pn)",
+     "wilson_hi(pk, pn)"
+    ],
+    "also": [
+     [
+      "abs(wilson_lo(pk, pn) - 100 * pwlo) < 0.05",
+      "1 == 1"
+     ],
+     [
+      "abs(wilson_hi(pk, pn) - 100 * pwhi) < 0.05",
+      "1 == 1"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s84-3",
+   "section": "8.4",
+   "sentence": "The 1.37 approvals per 1,000 owners per year of Section 8.3 bound how often that happens.",
+   "printed": [
+    "1.37"
+   ],
+   "derive": "expr",
+   "sources": [
+    "census/data/false_reject_cost.summary.json"
+   ],
+   "rule": "dec",
+   "rule_text": "as abs-3",
+   "args": {
+    "vars": {
+     "ev": [
+      "census/data/false_reject_cost.summary.json",
+      "q4_rotation_demand",
+      "rotation_events_realized_plus_latent"
+     ],
+     "own": [
+      "census/data/false_reject_cost.summary.json",
+      "corpus",
+      "self_signing_handles"
+     ],
+     "days": [
+      "census/data/false_reject_cost.summary.json",
+      "corpus",
+      "window_days"
+     ],
+     "yrs": [
+      "census/data/false_reject_cost.summary.json",
+      "corpus",
+      "window_years"
+     ],
+     "real": [
+      "census/data/false_reject_cost.summary.json",
+      "q1_population_at_risk",
+      "realized_handovers"
+     ],
+     "lat": [
+      "census/data/false_reject_cost.summary.json",
+      "q1_population_at_risk",
+      "latent_handles"
+     ],
+     "fr": [
+      "census/data/false_reject_cost.summary.json",
+      "q1_population_at_risk",
+      "realized_successor_attestations"
+     ],
+     "ss": [
+      "census/data/false_reject_cost.summary.json",
+      "corpus",
+      "self_signed_attestations"
+     ],
+     "bc": [
+      "census/data/false_reject_cost.summary.json",
+      "q3_who_the_false_rejects_are",
+      "brandcluster_successor_attestations"
+     ],
+     "pk": [
+      "census/data/false_reject_cost.summary.json",
+      "q2_hand_labels",
+      "rates",
+      "PUBLIC_HANDOVER_NOTICE",
+      "k_"
+     ],
+     "pn": [
+      "census/data/false_reject_cost.summary.json",
+      "q2_hand_labels",
+      "rates",
+      "PUBLIC_HANDOVER_NOTICE",
+      "n"
+     ],
+     "pwlo": [
+      "census/data/false_reject_cost.summary.json",
+      "q2_hand_labels",
+      "rates",
+      "PUBLIC_HANDOVER_NOTICE",
+      "wilson95",
+      0
+     ],
+     "pwhi": [
+      "census/data/false_reject_cost.summary.json",
+      "q2_hand_labels",
+      "rates",
+      "PUBLIC_HANDOVER_NOTICE",
+      "wilson95",
+      1
+     ],
+     "stored_rate": [
+      "census/data/false_reject_cost.summary.json",
+      "q4_rotation_demand",
+      "rotations_per_1000_pinned_owners_per_year"
+     ]
+    },
+    "values": [
+     "1000 * ev / (own * days / 365.25)"
+    ],
+    "also": [
+     [
+      "real + lat",
+      "ev"
+     ],
+     [
+      "abs(1000 * ev / (own * days / 365.25) - stored_rate) < 0.001",
+      "1 == 1"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s84-4",
+   "section": "8.4",
+   "sentence": "In our tests it admitted the designated successor and rejected a statement signed by the successor itself and one with a different target.",
+   "printed": [
+    "admitted",
+    "rejected",
+    "rejected"
+   ],
+   "derive": "r3b_cases",
+   "sources": [
+    "records/R3b/lab/run.log"
+   ],
+   "rule": "str",
+   "rule_text": "lab verifier outcomes for the three hand-off cases"
+  },
+  {
+   "id": "s84-5",
+   "section": "8.4",
+   "sentence": "The last two admit our forgery at every threshold we tried, because the gap and current control of the name are both under the successor's control. The first two reject our forgery",
+   "printed": [
+    "admit",
+    "reject"
+   ],
+   "derive": "r3b_rules",
+   "sources": [
+    "records/R3b/rules/run.log"
+   ],
+   "rule": "str",
+   "rule_text": "P2/P3 ACCEPT and P0/P1 REJECT on both forgery pairs"
+  },
+  {
+   "id": "l2",
+   "section": "Lst2",
+   "sentence": "\"from_owner_id\":\"1001\", \"to_owner_id\":\"1002\"",
+   "printed": [
+    "1001",
+    "1002"
+   ],
+   "derive": "r3b_listing2",
+   "sources": [
+    "records/R3b/lab/out/handoff-P-to-*.json",
+    "records/R3b/lab/out/claims-{P,S}.json"
+   ],
+   "rule": "str",
+   "rule_text": "the lab hand-off statement's ids; from = P's token owner id, to = S's"
+  },
+  {
+   "id": "l2c",
+   "section": "Lst2",
+   "sentence": "A hand-off statement from the predecessor (owner identifier 1001) to its successor (1002).",
+   "printed": [
+    "1001",
+    "1002"
+   ],
+   "derive": "r3b_listing2",
+   "sources": [
+    "records/R3b/lab/out/"
+   ],
+   "rule": "str",
+   "rule_text": "as l2"
+  },
+  {
+   "id": "s85-1",
+   "section": "8.5",
+   "sentence": "costs about one approval per 730 pinned owners per year",
+   "printed": [
+    "730"
+   ],
+   "derive": "expr",
+   "sources": [
+    "census/data/false_reject_cost.summary.json"
+   ],
+   "rule": "sig2",
+   "rule_text": "1000 / rate, two significant figures ('about')",
+   "args": {
+    "vars": {
+     "ev": [
+      "census/data/false_reject_cost.summary.json",
+      "q4_rotation_demand",
+      "rotation_events_realized_plus_latent"
+     ],
+     "own": [
+      "census/data/false_reject_cost.summary.json",
+      "corpus",
+      "self_signing_handles"
+     ],
+     "days": [
+      "census/data/false_reject_cost.summary.json",
+      "corpus",
+      "window_days"
+     ],
+     "yrs": [
+      "census/data/false_reject_cost.summary.json",
+      "corpus",
+      "window_years"
+     ],
+     "real": [
+      "census/data/false_reject_cost.summary.json",
+      "q1_population_at_risk",
+      "realized_handovers"
+     ],
+     "lat": [
+      "census/data/false_reject_cost.summary.json",
+      "q1_population_at_risk",
+      "latent_handles"
+     ],
+     "fr": [
+      "census/data/false_reject_cost.summary.json",
+      "q1_population_at_risk",
+      "realized_successor_attestations"
+     ],
+     "ss": [
+      "census/data/false_reject_cost.summary.json",
+      "corpus",
+      "self_signed_attestations"
+     ],
+     "bc": [
+      "census/data/false_reject_cost.summary.json",
+      "q3_who_the_false_rejects_are",
+      "brandcluster_successor_attestations"
+     ],
+     "pk": [
+      "census/data/false_reject_cost.summary.json",
+      "q2_hand_labels",
+      "rates",
+      "PUBLIC_HANDOVER_NOTICE",
+      "k_"
+     ],
+     "pn": [
+      "census/data/false_reject_cost.summary.json",
+      "q2_hand_labels",
+      "rates",
+      "PUBLIC_HANDOVER_NOTICE",
+      "n"
+     ],
+     "pwlo": [
+      "census/data/false_reject_cost.summary.json",
+      "q2_hand_labels",
+      "rates",
+      "PUBLIC_HANDOVER_NOTICE",
+      "wilson95",
+      0
+     ],
+     "pwhi": [
+      "census/data/false_reject_cost.summary.json",
+      "q2_hand_labels",
+      "rates",
+      "PUBLIC_HANDOVER_NOTICE",
+      "wilson95",
+      1
+     ],
+     "stored_rate": [
+      "census/data/false_reject_cost.summary.json",
+      "q4_rotation_demand",
+      "rotations_per_1000_pinned_owners_per_year"
+     ]
+    },
+    "values": [
+     "1000 / (1000 * ev / (own * days / 365.25))"
+    ],
+    "also": [
+     [
+      "real + lat",
+      "ev"
+     ],
+     [
+      "abs(1000 * ev / (own * days / 365.25) - stored_rate) < 0.001",
+      "1 == 1"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "os-1",
+   "section": "OpenSci",
+   "sentence": "the 145-system classification, and a checker that re-derives",
+   "printed": [
+    "145"
+   ],
+   "derive": "appc_tally",
+   "sources": [
+    "classification/systems.csv"
+   ],
+   "rule": "int",
+   "rule_text": "row count",
+   "args": {
+    "fields": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "eth-1",
+   "section": "Ethics",
+   "sentence": "once at the probe date and then once a day for 18 days (about 153,000 checks in all, plus retries of rate-limited responses)",
+   "printed": [
+    "18",
+    "153,000"
+   ],
+   "derive": "expr",
+   "sources": [
+    "census/data/census.acc.json",
+    "census/data/panel_prospective_2026-08-20.json"
+   ],
+   "rule": [
+    "int",
+    "sig3"
+   ],
+   "rule_text": "panel days; checks = names probed at the probe date + days x freed names re-probed daily, three significant figures ('about')",
+   "args": {
+    "vars": {
+     "d": [
+      "census/data/panel_prospective_2026-08-20.json",
+      "full_days"
+     ],
+     "u": [
+      "census/data/panel_prospective_2026-08-20.json",
+      "universe_freed"
+     ],
+     "pr": [
+      "census/data/census.acc.json",
+      "claimability",
+      "probed"
+     ],
+     "sl": {
+      "len": [
+       "census/data/panel_prospective_2026-08-20.json",
+       "series"
+      ]
+     }
+    },
+    "values": [
+     "d",
+     "pr + d * u"
+    ],
+    "also": [
+     [
+      "sl",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "aA-1",
+   "section": "AppA",
+   "sentence": "We checked the classifier on 109 names whose status we knew: 31 available names (30 random names that were never registered and one name we freed ourselves) and 78 taken names",
+   "printed": [
+    "109",
+    "31",
+    "30",
+    "one",
+    "78"
+   ],
+   "derive": "expr",
+   "sources": [
+    "census/data/census.acc.json",
+    "census/data/gt_confusion_2026-08-01.json"
+   ],
+   "rule": [
+    "int",
+    "int",
+    "int",
+    "word",
+    "int"
+   ],
+   "rule_text": "integer count, exact",
+   "args": {
+    "vars": {
+     "n": [
+      "census/data/census.acc.json",
+      "ground_truth_validation",
+      "n"
+     ],
+     "tp": [
+      "census/data/census.acc.json",
+      "ground_truth_validation",
+      "tp"
+     ],
+     "tn": [
+      "census/data/census.acc.json",
+      "ground_truth_validation",
+      "tn"
+     ],
+     "fp": [
+      "census/data/census.acc.json",
+      "ground_truth_validation",
+      "fp"
+     ],
+     "fn": [
+      "census/data/census.acc.json",
+      "ground_truth_validation",
+      "fn"
+     ],
+     "canary": [
+      "census/data/gt_confusion_2026-08-01.json",
+      "per_class",
+      "CANARY_FREE",
+      "n"
+     ],
+     "ours": [
+      "census/data/gt_confusion_2026-08-01.json",
+      "per_class",
+      "FREED_BY_US",
+      "n"
+     ],
+     "gtn": [
+      "census/data/gt_confusion_2026-08-01.json",
+      "n"
+     ],
+     "gtp": [
+      "census/data/gt_confusion_2026-08-01.json",
+      "confusion",
+      "TP"
+     ]
+    },
+    "values": [
+     "n",
+     "tp",
+     "canary",
+     "ours",
+     "tn"
+    ],
+    "also": [
+     [
+      "canary + ours",
+      "tp"
+     ],
+     [
+      "gtn",
+      "n"
+     ],
+     [
+      "gtp",
+      "tp"
+     ],
+     [
+      "fp + fn",
+      "0"
+     ],
+     [
+      "tp + tn",
+      "n"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "aA-2",
+   "section": "AppA",
+   "sentence": "It classified all 109 correctly.",
+   "printed": [
+    "109"
+   ],
+   "derive": "expr",
+   "sources": [
+    "census/data/census.acc.json",
+    "census/data/gt_confusion_2026-08-01.json"
+   ],
+   "rule": "int",
+   "rule_text": "TP + TN with FP = FN = 0",
+   "args": {
+    "vars": {
+     "n": [
+      "census/data/census.acc.json",
+      "ground_truth_validation",
+      "n"
+     ],
+     "tp": [
+      "census/data/census.acc.json",
+      "ground_truth_validation",
+      "tp"
+     ],
+     "tn": [
+      "census/data/census.acc.json",
+      "ground_truth_validation",
+      "tn"
+     ],
+     "fp": [
+      "census/data/census.acc.json",
+      "ground_truth_validation",
+      "fp"
+     ],
+     "fn": [
+      "census/data/census.acc.json",
+      "ground_truth_validation",
+      "fn"
+     ],
+     "canary": [
+      "census/data/gt_confusion_2026-08-01.json",
+      "per_class",
+      "CANARY_FREE",
+      "n"
+     ],
+     "ours": [
+      "census/data/gt_confusion_2026-08-01.json",
+      "per_class",
+      "FREED_BY_US",
+      "n"
+     ],
+     "gtn": [
+      "census/data/gt_confusion_2026-08-01.json",
+      "n"
+     ],
+     "gtp": [
+      "census/data/gt_confusion_2026-08-01.json",
+      "confusion",
+      "TP"
+     ]
+    },
+    "values": [
+     "tp + tn"
+    ],
+    "also": [
+     [
+      "canary + ours",
+      "tp"
+     ],
+     [
+      "gtn",
+      "n"
+     ],
+     [
+      "gtp",
+      "tp"
+     ],
+     [
+      "fp + fn",
+      "0"
+     ],
+     [
+      "tp + tn",
+      "n"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "aA-3",
+   "section": "AppA",
+   "sentence": "(22 of 22 freed names confirmed, Wilson 95% interval 85.1–100%, and 6 of 6 enterprise-owned controls rejected)",
+   "printed": [
+    "22",
+    "22",
+    "85.1",
+    "100%",
+    "6",
+    "6"
+   ],
+   "derive": "expr",
+   "sources": [
+    "census/data/gt_organic_freed_2026-08-09.json"
+   ],
+   "rule": [
+    "int",
+    "int",
+    "dec",
+    "dec",
+    "int",
+    "int"
+   ],
+   "rule_text": "counts exact; Wilson recomputed",
+   "args": {
+    "vars": {
+     "n": [
+      "census/data/gt_organic_freed_2026-08-09.json",
+      "n"
+     ],
+     "tp": [
+      "census/data/gt_organic_freed_2026-08-09.json",
+      "confusion",
+      "TP"
+     ],
+     "fn": [
+      "census/data/gt_organic_freed_2026-08-09.json",
+      "confusion",
+      "FN"
+     ],
+     "tn": [
+      "census/data/gt_organic_freed_2026-08-09.json",
+      "confusion",
+      "TN"
+     ],
+     "fp": [
+      "census/data/gt_organic_freed_2026-08-09.json",
+      "confusion",
+      "FP"
+     ],
+     "lo": [
+      "census/data/gt_organic_freed_2026-08-09.json",
+      "recall_wilson95",
+      0
+     ],
+     "hi": [
+      "census/data/gt_organic_freed_2026-08-09.json",
+      "recall_wilson95",
+      1
+     ]
+    },
+    "values": [
+     "tp",
+     "tp + fn",
+     "wilson_lo(tp, tp + fn)",
+     "wilson_hi(tp, tp + fn)",
+     "tn",
+     "tn + fp"
+    ],
+    "also": [
+     [
+      "abs(wilson_lo(tp, tp + fn) - lo) < 0.05",
+      "1 == 1"
+     ],
+     [
+      "fp + fn",
+      "0"
+     ],
+     [
+      "tp + tn",
+      "n"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "aA-4",
+   "section": "AppA",
+   "sentence": "We removed 405 such names",
+   "printed": [
+    "405"
+   ],
+   "derive": "expr",
+   "sources": [
+    "census/data/census.acc.json"
+   ],
+   "rule": "int",
+   "rule_text": "integer count, exact",
+   "args": {
+    "vars": {
+     "fp": [
+      "census/data/census.acc.json",
+      "freed",
+      "live_false_positives"
+     ],
+     "pr": [
+      "census/data/census.acc.json",
+      "claimability",
+      "probed"
+     ],
+     "fr": [
+      "census/data/census.acc.json",
+      "freed",
+      "genuinely_absent"
+     ]
+    },
+    "values": [
+     "fp"
+    ],
+    "also": [
+     [
+      "pr - fr",
+      "fp"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "aA-5",
+   "section": "AppA",
+   "sentence": "398 enterprise-managed organizations that the anonymous API cannot see but that resolve through their single-sign-on redirect, and 7 accounts that resolved on a fresh re-probe",
+   "printed": [
+    "398",
+    "7"
+   ],
+   "derive": "expr",
+   "sources": [
+    "census/data/census.acc.json",
+    "census/data/withheld_input_counts_2026-11-28.json"
+   ],
+   "rule": "int",
+   "rule_text": "as s4-8",
+   "args": {
+    "vars": {
+     "m": [
+      "census/data/withheld_input_counts_2026-11-28.json",
+      "section4_false_positives",
+      "enterprise_managed_resolving_via_sso"
+     ],
+     "l": [
+      "census/data/withheld_input_counts_2026-11-28.json",
+      "section4_false_positives",
+      "resolved_on_reprobe"
+     ],
+     "fp": [
+      "census/data/census.acc.json",
+      "freed",
+      "live_false_positives"
+     ]
+    },
+    "values": [
+     "m",
+     "l"
+    ],
+    "also": [
+     [
+      "m + l",
+      "fp"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "aA-6",
+   "section": "AppA",
+   "sentence": "The 8,046 freed identities used throughout are the count after this removal.",
+   "printed": [
+    "8,046"
+   ],
+   "derive": "expr",
+   "sources": [
+    "census/data/census.acc.json",
+    "census/data/freed_partition_2026-08-03.json"
+   ],
+   "rule": "int",
+   "rule_text": "integer count, exact",
+   "args": {
+    "vars": {
+     "scanned": [
+      "census/data/census.acc.json",
+      "population",
+      "scanned"
+     ],
+     "rows": [
+      "census/data/census.acc.json",
+      "population",
+      "census_rows"
+     ],
+     "entries": [
+      "census/data/census.acc.json",
+      "population",
+      "attestations_total"
+     ],
+     "freed": [
+      "census/data/freed_partition_2026-08-03.json",
+      "n_freed"
+     ],
+     "freed_acc": [
+      "census/data/census.acc.json",
+      "freed",
+      "genuinely_absent"
+     ],
+     "reg": [
+      "census/data/freed_partition_2026-08-03.json",
+      "classes",
+      "REGISTRABLE",
+      "n"
+     ],
+     "reg_acc": [
+      "census/data/census.acc.json",
+      "claimability",
+      "claimable"
+     ]
+    },
+    "values": [
+     "freed"
+    ],
+    "also": [
+     [
+      "freed",
+      "freed_acc"
+     ],
+     [
+      "reg",
+      "reg_acc"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "aA-7",
+   "section": "AppA",
+   "sentence": "The 8,046 freed identities split into 4,401, 3,559, 77, and 9.",
+   "printed": [
+    "8,046",
+    "4,401",
+    "3,559",
+    "77",
+    "9"
+   ],
+   "derive": "expr",
+   "sources": [
+    "census/data/freed_partition_2026-08-03.json"
+   ],
+   "rule": "int",
+   "rule_text": "integer count, exact; classes sum to n",
+   "args": {
+    "vars": {
+     "n": [
+      "census/data/freed_partition_2026-08-03.json",
+      "n_freed"
+     ],
+     "reg": [
+      "census/data/freed_partition_2026-08-03.json",
+      "classes",
+      "REGISTRABLE",
+      "n"
+     ],
+     "tk": [
+      "census/data/freed_partition_2026-08-03.json",
+      "classes",
+      "TAKEN",
+      "n"
+     ],
+     "rs": [
+      "census/data/freed_partition_2026-08-03.json",
+      "classes",
+      "RESERVED",
+      "n"
+     ],
+     "np": [
+      "census/data/freed_partition_2026-08-03.json",
+      "classes",
+      "NAME_POLICY",
+      "n"
+     ]
+    },
+    "values": [
+     "n",
+     "reg",
+     "tk",
+     "rs",
+     "np"
+    ],
+    "also": [
+     [
+      "reg + tk + rs + np",
+      "n"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "aA-8",
+   "section": "AppA",
+   "sentence": "We reviewed each of the 91 realized handovers (86 owner names signed under two or more distinct numeric accounts, case matched exactly) by hand.",
+   "printed": [
+    "91",
+    "86"
+   ],
+   "derive": "handover91",
+   "sources": [
+    "census/data/handover_91_review.json",
+    "census/data/takeover_summary.json"
+   ],
+   "rule": "int",
+   "rule_text": "as s55-2",
+   "args": {
+    "fields": [
+     "n",
+     "owners"
+    ]
+   }
+  },
+  {
+   "id": "aA-9",
+   "section": "AppA",
+   "sentence": "Ninety are sequential, with the successor signing only after the predecessor's last signature, and one overlaps. Over the 90 sequential handovers, the gap between the two accounts has a median of 12.16 days, a 90th percentile of 192.94 days, and a maximum of 581.7 days.",
+   "printed": [
+    "Ninety",
+    "one",
+    "90",
+    "90",
+    "12.16",
+    "192.94",
+    "581.7"
+   ],
+   "derive": "expr",
+   "sources": [
+    "census/data/census.acc.json",
+    "census/data/takeover_summary.json"
+   ],
+   "rule": [
+    "word",
+    "word",
+    "int",
+    "int",
+    "dec",
+    "dec",
+    "dec"
+   ],
+   "rule_text": "counts exact; gap statistics as stored (takeover_summary.json; census.acc.json must agree)",
+   "args": {
+    "vars": {
+     "clean": [
+      "census/data/takeover_summary.json",
+      "n_clean_sequential_handovers"
+     ],
+     "ovl": [
+      "census/data/takeover_summary.json",
+      "n_overlapping_handovers"
+     ],
+     "nh": [
+      "census/data/takeover_summary.json",
+      "n_handovers"
+     ],
+     "med": [
+      "census/data/takeover_summary.json",
+      "gap_days_clean_only",
+      "median"
+     ],
+     "p90": [
+      "census/data/takeover_summary.json",
+      "gap_days_clean_only",
+      "p90"
+     ],
+     "mx": [
+      "census/data/takeover_summary.json",
+      "gap_days_clean_only",
+      "max"
+     ],
+     "pct": {
+      "keyint": [
+       "census/data/takeover_summary.json",
+       "gap_days_clean_only",
+       "p90"
+      ],
+      "re": "p(\\d+)"
+     },
+     "accmed": [
+      "census/data/census.acc.json",
+      "realized_reregistration",
+      "handover_gap_days_median"
+     ],
+     "accmax": [
+      "census/data/census.acc.json",
+      "realized_reregistration",
+      "handover_gap_days_max"
+     ]
+    },
+    "values": [
+     "clean",
+     "ovl",
+     "clean",
+     "pct",
+     "med",
+     "p90",
+     "mx"
+    ],
+    "also": [
+     [
+      "clean + ovl",
+      "nh"
+     ],
+     [
+      "med",
+      "accmed"
+     ],
+     [
+      "mx",
+      "accmax"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "aA-10",
+   "section": "AppA",
+   "sentence": "Of the 91, 67 were the same organization moving between its own accounts, 24 could not be attributed, and none was attributable to an unrelated party",
+   "printed": [
+    "91",
+    "67",
+    "24",
+    "none"
+   ],
+   "derive": "handover91",
+   "sources": [
+    "census/data/handover_91_review.json"
+   ],
+   "rule": [
+    "int",
+    "int",
+    "int",
+    "word"
+   ],
+   "rule_text": "as s55-2",
+   "args": {
+    "fields": [
+     "n",
+     "same",
+     "indet",
+     "diff"
+    ]
+   }
+  },
+  {
+   "id": "aA-11",
+   "section": "AppA",
+   "sentence": "The 640 owner-identifier discontinuities counted as latent changes in Section 8.3 are kept separate from the realized handovers; for 494 of them, the account that now has the name was created 30 days or more after the name's first self-signature.",
+   "printed": [
+    "640",
+    "494",
+    "30"
+   ],
+   "derive": "expr",
+   "sources": [
+    "census/data/census.acc.json",
+    "census/data/false_reject_cost.summary.json"
+   ],
+   "rule": "int",
+   "rule_text": "integer count, exact; threshold from the source key; 640 must equal the cost corpus' latent handles. The 494 is census.acc realized_reregistration.owner_id_discontinuity_created_ge30d_after_first_selfsign: the current account's created_at >= the name's first self-signature + 30 days (census/scripts/verify_headlines.py).",
+   "args": {
+    "vars": {
+     "l": [
+      "census/data/census.acc.json",
+      "realized_reregistration",
+      "owner_id_discontinuity_any"
+     ],
+     "s": [
+      "census/data/census.acc.json",
+      "realized_reregistration",
+      "owner_id_discontinuity_created_ge30d_after_first_selfsign"
+     ],
+     "thr": {
+      "keyint": [
+       "census/data/census.acc.json",
+       "realized_reregistration",
+       "owner_id_discontinuity_created_ge30d_after_first_selfsign"
+      ],
+      "re": "ge(\\d+)d"
+     },
+     "fl": [
+      "census/data/false_reject_cost.summary.json",
+      "q1_population_at_risk",
+      "latent_handles"
+     ]
+    },
+    "values": [
+     "l",
+     "s",
+     "thr"
+    ],
+    "also": [
+     [
+      "l",
+      "fl"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "aC-1",
+   "section": "AppC",
+   "sentence": "Tables 8 to 13 list all 145 identity-binding systems we classified against the conditions of Section 3.3",
+   "printed": [
+    "145"
+   ],
+   "derive": "appc_tally",
+   "sources": [
+    "classification/systems.csv"
+   ],
+   "rule": "int",
+   "rule_text": "row count; with --paper, ids and verdicts must equal the Appendix C tables",
+   "args": {
+    "fields": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "aC-2",
+   "section": "AppC",
+   "sentence": "V01 | GitHub Actions → Fulcio → cosign / gh (2.104.0 tested; no id option through 2.106.0) / policy-controller / Kyverno | exposed",
+   "printed": [
+    "2.104.0"
+   ],
+   "derive": "r2_tools",
+   "sources": [
+    "records/R2/run.log"
+   ],
+   "rule": "version",
+   "rule_text": "the gh version tested in R2",
+   "args": {
+    "tools": [
+     "gh"
+    ]
+   }
+  },
+  {
+   "id": "aB-1",
+   "section": "AppB",
+   "sentence": "classification/ (the 145 systems of Appendix C)",
+   "printed": [
+    "145"
+   ],
+   "derive": "appc_tally",
+   "sources": [
+    "classification/systems.csv"
+   ],
+   "rule": "int",
+   "rule_text": "row count",
+   "args": {
+    "fields": [
+     "total"
+    ]
+   }
+  },
+  {
+   "id": "aB-2",
+   "section": "AppB",
+   "sentence": "checks that the suite fails on each of 29 deliberately broken variants of the verifier",
+   "printed": [
+    "29"
+   ],
+   "derive": "expr",
+   "sources": [
+    "verifier/bench/mutation-results.json"
+   ],
+   "rule": "int",
+   "rule_text": "number of mutants; every mutant must be killed",
+   "args": {
+    "vars": {
+     "mutants": [
+      "verifier/bench/mutation-results.json",
+      "mutants"
+     ],
+     "killed": [
+      "verifier/bench/mutation-results.json",
+      "killed"
+     ]
+    },
+    "values": [
+     "mutants"
+    ],
+    "also": [
+     [
+      "killed",
+      "mutants"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s55-5",
+   "section": "5.5",
+   "sentence": "A further 640 names now belong to a numeric account that has never signed under them.",
+   "printed": [
+    "640"
+   ],
+   "derive": "expr",
+   "sources": [
+    "census/data/false_reject_cost.summary.json"
+   ],
+   "rule": "int",
+   "rule_text": "latent handovers (q1.latent_handles); must equal the 640 of Section 8.3 (q4 events minus realized)",
+   "args": {
+    "vars": {
+     "latent": [
+      "census/data/false_reject_cost.summary.json",
+      "q1_population_at_risk",
+      "latent_handles"
+     ],
+     "events": [
+      "census/data/false_reject_cost.summary.json",
+      "q4_rotation_demand",
+      "rotation_events_realized_plus_latent"
+     ],
+     "realized": [
+      "census/data/false_reject_cost.summary.json",
+      "q1_population_at_risk",
+      "realized_handovers"
+     ]
+    },
+    "values": [
+     "latent"
+    ],
+    "also": [
+     [
+      "latent",
+      "events - realized"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s55-6",
+   "section": "5.5",
+   "sentence": "In a random sample of 60 of these, 24 had passed to the same organization, 1 to an unrelated party, and 35 could not be attributed",
+   "printed": [
+    "60",
+    "24",
+    "1",
+    "35"
+   ],
+   "derive": "expr",
+   "sources": [
+    "census/data/false_reject_cost.summary.json"
+   ],
+   "rule": "int",
+   "rule_text": "hand labels of the 60-name latent sample (q2.counts SAME_ENTITY, DIFFERENT_PARTY, INDETERMINATE); the three must sum to the sample size",
+   "args": {
+    "vars": {
+     "n": [
+      "census/data/false_reject_cost.summary.json",
+      "q2_hand_labels",
+      "sample_n"
+     ],
+     "same": [
+      "census/data/false_reject_cost.summary.json",
+      "q2_hand_labels",
+      "counts",
+      "SAME_ENTITY"
+     ],
+     "diff": [
+      "census/data/false_reject_cost.summary.json",
+      "q2_hand_labels",
+      "counts",
+      "DIFFERENT_PARTY"
+     ],
+     "ind": [
+      "census/data/false_reject_cost.summary.json",
+      "q2_hand_labels",
+      "counts",
+      "INDETERMINATE"
+     ],
+     "pop": [
+      "census/data/false_reject_cost.summary.json",
+      "q2_hand_labels",
+      "sample_population"
+     ]
+    },
+    "values": [
+     "n",
+     "same",
+     "diff",
+     "ind"
+    ],
+    "also": [
+     [
+      "same + diff + ind",
+      "n"
+     ],
+     [
+      "pop",
+      "640"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "aA-12",
+   "section": "AppA",
+   "sentence": "The 60-name sample of latent changes was drawn at random with a fixed seed",
+   "printed": [
+    "60"
+   ],
+   "derive": "expr",
+   "sources": [
+    "census/data/false_reject_cost.summary.json"
+   ],
+   "rule": "int",
+   "rule_text": "q2.sample_n",
+   "args": {
+    "vars": {
+     "n": [
+      "census/data/false_reject_cost.summary.json",
+      "q2_hand_labels",
+      "sample_n"
+     ]
+    },
+    "values": [
+     "n"
+    ]
+   }
+  },
+  {
+   "id": "s55-7",
+   "section": "5.5",
+   "sentence": "One freed, re-registrable name could not be assigned to either class, so the two classes sum to 8,045 freed and 4,400 re-registrable names.",
+   "printed": [
+    "One",
+    "8,045",
+    "4,400"
+   ],
+   "derive": "expr",
+   "sources": [
+    "census/data/census.acc.json"
+   ],
+   "rule": [
+    "word",
+    "int",
+    "int"
+   ],
+   "rule_text": "claimability.by_class: renamed n + deleted n, renamed claimable + deleted claimable; plus by_class_unclassified_absent they must equal the freed (8,046) and re-registrable (4,401) totals",
+   "args": {
+    "vars": {
+     "rn": [
+      "census/data/census.acc.json",
+      "claimability",
+      "by_class",
+      "FREED_RENAMED",
+      "n"
+     ],
+     "dn": [
+      "census/data/census.acc.json",
+      "claimability",
+      "by_class",
+      "FREED_DELETED",
+      "n"
+     ],
+     "rc": [
+      "census/data/census.acc.json",
+      "claimability",
+      "by_class",
+      "FREED_RENAMED",
+      "claimable"
+     ],
+     "dc": [
+      "census/data/census.acc.json",
+      "claimability",
+      "by_class",
+      "FREED_DELETED",
+      "claimable"
+     ],
+     "u": [
+      "census/data/census.acc.json",
+      "claimability",
+      "by_class_unclassified_absent"
+     ],
+     "freed": [
+      "census/data/census.acc.json",
+      "freed",
+      "genuinely_absent"
+     ],
+     "reg": [
+      "census/data/census.acc.json",
+      "claimability",
+      "claimable"
+     ]
+    },
+    "values": [
+     "u",
+     "rn + dn",
+     "rc + dc"
+    ],
+    "also": [
+     [
+      "rn + dn + u",
+      "freed"
+     ],
+     [
+      "rc + dc + u",
+      "reg"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s55-8",
+   "section": "5.5",
+   "sentence": "and 35 could not be attributed, 23 of them accounts with no repositories, public activity, display name, or biography.",
+   "printed": [
+    "35",
+    "23"
+   ],
+   "derive": "expr",
+   "sources": [
+    "census/data/indeterminate_profile_2026-11-29.json",
+    "census/data/false_reject_cost.summary.json"
+   ],
+   "rule": "int",
+   "rule_text": "INDETERMINATE cases of the 60-name latent sample whose fetched profile (2026-08-01) has public_repos 0, public event count 0, no name, no bio: 24 meet the definition, 1 of them has no profile record, so 23 confirmed empty profiles; 35 must equal q2 INDETERMINATE",
+   "args": {
+    "vars": {
+     "ind": [
+      "census/data/indeterminate_profile_2026-11-29.json",
+      "indeterminate"
+     ],
+     "empty": [
+      "census/data/indeterminate_profile_2026-11-29.json",
+      "indeterminate_empty_no_repos_events_name_bio"
+     ],
+     "miss": [
+      "census/data/indeterminate_profile_2026-11-29.json",
+      "of_which_profile_record_missing"
+     ],
+     "q2ind": [
+      "census/data/false_reject_cost.summary.json",
+      "q2_hand_labels",
+      "counts",
+      "INDETERMINATE"
+     ]
+    },
+    "values": [
+     "ind",
+     "empty - miss"
+    ],
+    "also": [
+     [
+      "ind",
+      "q2ind"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s83-4",
+   "section": "8.3",
+   "sentence": "renames, which keep the identifier and pass, outnumber realized identifier changes 2,219 to 91 in the signing history.",
+   "printed": [
+    "2,219",
+    "91"
+   ],
+   "derive": "rename_ratio",
+   "sources": [
+    "records/census-metrics/timeline_metrics.log",
+    "census/data/false_reject_cost.summary.json"
+   ],
+   "rule": "int",
+   "rule_text": "exact-case rename transitions and owner-id changes (sums of k-1) over the 208,432 self-signing names; the logged ratio must equal their quotient; the 91 must equal the realized handovers of Section 8.3"
+  }
+ ]
+}

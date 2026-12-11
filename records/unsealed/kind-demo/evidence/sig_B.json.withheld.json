@@ -1,0 +1,7 @@
+{
+ "withheld_file": "evidence/sig_B.json",
+ "category": "fixture-sigstore-bundle",
+ "original_size_bytes": 23387,
+ "reason": "Derived fields of the bundle next to this file, which ships unchanged. Labels as in the text records; equal labels mean equal values.",
+ "bundles": []
+}

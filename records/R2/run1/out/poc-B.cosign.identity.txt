@@ -1,0 +1,5 @@
+$ $HOME/bin/cosign verify-blob-attestation inputs/poc-B.artifact.bin --bundle inputs/poc-B.bundle.jsonl --new-bundle-format --trusted-root inputs/trusted_root.json --certificate-identity https://github.com/fixture-name-poc/pkg/.github/workflows/attest.yml@refs/heads/main --certificate-oidc-issuer https://token.actions.githubusercontent.com
+Flag --new-bundle-format has been deprecated, this will be the only supported format in future versions
+Error: invalid predicate type, expected custom got https://slsa.dev/provenance/v1
+error during command execution: invalid predicate type, expected custom got https://slsa.dev/provenance/v1
+exit=1

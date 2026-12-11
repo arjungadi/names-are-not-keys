@@ -1,0 +1,12 @@
+== 2026-11-16T18:43:16Z
+6b6e49f889d8f8caa5f6bd98c3151a1e07d10b9a355a2722f24c10289166dc6c  timeline_metrics.py
+d5734bc5b9c7699a82b44b9e1c0cc09e650ab70f9ab8f097b0df48e155379548  <census inputs>/timeline.csv
+rows=208523
+[exact-case] distinct names=208432 distinct owner ids=206304
+[exact-case] names signed by >=2 owner ids=86 distribution={2: 83, 3: 1, 4: 2} owner-id changes (sum k-1)=91
+[exact-case] owner ids seen under >=2 names=2101 rename transitions (sum k-1)=2219
+[exact-case] per 1,000 names per year over 208432 names and 2.552 y: renames=4.172 owner-id changes=0.171 ratio=24.38
+[case-folded] distinct names=208125 distinct owner ids=206304
+[case-folded] names signed by >=2 owner ids=94 distribution={2: 91, 3: 1, 4: 2} owner-id changes (sum k-1)=99
+[case-folded] owner ids seen under >=2 names=1817 rename transitions (sum k-1)=1920
+[case-folded] per 1,000 names per year over 208432 names and 2.552 y: renames=3.610 owner-id changes=0.186 ratio=19.39

@@ -1,0 +1,2 @@
+observed .1.17 = S_OWNER_ID_E3   pinned = P_OWNER_ID_E3
+C7 VERDICT: REJECT (VerificationError: Certificate's OIDCSourceRepositoryOwnerIdentifier does not match (got S_OWNER_ID_E3, expected P_OWNER_ID_E3))

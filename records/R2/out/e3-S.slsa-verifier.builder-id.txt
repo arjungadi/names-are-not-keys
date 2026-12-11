@@ -1,0 +1,5 @@
+$ tools/slsa-verifier-darwin-amd64 verify-artifact inputs/e3-S.artifact.bin --provenance-path inputs/e3-S.bundle.jsonl --source-uri github.com/fixture-name-e3/release-fixture --builder-id https://github.com/fixture-name-e3/release-fixture/.github/workflows/release.yml
+Verifying artifact inputs/e3-S.artifact.bin: FAILED: invalid ref: "refs/heads/main": unexpected ref type: "heads"
+
+FAILED: SLSA verification failed: invalid ref: "refs/heads/main": unexpected ref type: "heads"
+exit=1

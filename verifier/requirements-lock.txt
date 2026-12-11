@@ -1,0 +1,40 @@
+# Exact versions the test suite and benchmark were run with (2026-11-28/29).
+# Host: macOS 15.4 (Darwin 24.4.0, x86_64, Intel Core i5-8257U), CPython 3.12.3.
+# Generated offline from the installed environment: the four direct dependencies of requirements.txt and their
+# transitive requirements (environment markers evaluated for this host). Install with:
+#   python3 -m pip install -r verifier/requirements-lock.txt
+annotated-types==0.6.0
+certifi==2026.7.22
+cffi==1.17.1
+charset-normalizer==3.3.2
+coverage==7.16.0
+cryptography==50.0.2
+id==1.6.1
+idna==3.20
+iniconfig==1.1.1
+markdown-it-py==2.2.0
+mdurl==0.1.0
+packaging==25.0
+platformdirs==4.11.1
+pluggy==1.6.0
+pyasn1==0.6.4
+pycparser==3.12
+pydantic==2.13.4
+pydantic-core==2.46.4
+pygments==2.15.1
+pyjwt==2.13.0
+pyopenssl==26.4.0
+pytest==7.4.4
+pytest-cov==7.1.0
+requests==2.34.2
+rfc3161-client==1.0.8
+rfc8785==0.1.4
+rich==14.3.4
+securesystemslib==1.4.0
+sigstore==4.5.0
+sigstore-models==0.0.6
+sigstore-rekor-types==0.0.18
+tuf==7.0.0
+typing-extensions==4.16.0
+typing-inspection==0.4.2
+urllib3==2.2.3

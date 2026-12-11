@@ -1,0 +1,76 @@
+{
+ "withheld_file": "npm-tp/v1.0.1-attestations.json",
+ "category": "fixture-sigstore-bundle",
+ "original_size_bytes": 14617,
+ "reason": "Derived fields of the bundle next to this file, which ships unchanged. Labels as in the text records; equal labels mean equal values.",
+ "bundles": [
+  {
+   "mediaType": "application/vnd.dev.sigstore.bundle+json;version=0.2",
+   "tlog_entries": 1,
+   "tlog_log_index": "LOGINDEX_NPM_BASE_2",
+   "tlog_kind": "dsse",
+   "predicateType": "https://github.com/npm/attestation/tree/main/specs/publish/v0.1",
+   "subjects": [
+    {
+     "name": "pkg:npm/%40fixture-npm-scope/fixture-npm-pkg@1.0.1",
+     "digest": {
+      "sha512": "SHA512_NPM_BASE_PKG"
+     }
+    }
+   ]
+  },
+  {
+   "mediaType": "application/vnd.dev.sigstore.bundle.v0.3+json",
+   "leaf_certificate": {
+    "certificate_issuer": "CN=sigstore-intermediate,O=sigstore.dev",
+    "fulcio_extensions_present": [
+     "1.1",
+     "1.2",
+     "1.3",
+     "1.4",
+     "1.5",
+     "1.6",
+     "1.8",
+     "1.9",
+     "1.10",
+     "1.11",
+     "1.12",
+     "1.13",
+     "1.14",
+     "1.15",
+     "1.16",
+     "1.17",
+     "1.18",
+     "1.19",
+     "1.20",
+     "1.21",
+     "1.22",
+     "1.24"
+    ],
+    "oidc_issuer_1_1": "https://token.actions.githubusercontent.com",
+    "oidc_issuer_1_8": "https://token.actions.githubusercontent.com",
+    "san_der_sha256": "SANDER_SHA256_NPM_BASE",
+    "san": [
+     "https://github.com/fixture-npm-name/demo/.github/workflows/publish.yml@refs/heads/main"
+    ],
+    "source_repository_owner_id_1_17": "P_OWNER_ID_NPM",
+    "source_repository_id_1_15": "REPO_ID_NPM_BASE",
+    "serial": "CERTSERIAL_NPM_BASE",
+    "not_before": "2026-08-05T19:11:22+00:00",
+    "not_after": "2026-08-05T19:21:22+00:00"
+   },
+   "tlog_entries": 1,
+   "tlog_log_index": "LOGINDEX_NPM_BASE_1",
+   "tlog_kind": "dsse",
+   "predicateType": "https://slsa.dev/provenance/v1",
+   "subjects": [
+    {
+     "name": "pkg:npm/%40fixture-npm-scope/fixture-npm-pkg@1.0.1",
+     "digest": {
+      "sha512": "SHA512_NPM_BASE_PKG"
+     }
+    }
+   ]
+  }
+ ]
+}

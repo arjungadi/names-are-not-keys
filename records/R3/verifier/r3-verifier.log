@@ -1,0 +1,138 @@
+Script started on 2026-11-25 18:33:54+00:00 [COMMAND="bash r3-verifier.sh" <not executed on terminal>]
+===== R3 VERIFIER-LEVEL (offline) =====
+2026-11-25T18:33:54Z
+Linux 7.0.0-1018-aws x86_64
+--- versions ---
+sigstore-python 4.5.1
+OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)
+--- input hashes ---
+794284039a51d1556955ac38ecad4aa64d92bfbfc78029cfad98476c9c1f904c  inputs/cert_A.pem
+c11cfc574dc161952dcb586cbfbab8d55ef9d0165762d14c5dc89d1d99b130bb  inputs/cert_B.pem
+fcdf28704b9eb22fc80f479c122ddeb0cb24b855e94fffbf4157dd2cd7d7652f  inputs/ownerid_gate.py
+e9f59f97d5c1cf762bd1beac560c4d048bf4c1e13f73065a353c065d03dd827f  inputs/poc-A.bundle.jsonl
+SHA256_POC_B_ARTIFACT  inputs/poc-B.artifact.bin
+f57fcc2850e0263bbdff2eb605ca2acefe70137f4ca9010275402f0a6e86f404  inputs/poc-B.bundle.jsonl
+c55af500fc0cce9b34f5018c4a71badcd975ce447c41acadecb749bd6a33b061  nak-verify.py
+6494e21ea73fa7ee769f85f57d5a3e6a08725eae1e38c755fc3517c9e6bc0b66  trust/trusted_root.json
+9eccdf3b695ac94f4ee5c826d68064610421d57280c3f8f48bd09d06c19c9ef1  PREDICTIONS.md
+--- predictions hash ---
+9eccdf3b695ac94f4ee5c826d68064610421d57280c3f8f48bd09d06c19c9ef1  PREDICTIONS.md
+
+===== G1: ownerid_gate cert_A (expect ADMIT exit0) =====
+### G1
+$ /home/ubuntu/nak/venv/bin/python inputs/ownerid_gate.py inputs/cert_A.pem
+cert=inputs/cert_A.pem
+  name-pin (SAN+issuer) match : True   (what policy-controller/Kyverno check)
+  presented .1.17 owner-id    : P_OWNER_ID_POC
+  trusted   .1.17 owner-id    : P_OWNER_ID_POC
+  owner-id continuity         : True
+  VERDICT                     : ADMIT
+exit=0
+
+===== G2: ownerid_gate cert_B (expect REJECT exit1) =====
+### G2
+$ /home/ubuntu/nak/venv/bin/python inputs/ownerid_gate.py inputs/cert_B.pem
+cert=inputs/cert_B.pem
+  name-pin (SAN+issuer) match : True   (what policy-controller/Kyverno check)
+  presented .1.17 owner-id    : S_OWNER_ID_POC
+  trusted   .1.17 owner-id    : P_OWNER_ID_POC
+  owner-id continuity         : False
+  VERDICT                     : REJECT
+exit=1
+
+===== V1: nak-verify poc-B, trusted=A id P_OWNER_ID_POC (expect REJECT exit2) =====
+### V1
+$ /home/ubuntu/nak/venv/bin/python nak-verify.py verify inputs/poc-B.bundle.jsonl P_OWNER_ID_POC --artifact inputs/poc-B.artifact.bin --san https://github.com/fixture-name-poc/pkg/.github/workflows/attest.yml@refs/heads/main --trusted-root trust/trusted_root.json
+{
+  "tool": "nak-verify v3",
+  "bundle": "inputs/poc-B.bundle.jsonl",
+  "trusted_owner_id": "P_OWNER_ID_POC",
+  "verdict": "REJECT",
+  "reason": "1/1 attestation(s) rejected: VerificationError: Certificate's OIDCSourceRepositoryOwnerIdentifier does not match (got S_OWNER_ID_POC, expected P_OWNER_ID_POC)",
+  "checks": [
+    "fulcio-chain",
+    "sct",
+    "rekor-inclusion-proof+checkpoint",
+    "rekor-set",
+    "cert-validity-window",
+    "dsse-signature",
+    "log-entry-consistency",
+    "owner-id-continuity(.1.17)",
+    "artifact-subject-digest"
+  ],
+  "artifact": "inputs/poc-B.artifact.bin",
+  "artifact_binding": true,
+  "san_pinned": "https://github.com/fixture-name-poc/pkg/.github/workflows/attest.yml@refs/heads/main",
+  "trusted_root": "trust/trusted_root.json",
+  "attestations": [
+    {
+      "index": 0,
+      "verdict": "REJECT",
+      "reason": "VerificationError: Certificate's OIDCSourceRepositoryOwnerIdentifier does not match (got S_OWNER_ID_POC, expected P_OWNER_ID_POC)",
+      "observed_owner_id_UNTRUSTED": "S_OWNER_ID_POC"
+    }
+  ],
+  "mode": "OFFLINE full Sigstore verification + id-pin (.1.17), TOCTOU-proof"
+}
+exit=2
+
+===== V2: nak-verify poc-B, trusted=B id S_OWNER_ID_POC (expect ACCEPT exit0) =====
+### V2
+$ /home/ubuntu/nak/venv/bin/python nak-verify.py verify inputs/poc-B.bundle.jsonl S_OWNER_ID_POC --artifact inputs/poc-B.artifact.bin --san https://github.com/fixture-name-poc/pkg/.github/workflows/attest.yml@refs/heads/main --trusted-root trust/trusted_root.json
+{
+  "tool": "nak-verify v3",
+  "bundle": "inputs/poc-B.bundle.jsonl",
+  "trusted_owner_id": "S_OWNER_ID_POC",
+  "verdict": "ACCEPT",
+  "reason": "all 1 attestation(s) fully verified; owner-id continuous (S_OWNER_ID_POC)",
+  "checks": [
+    "fulcio-chain",
+    "sct",
+    "rekor-inclusion-proof+checkpoint",
+    "rekor-set",
+    "cert-validity-window",
+    "dsse-signature",
+    "log-entry-consistency",
+    "owner-id-continuity(.1.17)",
+    "artifact-subject-digest"
+  ],
+  "artifact": "inputs/poc-B.artifact.bin",
+  "artifact_binding": true,
+  "san_pinned": "https://github.com/fixture-name-poc/pkg/.github/workflows/attest.yml@refs/heads/main",
+  "trusted_root": "trust/trusted_root.json",
+  "attestations": [
+    {
+      "index": 0,
+      "verdict": "ACCEPT",
+      "owner_id": "S_OWNER_ID_POC",
+      "san": "https://github.com/fixture-name-poc/pkg/.github/workflows/attest.yml@refs/heads/main",
+      "payload_type": "application/vnd.in-toto+json",
+      "subject_digests": [
+        "sha256:SHA256_POC_B_ARTIFACT"
+      ]
+    }
+  ],
+  "mode": "OFFLINE full Sigstore verification + id-pin (.1.17), TOCTOU-proof"
+}
+exit=0
+
+===== V3 control: nak-verify poc-B bundle with A's artifact (expect REJECT: subject binding) =====
+### V3
+$ /home/ubuntu/nak/venv/bin/python nak-verify.py verify inputs/poc-B.bundle.jsonl S_OWNER_ID_POC --artifact inputs/poc-A.artifact.bin --san https://github.com/fixture-name-poc/pkg/.github/workflows/attest.yml@refs/heads/main --trusted-root trust/trusted_root.json
+{
+  "tool": "nak-verify v3",
+  "verdict": "ERROR",
+  "reason": "cannot read artifact: [Errno 2] No such file or directory: 'inputs/poc-A.artifact.bin'"
+}
+exit=3
+
+===== EXIT SUMMARY =====
+G1_gate_A: exit=0  VERDICT                     : ADMIT
+G2_gate_B: exit=1  VERDICT                     : REJECT
+V1_nakverify_B_trustA: exit=2  REJECT
+V2_nakverify_B_trustB: exit=0  ACCEPT
+V3_nakverify_B_wrongartifact: exit=3  
+===== DONE =====
+2026-11-25T18:33:56Z
+
+Script done on 2026-11-25 18:33:56+00:00 [COMMAND_EXIT_CODE="0"]

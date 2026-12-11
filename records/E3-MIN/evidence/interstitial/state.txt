@@ -1,0 +1,36 @@
+observed_utc=2026-10-31T10:43:08Z   (corrected and annotated 2026-10-31T10:45Z)
+# State of the namespace immediately after the rename pair.
+
+## CORRECTION TO THIS FILE'S ORIGINAL ANNOTATION
+# As first written, this file claimed to capture the state BEFORE the successor
+# published v1, and read the 404 below as the redirect having been overridden with
+# nothing yet behind it. Both readings were wrong on the timeline:
+#   10:42:34Z  successor's repo created
+#   10:42:48Z  successor's workflow run RUNID_E3_S dispatched
+#   10:43:00Z  successor's artifact.bin uploaded to release v1
+#   10:43:01Z  release v1 published
+#   10:43:08Z  the probe below ran -- i.e. AFTER publication, not before
+# The 404 was a propagation window on the release-asset path, not a namespace effect.
+# A clean unauthenticated GET at 10:45Z returned http=200, 208 bytes,
+# sha256 SHA256_E3_S_ARTIFACT.
+# The earlier 404s also came from HEAD requests (curl -I) against the signed
+# release-assets.githubusercontent.com URL, which rejects HEAD; and one probe sent an
+# Authorization header that the blob host rejected with 401. Neither is evidence
+# about renaming. The raw observations are kept below unaltered.
+
+## name -> id bindings (raw, unaltered)
+fixture-name-e3      = S_OWNER_ID_E3      # successor now holds the name
+fixture-p-renamed-e3  = P_OWNER_ID_E3      # predecessor, renamed away
+
+## repo at the identical path (raw, unaltered)
+fixture-name-e3/release-fixture      repo_id=S_REPO_ID_E3  created=2026-10-31T10:42:34Z  owner_id=S_OWNER_ID_E3
+fixture-p-renamed-e3/release-fixture  repo_id=P_REPO_ID_E3  owner_id=P_OWNER_ID_E3
+
+## GitHub did NOT refuse to create OWNER/REPO at the freed name.
+# This is the load-bearing observation of this file and is unaffected by the correction.
+# [GitHub Docs, About username changes: creating a repository with the same
+#  name as the old one overrides the redirect entry]
+
+## asset URL probe, as run (raw, unaltered)
+final_url=https://github.com/fixture-name-e3/release-fixture/releases/download/v1/artifact.bin  http=404
+# superseded by the 10:45Z GET recorded in the correction above.

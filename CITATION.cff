@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this artifact, please cite the paper (preferred-citation)."
+title: "Names Are Not Keys: Identity Rebinding in Keyless Software Signing (research artifact)"
+type: software
+version: "1.0"
+license: Apache-2.0
+repository-code: "https://github.com/arjungadi/names-are-not-keys"
+authors:
+  - family-names: Gadi
+    given-names: Arjun
+    affiliation: Independent Researcher
+    orcid: "https://orcid.org/0009-0002-2067-5219"
+preferred-citation:
+  type: conference-paper
+  title: "Names Are Not Keys: Identity Rebinding in Keyless Software Signing"
+  authors:
+    - family-names: Gadi
+      given-names: Arjun
+      affiliation: Independent Researcher
+      orcid: "https://orcid.org/0009-0002-2067-5219"
+  collection-title: "22nd ACM Asia Conference on Computer and Communications Security (ASIA CCS '27)"
+  publisher:
+    name: ACM
+    city: New York
+    region: NY
+    country: US
+  conference:
+    name: "ASIA CCS '27"
+    city: Macau
+    country: MO
+    date-start: "2027-07-12"
+    date-end: "2027-07-16"
+  year: 2027
+  pages: 22
+  isbn: "979-8-4007-3103-7"
+  doi: "10.1145/3862624.3873996"

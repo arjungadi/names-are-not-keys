@@ -1,0 +1,129 @@
+{
+  "n_owners_with_multiple_selfsigned_ids": 86,
+  "n_handovers": 91,
+  "n_clean_sequential_handovers": 90,
+  "n_overlapping_handovers": 1,
+  "gap_days_all": {
+    "min": -228.6,
+    "max": 581.7,
+    "median": 12.01,
+    "mean": 57.68
+  },
+  "gap_days_clean_only": {
+    "n": 90,
+    "min": 0.06,
+    "max": 581.7,
+    "median": 12.16,
+    "mean": 60.86,
+    "p10": 0.28,
+    "p25": 1.96,
+    "p75": 39.91,
+    "p90": 192.94
+  },
+  "clean_gap_buckets": {
+    "<1d": 19,
+    "1-7d": 19,
+    "7-30d": 25,
+    "30-90d": 12,
+    "90-180d": 5,
+    ">=180d": 10
+  },
+  "attestations_by_successor_accounts": 1413225,
+  "attestations_by_successor_accounts_clean_handover_only": 1413217,
+  "attestations_by_first_account": 6468786,
+  "handovers_where_handle_now_freed": 20,
+  "handovers_where_handle_consumed_by_package": 36,
+  "top10_by_successor_attestations": [
+    {
+      "owner": "ID-024",
+      "prev_entries": 3748357,
+      "next_entries": 841270,
+      "gap_days": 0.162,
+      "overlapping": false,
+      "current_status": "DANGLING_404",
+      "consumed_by_package": false
+    },
+    {
+      "owner": "ID-026",
+      "prev_entries": 433848,
+      "next_entries": 180649,
+      "gap_days": 0.457,
+      "overlapping": false,
+      "current_status": "DANGLING_404",
+      "consumed_by_package": false
+    },
+    {
+      "owner": "ID-027",
+      "prev_entries": 424746,
+      "next_entries": 180190,
+      "gap_days": 2.977,
+      "overlapping": false,
+      "current_status": "DANGLING_404",
+      "consumed_by_package": false
+    },
+    {
+      "owner": "ID-025",
+      "prev_entries": 1702520,
+      "next_entries": 128140,
+      "gap_days": 0.723,
+      "overlapping": false,
+      "current_status": "DANGLING_404",
+      "consumed_by_package": false
+    },
+    {
+      "owner": "ID-030",
+      "prev_entries": 89953,
+      "next_entries": 34853,
+      "gap_days": 0.9,
+      "overlapping": false,
+      "current_status": "DANGLING_404",
+      "consumed_by_package": false
+    },
+    {
+      "owner": "ID-041",
+      "prev_entries": 1984,
+      "next_entries": 19249,
+      "gap_days": 1.25,
+      "overlapping": false,
+      "current_status": "DANGLING_404",
+      "consumed_by_package": false
+    },
+    {
+      "owner": "ID-029",
+      "prev_entries": 43590,
+      "next_entries": 9836,
+      "gap_days": 1.692,
+      "overlapping": false,
+      "current_status": "DANGLING_404",
+      "consumed_by_package": false
+    },
+    {
+      "owner": "ID-202",
+      "prev_entries": 825,
+      "next_entries": 3588,
+      "gap_days": 0.35,
+      "overlapping": false,
+      "current_status": "exists",
+      "consumed_by_package": true
+    },
+    {
+      "owner": "ID-203",
+      "prev_entries": 105,
+      "next_entries": 2877,
+      "gap_days": 0.57,
+      "overlapping": false,
+      "current_status": "exists",
+      "consumed_by_package": true
+    },
+    {
+      "owner": "ID-066",
+      "prev_entries": 242,
+      "next_entries": 1639,
+      "gap_days": 9.088,
+      "overlapping": false,
+      "current_status": "DANGLING_404",
+      "consumed_by_package": false
+    }
+  ],
+  "_release_note": "Release copy: the per-case numeric GitHub account ids prev_id and next_id are removed, because a numeric id resolves to the current account and so re-identifies the handle. All labels, counts, entry totals and gap days are unchanged."
+}

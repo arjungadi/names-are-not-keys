@@ -1,0 +1,144 @@
+{
+  "generated_utc": "2026-08-02T17:09:28.723485+00:00",
+  "method": "systematic every-k-th sample of Rekor v1 logIndex; start index by binary search on integratedTime",
+  "log": "https://rekor.sigstore.dev",
+  "tree_size": 2204862451,
+  "window_start_utc": "2026-05-26T00:00:00+00:00",
+  "window_start_logIndex": 1631444972,
+  "window_span_entries": 573417479,
+  "seed": 20260803,
+  "interval_k": 95569,
+  "offset": 18612,
+  "n_requested": 6000,
+  "n_retrieved": 6000,
+  "n_with_certificate": 5811,
+  "n_fulcio_certificates": 5809,
+  "n_with_oid_124": 5771,
+  "frac_oid_124": 0.9934584265794457,
+  "ci95_oid_124": [
+    0.9910343867889563,
+    0.9952302311906562
+  ],
+  "n_with_oid_111_runner_environment": 548,
+  "n_with_oid_115_source_repo_id": 546,
+  "n_with_oid_117_source_repo_owner_id": 546,
+  "earliest_notBefore_with_124": "2026-05-26T23:48:46+00:00",
+  "by_issuer": {
+    "https://issuer.enforce.dev": {
+      "n": 4572,
+      "with_124": 4556,
+      "with_111": 0,
+      "with_115": 0,
+      "frac_124": 0.9965004374453194,
+      "ci95_124": [
+        0.9943225014648006,
+        0.9978447099176914
+      ]
+    },
+    "https://accounts.google.com": {
+      "n": 681,
+      "with_124": 665,
+      "with_111": 0,
+      "with_115": 0,
+      "frac_124": 0.9765051395007343,
+      "ci95_124": [
+        0.9621770731518726,
+        0.9854873210671701
+      ]
+    },
+    "https://token.actions.githubusercontent.com": {
+      "n": 543,
+      "with_124": 538,
+      "with_111": 543,
+      "with_115": 543,
+      "frac_124": 0.990791896869245,
+      "ci95_124": [
+        0.9786274244508077,
+        0.9960606753572536
+      ]
+    },
+    "https://gitlab.com": {
+      "n": 3,
+      "with_124": 3,
+      "with_111": 3,
+      "with_115": 3,
+      "frac_124": 1.0,
+      "ci95_124": [
+        0.4384939195509822,
+        1.0
+      ]
+    },
+    "https://oidc.circleci.com/org/TENANT-UUID-3": {
+      "n": 2,
+      "with_124": 2,
+      "with_111": 2,
+      "with_115": 0,
+      "frac_124": 1.0,
+      "ci95_124": [
+        0.3423719528896193,
+        1.0
+      ]
+    },
+    "https://northeurope.oic.prod-aks.azure.com/TENANT-UUID-1/TENANT-UUID-2/": {
+      "n": 2,
+      "with_124": 2,
+      "with_111": 0,
+      "with_115": 0,
+      "frac_124": 1.0,
+      "ci95_124": [
+        0.3423719528896193,
+        1.0
+      ]
+    },
+    "https://fakeaccounts.test.com": {
+      "n": 1,
+      "with_124": 0,
+      "with_111": 0,
+      "with_115": 0,
+      "frac_124": 0.0,
+      "ci95_124": [
+        0.0,
+        0.7934567085261071
+      ]
+    },
+    "https://northeurope.oic.prod-aks.azure.com/TENANT-UUID-1/TENANT-UUID-4/": {
+      "n": 2,
+      "with_124": 2,
+      "with_111": 0,
+      "with_115": 0,
+      "frac_124": 1.0,
+      "ci95_124": [
+        0.3423719528896193,
+        1.0
+      ]
+    },
+    "https://oidc.eks.us-east-1.amazonaws.com/id/EKS-CLUSTER-ID-1": {
+      "n": 2,
+      "with_124": 2,
+      "with_111": 0,
+      "with_115": 0,
+      "frac_124": 1.0,
+      "ci95_124": [
+        0.3423719528896193,
+        1.0
+      ]
+    },
+    "https://github.com/login/oauth": {
+      "n": 1,
+      "with_124": 1,
+      "with_111": 0,
+      "with_115": 0,
+      "frac_124": 1.0,
+      "ci95_124": [
+        0.20654329147389294,
+        1.0
+      ]
+    }
+  },
+  "kinds": {
+    "rekord": 2,
+    "hashedrekord": 1353,
+    "dsse": 4619,
+    "intoto": 26
+  }
+}

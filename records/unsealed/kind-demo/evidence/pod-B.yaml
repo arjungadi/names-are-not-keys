@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: attacker-b-namepin
+  namespace: nak-demo
+spec:
+  imagePullSecrets:
+  - name: ghcr-cred
+  restartPolicy: Never
+  containers:
+  - name: c
+    image: ghcr.io/fixture-name-poc/pkg@sha256:IMG_DIGEST_POC_B
+    command: ["cat","/nak-marker.txt"]

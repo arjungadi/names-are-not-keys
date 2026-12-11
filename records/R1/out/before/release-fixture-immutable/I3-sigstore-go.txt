@@ -1,0 +1,3 @@
+$ $HOME/nak-tools/go_verify out/before/release-fixture-immutable/trusted_root.json out/before/release-fixture-immutable/bundle.jsonl SHA256_R1_P_B_ARTIFACT https://github.com/fixture-name-r1/release-fixture-immutable/.github/workflows/release.yml@refs/heads/main https://token.actions.githubusercontent.com P_OWNER_ID_R1
+ACCEPT
+exit=0

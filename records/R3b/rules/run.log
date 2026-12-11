@@ -1,0 +1,55 @@
+== start 2026-11-16T18:40:27Z
+046a268b61888e126b6819fb7d4408cfcd1accd19cdb0c1e3a71806b9745906c  R3b-handover/rules/admission.py
+e9f59f97d5c1cf762bd1beac560c4d048bf4c1e13f73065a353c065d03dd827f  R2-verifier-matrix/inputs/poc-A.bundle.jsonl
+f57fcc2850e0263bbdff2eb605ca2acefe70137f4ca9010275402f0a6e86f404  R2-verifier-matrix/inputs/poc-B.bundle.jsonl
+409379706b8b933106917a404427b2bf28b60eedefb3539b7cc73beb657a6ca4  R2-verifier-matrix/inputs/e3-P.bundle.jsonl
+748d3653384463fb7eb30923fe9632d4947adbbe389ea0890a39700e09dd42fc  R2-verifier-matrix/inputs/e3-S.bundle.jsonl
+== predecessor=poc-A candidate=poc-B
+pinned_owner_id=P_OWNER_ID_POC candidate_owner_id=S_OWNER_ID_POC predecessor_time=1785514636 candidate_time=1785515684 gap_days=0.01213 current_holder_id=S_OWNER_ID_POC
+P0 reject any owner-id change                REJECT
+P1 exempt overlapping signing windows        REJECT
+P2 exempt if freeing gap < 0.02 d            ACCEPT
+P2 exempt if freeing gap < 0.1 d             ACCEPT
+P2 exempt if freeing gap < 1 d               ACCEPT
+P2 exempt if freeing gap < 7 d               ACCEPT
+P2 exempt if freeing gap < 30 d              ACCEPT
+P2 exempt if freeing gap < 90 d              ACCEPT
+P2 exempt if freeing gap < 180 d             ACCEPT
+P3 exempt if candidate holds the name now    ACCEPT
+== predecessor=e3-P candidate=e3-S
+pinned_owner_id=P_OWNER_ID_E3 candidate_owner_id=S_OWNER_ID_E3 predecessor_time=1793443016 candidate_time=1793443378 gap_days=0.00419 current_holder_id=S_OWNER_ID_E3
+P0 reject any owner-id change                REJECT
+P1 exempt overlapping signing windows        REJECT
+P2 exempt if freeing gap < 0.02 d            ACCEPT
+P2 exempt if freeing gap < 0.1 d             ACCEPT
+P2 exempt if freeing gap < 1 d               ACCEPT
+P2 exempt if freeing gap < 7 d               ACCEPT
+P2 exempt if freeing gap < 30 d              ACCEPT
+P2 exempt if freeing gap < 90 d              ACCEPT
+P2 exempt if freeing gap < 180 d             ACCEPT
+P3 exempt if candidate holds the name now    ACCEPT
+== predecessor=poc-A candidate=poc-A
+pinned_owner_id=P_OWNER_ID_POC candidate_owner_id=P_OWNER_ID_POC predecessor_time=1785514636 candidate_time=1785514636 gap_days=0.00000 current_holder_id=P_OWNER_ID_POC
+P0 reject any owner-id change                ACCEPT
+P1 exempt overlapping signing windows        ACCEPT
+P2 exempt if freeing gap < 0.02 d            ACCEPT
+P2 exempt if freeing gap < 0.1 d             ACCEPT
+P2 exempt if freeing gap < 1 d               ACCEPT
+P2 exempt if freeing gap < 7 d               ACCEPT
+P2 exempt if freeing gap < 30 d              ACCEPT
+P2 exempt if freeing gap < 90 d              ACCEPT
+P2 exempt if freeing gap < 180 d             ACCEPT
+P3 exempt if candidate holds the name now    ACCEPT
+== predecessor=e3-P candidate=e3-P
+pinned_owner_id=P_OWNER_ID_E3 candidate_owner_id=P_OWNER_ID_E3 predecessor_time=1793443016 candidate_time=1793443016 gap_days=0.00000 current_holder_id=P_OWNER_ID_E3
+P0 reject any owner-id change                ACCEPT
+P1 exempt overlapping signing windows        ACCEPT
+P2 exempt if freeing gap < 0.02 d            ACCEPT
+P2 exempt if freeing gap < 0.1 d             ACCEPT
+P2 exempt if freeing gap < 1 d               ACCEPT
+P2 exempt if freeing gap < 7 d               ACCEPT
+P2 exempt if freeing gap < 30 d              ACCEPT
+P2 exempt if freeing gap < 90 d              ACCEPT
+P2 exempt if freeing gap < 180 d             ACCEPT
+P3 exempt if candidate holds the name now    ACCEPT
+== end 2026-11-16T18:40:31Z

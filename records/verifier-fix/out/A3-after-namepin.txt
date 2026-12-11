@@ -1,0 +1,2 @@
+name pin SAN = https://github.com/fixture-name-e3/release-fixture/.github/workflows/release.yml@refs/heads/main
+NAME-pin verify_dsse(after) -> ACCEPT  (attack: byte-identical SAN, different owner-id)

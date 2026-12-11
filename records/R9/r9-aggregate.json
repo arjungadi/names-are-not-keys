@@ -1,0 +1,9 @@
+{
+ "reregistrable_owners_in_snapshot": 4389,
+ "matched_in_r9": 4402,
+ "distinct_exact_sans_total": 24066,
+ "distinct_repositories_total": 6862,
+ "sans_per_owner_median": 1.0,
+ "sans_per_owner_max": 906,
+ "owners_with_one_san": 2399
+}

@@ -1,0 +1,37 @@
+$ /home/ubuntu/nak/venv/bin/python nak-verify.py verify inputs/e3-S.bundle.jsonl S_OWNER_ID_E3 --artifact inputs/e3-S.artifact.bin --san https://github.com/fixture-name-e3/release-fixture/.github/workflows/release.yml@refs/heads/main --trusted-root inputs/trusted_root.json
+{
+  "tool": "nak-verify v3",
+  "bundle": "inputs/e3-S.bundle.jsonl",
+  "trusted_owner_id": "S_OWNER_ID_E3",
+  "verdict": "ACCEPT",
+  "reason": "all 1 attestation(s) fully verified; owner-id continuous (S_OWNER_ID_E3)",
+  "checks": [
+    "fulcio-chain",
+    "sct",
+    "rekor-inclusion-proof+checkpoint",
+    "rekor-set",
+    "cert-validity-window",
+    "dsse-signature",
+    "log-entry-consistency",
+    "owner-id-continuity(.1.17)",
+    "artifact-subject-digest"
+  ],
+  "artifact": "inputs/e3-S.artifact.bin",
+  "artifact_binding": true,
+  "san_pinned": "https://github.com/fixture-name-e3/release-fixture/.github/workflows/release.yml@refs/heads/main",
+  "trusted_root": "inputs/trusted_root.json",
+  "attestations": [
+    {
+      "index": 0,
+      "verdict": "ACCEPT",
+      "owner_id": "S_OWNER_ID_E3",
+      "san": "https://github.com/fixture-name-e3/release-fixture/.github/workflows/release.yml@refs/heads/main",
+      "payload_type": "application/vnd.in-toto+json",
+      "subject_digests": [
+        "sha256:SHA256_E3_S_ARTIFACT"
+      ]
+    }
+  ],
+  "mode": "OFFLINE full Sigstore verification + id-pin (.1.17), TOCTOU-proof"
+}
+exit=0

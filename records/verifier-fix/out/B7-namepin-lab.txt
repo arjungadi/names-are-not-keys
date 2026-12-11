@@ -1,0 +1,3 @@
+name pin SAN = https://github.com/lab-org/pkg/.github/workflows/release.yml@refs/heads/main
+name-pin cert-Pr: REJECT (legit rename FALSE-REJECTED)  SAN=https://github.com/lab-org-renamed/pkg/.github/workflows/release.yml@refs/heads/main
+name-pin cert-S: ACCEPT (re-registration ACCEPTED = attack)  SAN=https://github.com/lab-org/pkg/.github/workflows/release.yml@refs/heads/main

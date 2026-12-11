@@ -1,0 +1,7 @@
+$ python3 nak_idpin.py cert ../../../../R3b/lab/out/cert-S.pem http://127.0.0.1:8098 1001 --handoff ../../../../R3b/lab/out/handoff-P-to-1003.json ../../../../R3b/lab/out/handoff-P-to-1003.sig ../../../../R3b/lab/out/handoff-P-to-1003.cert.pem ../../../../R3b/lab/out/chain.pem
+<verifier-fix>/nak_idpin.py:38: UserWarning: Attribute's length must be >= 2 and <= 2, but it was 3
+  parent = {c.subject: c for c in chain}.get(cert.issuer)
+crypto checklist: (cert mode — policy only; signature/log checked by the signer tool)
+observed .1.17 = 1002   pinned = 1001
+VERDICT: REJECT (hand-off statement does not name 1001 -> 1002 at http://127.0.0.1:8098)
+exit=1

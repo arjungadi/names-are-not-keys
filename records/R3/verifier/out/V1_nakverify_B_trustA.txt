@@ -1,0 +1,34 @@
+### V1
+$ /home/ubuntu/nak/venv/bin/python nak-verify.py verify inputs/poc-B.bundle.jsonl P_OWNER_ID_POC --artifact inputs/poc-B.artifact.bin --san https://github.com/fixture-name-poc/pkg/.github/workflows/attest.yml@refs/heads/main --trusted-root trust/trusted_root.json
+{
+  "tool": "nak-verify v3",
+  "bundle": "inputs/poc-B.bundle.jsonl",
+  "trusted_owner_id": "P_OWNER_ID_POC",
+  "verdict": "REJECT",
+  "reason": "1/1 attestation(s) rejected: VerificationError: Certificate's OIDCSourceRepositoryOwnerIdentifier does not match (got S_OWNER_ID_POC, expected P_OWNER_ID_POC)",
+  "checks": [
+    "fulcio-chain",
+    "sct",
+    "rekor-inclusion-proof+checkpoint",
+    "rekor-set",
+    "cert-validity-window",
+    "dsse-signature",
+    "log-entry-consistency",
+    "owner-id-continuity(.1.17)",
+    "artifact-subject-digest"
+  ],
+  "artifact": "inputs/poc-B.artifact.bin",
+  "artifact_binding": true,
+  "san_pinned": "https://github.com/fixture-name-poc/pkg/.github/workflows/attest.yml@refs/heads/main",
+  "trusted_root": "trust/trusted_root.json",
+  "attestations": [
+    {
+      "index": 0,
+      "verdict": "REJECT",
+      "reason": "VerificationError: Certificate's OIDCSourceRepositoryOwnerIdentifier does not match (got S_OWNER_ID_POC, expected P_OWNER_ID_POC)",
+      "observed_owner_id_UNTRUSTED": "S_OWNER_ID_POC"
+    }
+  ],
+  "mode": "OFFLINE full Sigstore verification + id-pin (.1.17), TOCTOU-proof"
+}
+exit=2

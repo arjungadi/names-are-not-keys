@@ -1,0 +1,15 @@
+
+Initializing the backend...
+
+Initializing provider plugins...
+- Reusing previous version of registry.nak.local/nak-corp/demo from the dependency lock file
+- Installing registry.nak.local/nak-corp/demo v1.0.0...
+
+Error: Failed to install provider
+
+Error while installing registry.nak.local/nak-corp/demo v1.0.0: the current
+package for registry.nak.local/nak-corp/demo 1.0.0 doesn't match any of the
+checksums previously recorded in the dependency lock file; for more
+information:
+https://opentofu.org/docs/language/files/dependency-lock/#checksum-verification
+

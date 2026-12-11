@@ -1,0 +1,3 @@
+$ $HOME/nak-tools/venv/bin/python ../R2/harness/py_verify.py out/after/release-fixture/trusted_root.json out/after/release-fixture/bundle.jsonl out/after/release-fixture/artifact.bin https://github.com/fixture-name-r1/release-fixture/.github/workflows/release.yml@refs/heads/main https://token.actions.githubusercontent.com P_OWNER_ID_R1
+REJECT VerificationError: Certificate's OIDCSourceRepositoryOwnerIdentifier does not match (got S_OWNER_ID_R1, expected P_OWNER_ID_R1)
+exit=1

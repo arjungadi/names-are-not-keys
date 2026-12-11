@@ -1,0 +1,23 @@
+{
+  "date": "2026-08-02",
+  "registry": "github.com/opentofu/registry@main",
+  "total_provider_records": 4506,
+  "distinct_namespaces": 3375,
+  "resolution": {
+    "LIVE": 3335,
+    "ABSENT": 39,
+    "LIVE_EMU": 1
+  },
+  "freed_absent": 39,
+  "freed_rate_pct": 1.156,
+  "freed_claimable_breakdown": {
+    "AVAILABLE": 36,
+    "NOT_AVAILABLE": 3
+  },
+  "freed_registrable_available": 36,
+  "freed_registrable_pct_of_freed": 92.31,
+  "freed_and_still_shipping_signed": 39,
+  "freed_signed_and_registrable": 36,
+  "provider_records_on_freed_namespaces": 44,
+  "provider_records_on_freed_signed_namespaces": 44
+}

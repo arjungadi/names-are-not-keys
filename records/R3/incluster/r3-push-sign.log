@@ -1,0 +1,24 @@
+Script started on 2026-11-25 18:44:16+00:00 [COMMAND="bash r3-push-sign.sh" <not executed on terminal>]
+REG=172.18.0.3:5000
+--- docker save -> skopeo docker-archive -> registry (insecure http) ---
+Writing manifest to image destination
+Writing manifest to image destination
+digest P=sha256:30a397e5e7329ce631b824b3e916541c61535f4d3db5548440e52e17cd3dc5a7
+digest S=sha256:1725cd034a301d90cac0027d4e155ff6c8b1286e9819376cf7367cc17fbc4b59
+--- cosign keyless sign each image (local Fulcio; no CT, no tlog) ---
+Retrieving signed certificate...
+Pushing signature to: 172.18.0.3:5000/pkg
+Retrieving signed certificate...
+Pushing signature to: 172.18.0.3:5000/pkg
+--- sig tags present ---
+sha256-30a397e5e7329ce631b824b3e916541c61535f4d3db5548440e52e17cd3dc5a7.sig
+sha256-1725cd034a301d90cac0027d4e155ff6c8b1286e9819376cf7367cc17fbc4b59.sig
+p
+s
+--- verify locally with cosign2 (name pin) that P-image accepts, offline ---
+  - The cosign claims were validated
+  - The code-signing certificate was verified using trusted certificate authority certificates
+
+[{"critical":{"identity":{"docker-reference":"172.18.0.3:5000/pkg"},"image":{"docker-manifest-digest":"sha256:30a397e5e7329ce631b824b3e916541c61535f4d3db5548440e52e17cd3dc5a7"},"type":"cosign container image signature"},"optional":{"1.3.6.1.4.1.57264.1.1":"http://127.0.0.1:8100","1.3.6.1.4.1.57264.1.2":"push","1.3.6.1.4.1.57264.1.3":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","1.3.6.1.4.1.57264.1.4":"attest","1.3.6.1.4.1.57264.1.5":"nak-demo/pkg","1.3.6.1.4.1.57264.1.6":"refs/heads/main","Issuer":"http://127.0.0.1:8100","Subject":"https://github.com/nak-demo/pkg/.github/workflows/attest.yml@refs/heads/main","githubWorkflowName":"attest","githubWorkflowRef":"refs/heads/main","githubWorkflowRepository":"nak-demo/pkg","githubWorkflowSha":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","githubWorkflowTrigger":"push"}}]
+
+Script done on 2026-11-25 18:44:17+00:00 [COMMAND_EXIT_CODE="0"]

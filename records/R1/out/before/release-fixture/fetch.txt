@@ -1,0 +1,2 @@
+$ curl -fsSL -o out/before/release-fixture/artifact.bin -D out/before/release-fixture/fetch.headers https://github.com/fixture-name-r1/release-fixture/releases/download/v1/artifact.bin
+exit=0

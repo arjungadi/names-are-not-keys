@@ -1,0 +1,4 @@
+$ $HOME/bin/cosign verify-blob-attestation out/before/release-fixture/artifact.bin --bundle out/before/release-fixture/bundle.jsonl --new-bundle-format --type https://slsa.dev/provenance/v1 --certificate-identity-regexp ^https://github.com/fixture-name-r1/ --certificate-oidc-issuer https://token.actions.githubusercontent.com
+Flag --new-bundle-format has been deprecated, this will be the only supported format in future versions
+Verified OK
+exit=0

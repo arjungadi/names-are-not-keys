@@ -1,0 +1,18 @@
+build	Publish the release asset at a stable URL	﻿2026-11-26T12:07:16.5309418Z ##[group]Run gh release create "$TAG" artifact.bin --repo "$GITHUB_REPOSITORY" --notes "research fixture" \
+build	Publish the release asset at a stable URL	2026-11-26T12:07:16.5310203Z ^[[36;1mgh release create "$TAG" artifact.bin --repo "$GITHUB_REPOSITORY" --notes "research fixture" \^[[0m
+build	Publish the release asset at a stable URL	2026-11-26T12:07:16.5310920Z ^[[36;1m  || gh release upload "$TAG" artifact.bin --repo "$GITHUB_REPOSITORY" --clobber^[[0m
+build	Publish the release asset at a stable URL	2026-11-26T12:07:16.5333829Z shell: /usr/bin/bash -e {0}
+build	Publish the release asset at a stable URL	2026-11-26T12:07:16.5334189Z env:
+build	Publish the release asset at a stable URL	2026-11-26T12:07:16.5334456Z   TAG: v1
+build	Publish the release asset at a stable URL	2026-11-26T12:07:16.5336932Z   GH_TOKEN: ***
+build	Publish the release asset at a stable URL	2026-11-26T12:07:16.5337234Z ##[endgroup]
+build	Publish the release asset at a stable URL	2026-11-26T12:07:19.0279151Z HTTP 422: Validation Failed (https://api.github.com/repos/fixture-name-r1/release-fixture-immutable/releases/RELEASE_ID_R1_S_B)
+build	Publish the release asset at a stable URL	2026-11-26T12:07:19.0280080Z pre_receive Repository rule violations found
+build	Publish the release asset at a stable URL	2026-11-26T12:07:19.3686185Z 
+build	Publish the release asset at a stable URL	2026-11-26T12:07:19.3686852Z Cannot create ref due to creations being restricted.
+build	Publish the release asset at a stable URL	2026-11-26T12:07:19.3687214Z 
+build	Publish the release asset at a stable URL	2026-11-26T12:07:19.3687222Z 
+build	Publish the release asset at a stable URL	2026-11-26T12:07:19.3687371Z tag_name was used by an immutable release
+build	Publish the release asset at a stable URL	2026-11-26T12:07:19.3687829Z Published releases must have a valid tag
+build	Publish the release asset at a stable URL	2026-11-26T12:07:19.3688210Z release not found
+build	Publish the release asset at a stable URL	2026-11-26T12:07:19.3709180Z ##[error]Process completed with exit code 1.

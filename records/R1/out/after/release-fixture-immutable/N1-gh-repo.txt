@@ -1,0 +1,4 @@
+$ $HOME/bin/gh-pinned attestation verify out/after/release-fixture-immutable/artifact.bin -R fixture-name-r1/release-fixture-immutable --format json
+
+Error: failed to open local artifact: open out/after/release-fixture-immutable/artifact.bin: no such file or directory
+exit=1

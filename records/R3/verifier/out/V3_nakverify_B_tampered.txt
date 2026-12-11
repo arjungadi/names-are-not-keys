@@ -1,0 +1,34 @@
+### V3 (corrected: tampered artifact; poc-A.artifact.bin not in archived inputs)
+$ nak-verify verify poc-B.bundle S_OWNER_ID_POC --artifact poc-B.artifact.TAMPERED.bin
+{
+  "tool": "nak-verify v3",
+  "bundle": "inputs/poc-B.bundle.jsonl",
+  "trusted_owner_id": "S_OWNER_ID_POC",
+  "verdict": "REJECT",
+  "reason": "1/1 attestation(s) rejected: attestation does not cover the supplied artifact (sha256:48437ab0d9fe3ddb5580d59cef16d9c38b7f952116968baf289e005c05c06754 not in subject digests ['sha256:SHA256_POC_B_ARTIFACT'])",
+  "checks": [
+    "fulcio-chain",
+    "sct",
+    "rekor-inclusion-proof+checkpoint",
+    "rekor-set",
+    "cert-validity-window",
+    "dsse-signature",
+    "log-entry-consistency",
+    "owner-id-continuity(.1.17)",
+    "artifact-subject-digest"
+  ],
+  "artifact": "inputs/poc-B.artifact.TAMPERED.bin",
+  "artifact_binding": true,
+  "san_pinned": "https://github.com/fixture-name-poc/pkg/.github/workflows/attest.yml@refs/heads/main",
+  "trusted_root": "trust/trusted_root.json",
+  "attestations": [
+    {
+      "index": 0,
+      "verdict": "REJECT",
+      "reason": "attestation does not cover the supplied artifact (sha256:48437ab0d9fe3ddb5580d59cef16d9c38b7f952116968baf289e005c05c06754 not in subject digests ['sha256:SHA256_POC_B_ARTIFACT'])",
+      "observed_owner_id_UNTRUSTED": "S_OWNER_ID_POC"
+    }
+  ],
+  "mode": "OFFLINE full Sigstore verification + id-pin (.1.17), TOCTOU-proof"
+}
+exit=2

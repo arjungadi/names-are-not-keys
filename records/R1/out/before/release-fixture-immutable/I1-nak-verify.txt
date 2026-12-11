@@ -1,0 +1,37 @@
+$ $HOME/nak-tools/venv/bin/python <nak-verify v3>/nak-verify.py verify out/before/release-fixture-immutable/bundle.jsonl P_OWNER_ID_R1 --artifact out/before/release-fixture-immutable/artifact.bin --san https://github.com/fixture-name-r1/release-fixture-immutable/.github/workflows/release.yml@refs/heads/main --trusted-root out/before/release-fixture-immutable/trusted_root.json
+{
+  "tool": "nak-verify v3",
+  "bundle": "out/before/release-fixture-immutable/bundle.jsonl",
+  "trusted_owner_id": "P_OWNER_ID_R1",
+  "verdict": "ACCEPT",
+  "reason": "all 1 attestation(s) fully verified; owner-id continuous (P_OWNER_ID_R1)",
+  "checks": [
+    "fulcio-chain",
+    "sct",
+    "rekor-inclusion-proof+checkpoint",
+    "rekor-set",
+    "cert-validity-window",
+    "dsse-signature",
+    "log-entry-consistency",
+    "owner-id-continuity(.1.17)",
+    "artifact-subject-digest"
+  ],
+  "artifact": "out/before/release-fixture-immutable/artifact.bin",
+  "artifact_binding": true,
+  "san_pinned": "https://github.com/fixture-name-r1/release-fixture-immutable/.github/workflows/release.yml@refs/heads/main",
+  "trusted_root": "out/before/release-fixture-immutable/trusted_root.json",
+  "attestations": [
+    {
+      "index": 0,
+      "verdict": "ACCEPT",
+      "owner_id": "P_OWNER_ID_R1",
+      "san": "https://github.com/fixture-name-r1/release-fixture-immutable/.github/workflows/release.yml@refs/heads/main",
+      "payload_type": "application/vnd.in-toto+json",
+      "subject_digests": [
+        "sha256:SHA256_R1_P_B_ARTIFACT"
+      ]
+    }
+  ],
+  "mode": "OFFLINE full Sigstore verification + id-pin (.1.17), TOCTOU-proof"
+}
+exit=0

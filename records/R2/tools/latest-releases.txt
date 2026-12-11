@@ -1,0 +1,6 @@
+cli/cli v2.104.0 2026-11-12T19:03:51Z
+sigstore/cosign v3.1.4 2026-10-20T18:27:42Z
+slsa-framework/slsa-verifier v2.7.1 2025-06-27T15:41:51Z
+sigstore/sigstore-go v1.4.0 2026-10-29T19:18:10Z
+sigstore/sigstore-python v4.5.1 2026-10-20T15:11:25Z
+sigstore/sigstore-js sigstore@5.0.1 2026-11-05T00:18:36Z

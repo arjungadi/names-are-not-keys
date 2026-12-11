@@ -1,0 +1,5 @@
+$ python3 nak_idpin.py cert ../../../../R3b/lab/out/cert-S.pem http://127.0.0.1:8098 1001
+crypto checklist: (cert mode — policy only; signature/log checked by the signer tool)
+observed .1.17 = 1002   pinned = 1001
+VERDICT: REJECT (owner id 1002 != pinned 1001, no hand-off (identity rebinding))
+exit=1

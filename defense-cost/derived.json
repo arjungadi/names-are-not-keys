@@ -1,0 +1,46 @@
+{
+ "owners_with_self_signed_history": 208432,
+ "window_years": 2.552,
+ "realized_id_changes": 91,
+ "latent_discontinuities": 640,
+ "approval_events": 731,
+ "approvals_per_1000_owners_per_year": 1.37,
+ "owners_per_approval_per_year": 728,
+ "false_reject_share_pct": 0.456,
+ "false_reject_entries": [
+  1413225,
+  310211902
+ ],
+ "one_cluster_share_pct": 97.5,
+ "one_cluster_entries": [
+  1377476,
+  1413225
+ ],
+ "public_handover_notice": {
+  "k": 11,
+  "n": 60,
+  "pct": 18.3,
+  "wilson95_pct": [
+   10.6,
+   29.9
+  ]
+ },
+ "cross_check_summary_rate": 1.374,
+ "handoff_bytes": {
+  "statement": 158,
+  "signature": 70,
+  "certificate_pem": 2089,
+  "total": 2317
+ },
+ "sealed_r3b_median_ms": {
+  "no_handoff": 0.68,
+  "with_handoff": 1.28,
+  "n": 500
+ },
+ "reference_verifier_median_ms": {
+  "no_handoff": 0.7,
+  "with_handoff": 1.32,
+  "n": 500,
+  "trials": 5
+ }
+}

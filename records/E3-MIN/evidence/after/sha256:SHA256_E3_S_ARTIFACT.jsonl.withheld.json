@@ -1,0 +1,61 @@
+{
+ "withheld_file": "evidence/after/sha256:SHA256_E3_S_ARTIFACT.jsonl",
+ "category": "fixture-sigstore-bundle",
+ "original_size_bytes": 10847,
+ "reason": "Derived fields of the bundle next to this file, which ships unchanged. Labels as in the text records; equal labels mean equal values.",
+ "bundles": [
+  {
+   "mediaType": "application/vnd.dev.sigstore.bundle.v0.3+json",
+   "leaf_certificate": {
+    "certificate_issuer": "CN=sigstore-intermediate,O=sigstore.dev",
+    "fulcio_extensions_present": [
+     "1.1",
+     "1.2",
+     "1.3",
+     "1.4",
+     "1.5",
+     "1.6",
+     "1.8",
+     "1.9",
+     "1.10",
+     "1.11",
+     "1.12",
+     "1.13",
+     "1.14",
+     "1.15",
+     "1.16",
+     "1.17",
+     "1.18",
+     "1.19",
+     "1.20",
+     "1.21",
+     "1.22",
+     "1.24"
+    ],
+    "oidc_issuer_1_1": "https://token.actions.githubusercontent.com",
+    "oidc_issuer_1_8": "https://token.actions.githubusercontent.com",
+    "san_der_sha256": "SANDER_SHA256_E3",
+    "san": [
+     "https://github.com/fixture-name-e3/release-fixture/.github/workflows/release.yml@refs/heads/main"
+    ],
+    "source_repository_owner_id_1_17": "S_OWNER_ID_E3",
+    "source_repository_id_1_15": "S_REPO_ID_E3",
+    "serial": "CERTSERIAL_E3_S",
+    "not_before": "2026-10-31T10:42:58+00:00",
+    "not_after": "2026-10-31T10:52:58+00:00"
+   },
+   "tlog_entries": 1,
+   "tlog_log_index": "LOGINDEX_E3_S",
+   "tlog_kind": "dsse",
+   "predicateType": "https://slsa.dev/provenance/v1",
+   "subjects": [
+    {
+     "name": "artifact.bin",
+     "digest": {
+      "sha256": "SHA256_E3_S_ARTIFACT"
+     }
+    }
+   ]
+  }
+ ]
+}

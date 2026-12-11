@@ -1,0 +1,27 @@
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: nak-verify-namepin
+spec:
+  validationFailureAction: Enforce
+  webhookTimeoutSeconds: 30
+  rules:
+  - name: check-fixture-name-poc-identity
+    match:
+      any:
+      - resources:
+          kinds: [Pod]
+          namespaces: [nak-demo]
+    verifyImages:
+    - imageReferences:
+      - "ghcr.io/fixture-name-poc/**"
+      imageRegistryCredentials:
+        secrets:
+        - nak-demo/ghcr-cred
+      attestors:
+      - entries:
+        - keyless:
+            subject: "https://github.com/fixture-name-poc/pkg/.github/workflows/attest.yml@refs/heads/main"
+            issuer: "https://token.actions.githubusercontent.com"
+            rekor:
+              url: https://rekor.sigstore.dev

@@ -1,0 +1,2 @@
+path	status	reason	original_sha256	shipped_sha256
+run-RUNID_R1_S_B.log-failed.txt	redacted	fixture name, run id, release id -> labels	d7151cb204ac93f4422c494e340b32cdb5029c14bc792e5f64463eb8b19610c8	26cf4646d3ec8f8567c2e779a8034e4058bb1fbb931d67ae08c78a486d6a7df2

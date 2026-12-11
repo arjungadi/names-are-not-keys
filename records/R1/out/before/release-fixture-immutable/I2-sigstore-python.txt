@@ -1,0 +1,3 @@
+$ $HOME/nak-tools/venv/bin/python ../R2/harness/py_verify.py out/before/release-fixture-immutable/trusted_root.json out/before/release-fixture-immutable/bundle.jsonl out/before/release-fixture-immutable/artifact.bin https://github.com/fixture-name-r1/release-fixture-immutable/.github/workflows/release.yml@refs/heads/main https://token.actions.githubusercontent.com P_OWNER_ID_R1
+ACCEPT subject.sha256=SHA256_R1_P_B_ARTIFACT
+exit=0

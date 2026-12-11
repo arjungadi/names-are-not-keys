@@ -1,0 +1,44 @@
+{
+ "outcomes": {
+  "passed": 242,
+  "skipped": 3
+ },
+ "by_file": {
+  "tests/test_backend_glue.py": {
+   "passed": 18
+  },
+  "tests/test_certificate.py": {
+   "passed": 48
+  },
+  "tests/test_cli.py": {
+   "passed": 6
+  },
+  "tests/test_der.py": {
+   "passed": 37
+  },
+  "tests/test_differential.py": {
+   "passed": 5,
+   "skipped": 3
+  },
+  "tests/test_handoff.py": {
+   "passed": 36
+  },
+  "tests/test_policy_load.py": {
+   "passed": 49
+  },
+  "tests/test_property.py": {
+   "passed": 8
+  },
+  "tests/test_r3b_sealed.py": {
+   "passed": 11
+  },
+  "tests/test_real_bundles.py": {
+   "passed": 17
+  },
+  "tests/test_sets.py": {
+   "passed": 7
+  }
+ },
+ "exitstatus": 0,
+ "real_bundles": true
+}

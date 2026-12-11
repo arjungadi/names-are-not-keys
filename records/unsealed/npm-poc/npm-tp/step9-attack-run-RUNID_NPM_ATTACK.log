@@ -1,0 +1,256 @@
+publish	Set up job	﻿2026-08-05T20:36:51.3794097Z Current runner version: '2.336.0'
+publish	Set up job	2026-08-05T20:36:51.3814351Z ##[group]Runner Image Provisioner
+publish	Set up job	2026-08-05T20:36:51.3815095Z Hosted Compute Agent
+publish	Set up job	2026-08-05T20:36:51.3815571Z Version: 20260707.563
+publish	Set up job	2026-08-05T20:36:51.3816084Z Commit: 02667638d2b423fbc733a8e32a88b44996a3ba6e
+publish	Set up job	2026-08-05T20:36:51.3816745Z Build Date: 2026-07-07T19:33:50Z
+publish	Set up job	2026-08-05T20:36:51.3817295Z Worker ID: {71b2347f-3a3c-4f30-8f75-768ad7f61748}
+publish	Set up job	2026-08-05T20:36:51.3818026Z Azure Region: westcentralus
+publish	Set up job	2026-08-05T20:36:51.3818525Z ##[endgroup]
+publish	Set up job	2026-08-05T20:36:51.3819645Z ##[group]Operating System
+publish	Set up job	2026-08-05T20:36:51.3820200Z Ubuntu
+publish	Set up job	2026-08-05T20:36:51.3820627Z 24.04.4
+publish	Set up job	2026-08-05T20:36:51.3821027Z LTS
+publish	Set up job	2026-08-05T20:36:51.3821504Z ##[endgroup]
+publish	Set up job	2026-08-05T20:36:51.3821947Z ##[group]Runner Image
+publish	Set up job	2026-08-05T20:36:51.3822471Z Image: ubuntu-24.04
+publish	Set up job	2026-08-05T20:36:51.3822938Z Version: 20260720.247.2
+publish	Set up job	2026-08-05T20:36:51.3823798Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20260720.247/images/ubuntu/Ubuntu2404-Readme.md
+publish	Set up job	2026-08-05T20:36:51.3825316Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20260720.247
+publish	Set up job	2026-08-05T20:36:51.3826113Z ##[endgroup]
+publish	Set up job	2026-08-05T20:36:51.3826982Z ##[group]GITHUB_TOKEN Permissions
+publish	Set up job	2026-08-05T20:36:51.3828869Z Contents: read
+publish	Set up job	2026-08-05T20:36:51.3829373Z Metadata: read
+publish	Set up job	2026-08-05T20:36:51.3829855Z ##[endgroup]
+publish	Set up job	2026-08-05T20:36:51.3831515Z Secret source: Actions
+publish	Set up job	2026-08-05T20:36:51.3832322Z Prepare workflow directory
+publish	Set up job	2026-08-05T20:36:51.4094018Z Prepare all required actions
+publish	Set up job	2026-08-05T20:36:51.4148018Z Getting action download info
+publish	Set up job	2026-08-05T20:36:51.6905101Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+publish	Set up job	2026-08-05T20:36:52.5959338Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+publish	Set up job	2026-08-05T20:36:52.7520195Z Complete job name: publish
+publish	Run actions/checkout@v4	﻿2026-08-05T20:36:52.8128124Z Node 20 is being deprecated. This workflow is running with Node 24 by default. If you need to temporarily use Node 20, you can set the ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true environment variable. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+publish	Run actions/checkout@v4	2026-08-05T20:36:52.8134872Z ##[group]Run actions/checkout@v4
+publish	Run actions/checkout@v4	2026-08-05T20:36:52.8135475Z with:
+publish	Run actions/checkout@v4	2026-08-05T20:36:52.8135844Z   repository: fixture-npm-name/demo
+publish	Run actions/checkout@v4	2026-08-05T20:36:52.8139475Z   token: ***
+publish	Run actions/checkout@v4	2026-08-05T20:36:52.8139837Z   ssh-strict: true
+publish	Run actions/checkout@v4	2026-08-05T20:36:52.8140216Z   ssh-user: git
+publish	Run actions/checkout@v4	2026-08-05T20:36:52.8140590Z   persist-credentials: true
+publish	Run actions/checkout@v4	2026-08-05T20:36:52.8140999Z   clean: true
+publish	Run actions/checkout@v4	2026-08-05T20:36:52.8141361Z   sparse-checkout-cone-mode: true
+publish	Run actions/checkout@v4	2026-08-05T20:36:52.8141789Z   fetch-depth: 1
+publish	Run actions/checkout@v4	2026-08-05T20:36:52.8142141Z   fetch-tags: false
+publish	Run actions/checkout@v4	2026-08-05T20:36:52.8142507Z   show-progress: true
+publish	Run actions/checkout@v4	2026-08-05T20:36:52.8142882Z   lfs: false
+publish	Run actions/checkout@v4	2026-08-05T20:36:52.8143226Z   submodules: false
+publish	Run actions/checkout@v4	2026-08-05T20:36:52.8143646Z   set-safe-directory: true
+publish	Run actions/checkout@v4	2026-08-05T20:36:52.8144057Z   allow-unsafe-pr-checkout: false
+publish	Run actions/checkout@v4	2026-08-05T20:36:52.8144669Z ##[endgroup]
+publish	Run actions/checkout@v4	2026-08-05T20:36:52.8965242Z Syncing repository: fixture-npm-name/demo
+publish	Run actions/checkout@v4	2026-08-05T20:36:52.8967372Z ##[group]Getting Git version info
+publish	Run actions/checkout@v4	2026-08-05T20:36:52.8968450Z Working directory is '/home/runner/work/demo/demo'
+publish	Run actions/checkout@v4	2026-08-05T20:36:52.8969748Z [command]/usr/bin/git version
+publish	Run actions/checkout@v4	2026-08-05T20:36:52.9004869Z git version 2.54.0
+publish	Run actions/checkout@v4	2026-08-05T20:36:52.9064149Z ##[endgroup]
+publish	Run actions/checkout@v4	2026-08-05T20:36:52.9072021Z Temporarily overriding HOME='/home/runner/work/_temp/0dc55eb5-850a-467d-aedc-320abe3282a6' before making global git config changes
+publish	Run actions/checkout@v4	2026-08-05T20:36:52.9074224Z Adding repository directory to the temporary git global config as a safe directory
+publish	Run actions/checkout@v4	2026-08-05T20:36:52.9075966Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/demo/demo
+publish	Run actions/checkout@v4	2026-08-05T20:36:52.9104928Z Deleting the contents of '/home/runner/work/demo/demo'
+publish	Run actions/checkout@v4	2026-08-05T20:36:52.9108686Z ##[group]Initializing the repository
+publish	Run actions/checkout@v4	2026-08-05T20:36:52.9111507Z [command]/usr/bin/git init /home/runner/work/demo/demo
+publish	Run actions/checkout@v4	2026-08-05T20:36:52.9169898Z hint: Using 'master' as the name for the initial branch. This default branch name
+publish	Run actions/checkout@v4	2026-08-05T20:36:52.9171465Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+publish	Run actions/checkout@v4	2026-08-05T20:36:52.9172928Z hint: to use in all of your new repositories, which will suppress this warning,
+publish	Run actions/checkout@v4	2026-08-05T20:36:52.9175058Z hint: call:
+publish	Run actions/checkout@v4	2026-08-05T20:36:52.9175792Z hint:
+publish	Run actions/checkout@v4	2026-08-05T20:36:52.9176902Z hint: 	git config --global init.defaultBranch <name>
+publish	Run actions/checkout@v4	2026-08-05T20:36:52.9178036Z hint:
+publish	Run actions/checkout@v4	2026-08-05T20:36:52.9178740Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+publish	Run actions/checkout@v4	2026-08-05T20:36:52.9179551Z hint: 'development'. The just-created branch can be renamed via this command:
+publish	Run actions/checkout@v4	2026-08-05T20:36:52.9180165Z hint:
+publish	Run actions/checkout@v4	2026-08-05T20:36:52.9180525Z hint: 	git branch -m <name>
+publish	Run actions/checkout@v4	2026-08-05T20:36:52.9180925Z hint:
+publish	Run actions/checkout@v4	2026-08-05T20:36:52.9181453Z hint: Disable this message with "git config set advice.defaultBranchName false"
+publish	Run actions/checkout@v4	2026-08-05T20:36:52.9182301Z Initialized empty Git repository in /home/runner/work/demo/demo/.git/
+publish	Run actions/checkout@v4	2026-08-05T20:36:52.9185255Z [command]/usr/bin/git remote add origin https://github.com/fixture-npm-name/demo
+publish	Run actions/checkout@v4	2026-08-05T20:36:52.9213405Z ##[endgroup]
+publish	Run actions/checkout@v4	2026-08-05T20:36:52.9214521Z ##[group]Disabling automatic garbage collection
+publish	Run actions/checkout@v4	2026-08-05T20:36:52.9216908Z [command]/usr/bin/git config --local gc.auto 0
+publish	Run actions/checkout@v4	2026-08-05T20:36:52.9242384Z ##[endgroup]
+publish	Run actions/checkout@v4	2026-08-05T20:36:52.9243417Z ##[group]Setting up auth
+publish	Run actions/checkout@v4	2026-08-05T20:36:52.9248187Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+publish	Run actions/checkout@v4	2026-08-05T20:36:52.9274754Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+publish	Run actions/checkout@v4	2026-08-05T20:36:52.9540263Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+publish	Run actions/checkout@v4	2026-08-05T20:36:52.9572560Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+publish	Run actions/checkout@v4	2026-08-05T20:36:52.9776602Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+publish	Run actions/checkout@v4	2026-08-05T20:36:52.9807765Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+publish	Run actions/checkout@v4	2026-08-05T20:36:52.9993808Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+publish	Run actions/checkout@v4	2026-08-05T20:36:53.0025507Z ##[endgroup]
+publish	Run actions/checkout@v4	2026-08-05T20:36:53.0033006Z ##[group]Fetching the repository
+publish	Run actions/checkout@v4	2026-08-05T20:36:53.0034257Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +COMMIT_NPM_ATTACK:refs/remotes/origin/main
+publish	Run actions/checkout@v4	2026-08-05T20:36:53.3671097Z From https://github.com/fixture-npm-name/demo
+publish	Run actions/checkout@v4	2026-08-05T20:36:53.3672467Z  * [new ref]         COMMIT_NPM_ATTACK -> origin/main
+publish	Run actions/checkout@v4	2026-08-05T20:36:53.3693255Z ##[endgroup]
+publish	Run actions/checkout@v4	2026-08-05T20:36:53.3694661Z ##[group]Determining the checkout info
+publish	Run actions/checkout@v4	2026-08-05T20:36:53.3696292Z ##[endgroup]
+publish	Run actions/checkout@v4	2026-08-05T20:36:53.3701504Z [command]/usr/bin/git sparse-checkout disable
+publish	Run actions/checkout@v4	2026-08-05T20:36:53.3739130Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+publish	Run actions/checkout@v4	2026-08-05T20:36:53.3768300Z ##[group]Checking out the ref
+publish	Run actions/checkout@v4	2026-08-05T20:36:53.3771221Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+publish	Run actions/checkout@v4	2026-08-05T20:36:53.3807144Z Switched to a new branch 'main'
+publish	Run actions/checkout@v4	2026-08-05T20:36:53.3811012Z branch 'main' set up to track 'origin/main'.
+publish	Run actions/checkout@v4	2026-08-05T20:36:53.3814175Z ##[endgroup]
+publish	Run actions/checkout@v4	2026-08-05T20:36:53.3844892Z [command]/usr/bin/git log -1 --format=%H
+publish	Run actions/checkout@v4	2026-08-05T20:36:53.3867196Z COMMIT_NPM_ATTACK
+publish	Run actions/setup-node@v4	﻿2026-08-05T20:36:53.4167150Z Node 20 is being deprecated. This workflow is running with Node 24 by default. If you need to temporarily use Node 20, you can set the ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true environment variable. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+publish	Run actions/setup-node@v4	2026-08-05T20:36:53.4171953Z ##[group]Run actions/setup-node@v4
+publish	Run actions/setup-node@v4	2026-08-05T20:36:53.4172845Z with:
+publish	Run actions/setup-node@v4	2026-08-05T20:36:53.4173519Z   node-version: 24
+publish	Run actions/setup-node@v4	2026-08-05T20:36:53.4174327Z   registry-url: https://registry.npmjs.org
+publish	Run actions/setup-node@v4	2026-08-05T20:36:53.4175304Z   always-auth: false
+publish	Run actions/setup-node@v4	2026-08-05T20:36:53.4176061Z   check-latest: false
+publish	Run actions/setup-node@v4	2026-08-05T20:36:53.4184229Z   token: ***
+publish	Run actions/setup-node@v4	2026-08-05T20:36:53.4184932Z ##[endgroup]
+publish	Run actions/setup-node@v4	2026-08-05T20:36:53.5312573Z Found in cache @ /opt/hostedtoolcache/node/24.18.0/x64
+publish	Run actions/setup-node@v4	2026-08-05T20:36:53.5316350Z (node:2160) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+publish	Run actions/setup-node@v4	2026-08-05T20:36:53.5318910Z (Use `node --trace-deprecation ...` to show where the warning was created)
+publish	Run actions/setup-node@v4	2026-08-05T20:36:53.5320887Z ##[group]Environment details
+publish	Run actions/setup-node@v4	2026-08-05T20:36:53.7768070Z node: v24.18.0
+publish	Run actions/setup-node@v4	2026-08-05T20:36:53.7769227Z npm: 11.16.0
+publish	Run actions/setup-node@v4	2026-08-05T20:36:53.7770286Z yarn: 1.22.22
+publish	Run actions/setup-node@v4	2026-08-05T20:36:53.7771730Z ##[endgroup]
+publish	versions + OIDC env presence	﻿2026-08-05T20:36:53.7954812Z ##[group]Run node -v && npm -v
+publish	versions + OIDC env presence	2026-08-05T20:36:53.7955792Z ^[[36;1mnode -v && npm -v^[[0m
+publish	versions + OIDC env presence	2026-08-05T20:36:53.7957089Z ^[[36;1mecho "ACTIONS_ID_TOKEN_REQUEST_URL set?   ${ACTIONS_ID_TOKEN_REQUEST_URL:+YES}"^[[0m
+publish	versions + OIDC env presence	2026-08-05T20:36:53.7959255Z ^[[36;1mecho "ACTIONS_ID_TOKEN_REQUEST_TOKEN set? ${ACTIONS_ID_TOKEN_REQUEST_TOKEN:+YES}"^[[0m
+publish	versions + OIDC env presence	2026-08-05T20:36:53.8010897Z shell: /usr/bin/bash -e {0}
+publish	versions + OIDC env presence	2026-08-05T20:36:53.8011766Z env:
+publish	versions + OIDC env presence	2026-08-05T20:36:53.8012598Z   NPM_CONFIG_USERCONFIG: /home/runner/work/_temp/.npmrc
+publish	versions + OIDC env presence	2026-08-05T20:36:53.8013773Z   NODE_AUTH_TOKEN: XXXXX-XXXXX-XXXXX-XXXXX
+publish	versions + OIDC env presence	2026-08-05T20:36:53.8014731Z ##[endgroup]
+publish	versions + OIDC env presence	2026-08-05T20:36:53.8197137Z v24.18.0
+publish	versions + OIDC env presence	2026-08-05T20:36:53.8776781Z 11.16.0
+publish	versions + OIDC env presence	2026-08-05T20:36:53.8813161Z ACTIONS_ID_TOKEN_REQUEST_URL set?   YES
+publish	versions + OIDC env presence	2026-08-05T20:36:53.8814871Z ACTIONS_ID_TOKEN_REQUEST_TOKEN set? YES
+publish	print the OIDC identity claims npm will match against	﻿2026-08-05T20:36:53.8875730Z ##[group]Run set +e
+publish	print the OIDC identity claims npm will match against	2026-08-05T20:36:53.8876520Z ^[[36;1mset +e^[[0m
+publish	print the OIDC identity claims npm will match against	2026-08-05T20:36:53.8878324Z ^[[36;1mRESP=$(curl -sS -H "Authorization: ***" "$ACTIONS_ID_TOKEN_REQUEST_URL")^[[0m
+publish	print the OIDC identity claims npm will match against	2026-08-05T20:36:53.8879617Z ^[[36;1mecho "$RESP" | node -e '^[[0m
+publish	print the OIDC identity claims npm will match against	2026-08-05T20:36:53.8880674Z ^[[36;1m  let d="";process.stdin.on("data",c=>d+=c).on("end",()=>{^[[0m
+publish	print the OIDC identity claims npm will match against	2026-08-05T20:36:53.8881782Z ^[[36;1m    try{^[[0m
+publish	print the OIDC identity claims npm will match against	2026-08-05T20:36:53.8882542Z ^[[36;1m      const t=JSON.parse(d).value;^[[0m
+publish	print the OIDC identity claims npm will match against	2026-08-05T20:36:53.8883867Z ^[[36;1m      const p=JSON.parse(Buffer.from(t.split(".")[1],"base64url").toString());^[[0m
+publish	print the OIDC identity claims npm will match against	2026-08-05T20:36:53.8885796Z ^[[36;1m      console.log("=== OIDC identity GitHub is minting (compare to npm Trusted Publisher config) ===");^[[0m
+publish	print the OIDC identity claims npm will match against	2026-08-05T20:36:53.8887475Z ^[[36;1m      console.log("sub                  :", p.sub);^[[0m
+publish	print the OIDC identity claims npm will match against	2026-08-05T20:36:53.8888964Z ^[[36;1m      console.log("repository           :", p.repository);^[[0m
+publish	print the OIDC identity claims npm will match against	2026-08-05T20:36:53.8890359Z ^[[36;1m      console.log("repository_owner     :", p.repository_owner);^[[0m
+publish	print the OIDC identity claims npm will match against	2026-08-05T20:36:53.8891887Z ^[[36;1m      console.log("repository_owner_id  :", p.repository_owner_id);^[[0m
+publish	print the OIDC identity claims npm will match against	2026-08-05T20:36:53.8893342Z ^[[36;1m      console.log("repository_id        :", p.repository_id);^[[0m
+publish	print the OIDC identity claims npm will match against	2026-08-05T20:36:53.8894718Z ^[[36;1m      console.log("workflow_ref         :", p.workflow_ref);^[[0m
+publish	print the OIDC identity claims npm will match against	2026-08-05T20:36:53.8896036Z ^[[36;1m      console.log("event_name           :", p.event_name);^[[0m
+publish	print the OIDC identity claims npm will match against	2026-08-05T20:36:53.8897265Z ^[[36;1m      console.log("ref                  :", p.ref);^[[0m
+publish	print the OIDC identity claims npm will match against	2026-08-05T20:36:53.8898711Z ^[[36;1m      console.log("environment          :", p.environment || "(none)");^[[0m
+publish	print the OIDC identity claims npm will match against	2026-08-05T20:36:53.8900268Z ^[[36;1m    }catch(e){console.log("could not decode id-token claims:", e.message)}^[[0m
+publish	print the OIDC identity claims npm will match against	2026-08-05T20:36:53.8901516Z ^[[36;1m  });'^[[0m
+publish	print the OIDC identity claims npm will match against	2026-08-05T20:36:53.8944717Z shell: /usr/bin/bash -e {0}
+publish	print the OIDC identity claims npm will match against	2026-08-05T20:36:53.8945532Z env:
+publish	print the OIDC identity claims npm will match against	2026-08-05T20:36:53.8946320Z   NPM_CONFIG_USERCONFIG: /home/runner/work/_temp/.npmrc
+publish	print the OIDC identity claims npm will match against	2026-08-05T20:36:53.8947430Z   NODE_AUTH_TOKEN: XXXXX-XXXXX-XXXXX-XXXXX
+publish	print the OIDC identity claims npm will match against	2026-08-05T20:36:53.8948468Z ##[endgroup]
+publish	print the OIDC identity claims npm will match against	2026-08-05T20:36:54.1582407Z === OIDC identity GitHub is minting (compare to npm Trusted Publisher config) ===
+publish	print the OIDC identity claims npm will match against	2026-08-05T20:36:54.1584909Z sub                  : repo:fixture-npm-name@S_OWNER_ID_NPM/demo@REPO_ID_NPM:ref:refs/heads/main
+publish	print the OIDC identity claims npm will match against	2026-08-05T20:36:54.1586453Z repository           : fixture-npm-name/demo
+publish	print the OIDC identity claims npm will match against	2026-08-05T20:36:54.1588009Z repository_owner     : fixture-npm-name
+publish	print the OIDC identity claims npm will match against	2026-08-05T20:36:54.1589220Z repository_owner_id  : S_OWNER_ID_NPM
+publish	print the OIDC identity claims npm will match against	2026-08-05T20:36:54.1590491Z repository_id        : REPO_ID_NPM
+publish	print the OIDC identity claims npm will match against	2026-08-05T20:36:54.1592079Z workflow_ref         : fixture-npm-name/demo/.github/workflows/publish.yml@refs/heads/main
+publish	print the OIDC identity claims npm will match against	2026-08-05T20:36:54.1593858Z event_name           : workflow_dispatch
+publish	print the OIDC identity claims npm will match against	2026-08-05T20:36:54.1595126Z ref                  : refs/heads/main
+publish	print the OIDC identity claims npm will match against	2026-08-05T20:36:54.1596373Z environment          : (none)
+publish	strip empty _authToken so npm uses OIDC trusted publishing	﻿2026-08-05T20:36:54.1676150Z ##[group]Run sed -i '/_authToken/d;/always-auth/d' "$NPM_CONFIG_USERCONFIG" || true
+publish	strip empty _authToken so npm uses OIDC trusted publishing	2026-08-05T20:36:54.1677953Z ^[[36;1msed -i '/_authToken/d;/always-auth/d' "$NPM_CONFIG_USERCONFIG" || true^[[0m
+publish	strip empty _authToken so npm uses OIDC trusted publishing	2026-08-05T20:36:54.1679930Z ^[[36;1mgrep -q '^registry=' "$NPM_CONFIG_USERCONFIG" || echo "registry=https://registry.npmjs.org/" >> "$NPM_CONFIG_USERCONFIG"^[[0m
+publish	strip empty _authToken so npm uses OIDC trusted publishing	2026-08-05T20:36:54.1681876Z ^[[36;1mecho "--- .npmrc after fix ---"; cat "$NPM_CONFIG_USERCONFIG"^[[0m
+publish	strip empty _authToken so npm uses OIDC trusted publishing	2026-08-05T20:36:54.1725780Z shell: /usr/bin/bash -e {0}
+publish	strip empty _authToken so npm uses OIDC trusted publishing	2026-08-05T20:36:54.1726577Z env:
+publish	strip empty _authToken so npm uses OIDC trusted publishing	2026-08-05T20:36:54.1727353Z   NPM_CONFIG_USERCONFIG: /home/runner/work/_temp/.npmrc
+publish	strip empty _authToken so npm uses OIDC trusted publishing	2026-08-05T20:36:54.1728597Z   NODE_AUTH_TOKEN: XXXXX-XXXXX-XXXXX-XXXXX
+publish	strip empty _authToken so npm uses OIDC trusted publishing	2026-08-05T20:36:54.1729483Z ##[endgroup]
+publish	strip empty _authToken so npm uses OIDC trusted publishing	2026-08-05T20:36:54.1824921Z --- .npmrc after fix ---
+publish	strip empty _authToken so npm uses OIDC trusted publishing	2026-08-05T20:36:54.1833082Z registry=https://registry.npmjs.org/
+publish	publish (verbose — shows the OIDC exchange 201 and the PUT 200)	﻿2026-08-05T20:36:54.1886607Z ##[group]Run npm publish --provenance --access public --loglevel=silly
+publish	publish (verbose — shows the OIDC exchange 201 and the PUT 200)	2026-08-05T20:36:54.1888209Z ^[[36;1mnpm publish --provenance --access public --loglevel=silly^[[0m
+publish	publish (verbose — shows the OIDC exchange 201 and the PUT 200)	2026-08-05T20:36:54.1928978Z shell: /usr/bin/bash -e {0}
+publish	publish (verbose — shows the OIDC exchange 201 and the PUT 200)	2026-08-05T20:36:54.1929742Z env:
+publish	publish (verbose — shows the OIDC exchange 201 and the PUT 200)	2026-08-05T20:36:54.1930489Z   NPM_CONFIG_USERCONFIG: /home/runner/work/_temp/.npmrc
+publish	publish (verbose — shows the OIDC exchange 201 and the PUT 200)	2026-08-05T20:36:54.1931548Z   NODE_AUTH_TOKEN: XXXXX-XXXXX-XXXXX-XXXXX
+publish	publish (verbose — shows the OIDC exchange 201 and the PUT 200)	2026-08-05T20:36:54.1932408Z ##[endgroup]
+publish	publish (verbose — shows the OIDC exchange 201 and the PUT 200)	2026-08-05T20:36:54.2585437Z npm verbose cli /opt/hostedtoolcache/node/24.18.0/x64/bin/node /opt/hostedtoolcache/node/24.18.0/x64/bin/npm
+publish	publish (verbose — shows the OIDC exchange 201 and the PUT 200)	2026-08-05T20:36:54.2587453Z npm info using npm@11.16.0
+publish	publish (verbose — shows the OIDC exchange 201 and the PUT 200)	2026-08-05T20:36:54.2588563Z npm info using node@v24.18.0
+publish	publish (verbose — shows the OIDC exchange 201 and the PUT 200)	2026-08-05T20:36:54.2589954Z npm silly config load:file:/opt/hostedtoolcache/node/24.18.0/x64/lib/node_modules/npm/npmrc
+publish	publish (verbose — shows the OIDC exchange 201 and the PUT 200)	2026-08-05T20:36:54.2591819Z npm silly config load:file:/home/runner/work/demo/demo/.npmrc
+publish	publish (verbose — shows the OIDC exchange 201 and the PUT 200)	2026-08-05T20:36:54.2593311Z npm silly config load:file:/home/runner/work/_temp/.npmrc
+publish	publish (verbose — shows the OIDC exchange 201 and the PUT 200)	2026-08-05T20:36:54.2594883Z npm silly config load:file:/opt/hostedtoolcache/node/24.18.0/x64/etc/npmrc
+publish	publish (verbose — shows the OIDC exchange 201 and the PUT 200)	2026-08-05T20:36:54.2596955Z npm verbose title npm publish
+publish	publish (verbose — shows the OIDC exchange 201 and the PUT 200)	2026-08-05T20:36:54.2599044Z npm verbose argv "publish" "--provenance" "--access" "public" "--loglevel" "silly"
+publish	publish (verbose — shows the OIDC exchange 201 and the PUT 200)	2026-08-05T20:36:54.2601669Z npm verbose logfile logs-max:10 dir:/home/runner/.npm/_logs/2026-08-05T20_36_54_240Z-
+publish	publish (verbose — shows the OIDC exchange 201 and the PUT 200)	2026-08-05T20:36:54.2610754Z npm verbose logfile /home/runner/.npm/_logs/2026-08-05T20_36_54_240Z-debug-0.log
+publish	publish (verbose — shows the OIDC exchange 201 and the PUT 200)	2026-08-05T20:36:54.8769385Z npm silly logfile done cleaning log files
+publish	publish (verbose — shows the OIDC exchange 201 and the PUT 200)	2026-08-05T20:36:54.8815745Z npm verbose publish [ '.' ]
+publish	publish (verbose — shows the OIDC exchange 201 and the PUT 200)	2026-08-05T20:36:54.9011888Z npm silly packumentCache heap:4496293888 maxSize:1124073472 maxEntrySize:562036736
+publish	publish (verbose — shows the OIDC exchange 201 and the PUT 200)	2026-08-05T20:36:54.9261228Z npm notice
+publish	publish (verbose — shows the OIDC exchange 201 and the PUT 200)	2026-08-05T20:36:54.9263044Z npm notice 📦  @fixture-npm-scope/fixture-npm-pkg@1.0.2
+publish	publish (verbose — shows the OIDC exchange 201 and the PUT 200)	2026-08-05T20:36:54.9263598Z npm notice Tarball Contents
+publish	publish (verbose — shows the OIDC exchange 201 and the PUT 200)	2026-08-05T20:36:54.9265021Z npm notice 2.8kB .github/workflows/publish.yml
+publish	publish (verbose — shows the OIDC exchange 201 and the PUT 200)	2026-08-05T20:36:54.9265438Z npm notice 61B index.js
+publish	publish (verbose — shows the OIDC exchange 201 and the PUT 200)	2026-08-05T20:36:54.9265788Z npm notice 303B package.json
+publish	publish (verbose — shows the OIDC exchange 201 and the PUT 200)	2026-08-05T20:36:54.9266143Z npm notice Tarball Details
+publish	publish (verbose — shows the OIDC exchange 201 and the PUT 200)	2026-08-05T20:36:54.9266557Z npm notice name: @fixture-npm-scope/fixture-npm-pkg
+publish	publish (verbose — shows the OIDC exchange 201 and the PUT 200)	2026-08-05T20:36:54.9266964Z npm notice version: 1.0.2
+publish	publish (verbose — shows the OIDC exchange 201 and the PUT 200)	2026-08-05T20:36:54.9267460Z npm notice filename: fixture-npm-scope-fixture-npm-pkg-1.0.2.tgz
+publish	publish (verbose — shows the OIDC exchange 201 and the PUT 200)	2026-08-05T20:36:54.9268316Z npm notice package size: 1.5 kB
+publish	publish (verbose — shows the OIDC exchange 201 and the PUT 200)	2026-08-05T20:36:54.9268724Z npm notice unpacked size: 3.2 kB
+publish	publish (verbose — shows the OIDC exchange 201 and the PUT 200)	2026-08-05T20:36:54.9269263Z npm notice shasum: SHA1_NPM_ATTACK_TARBALL
+publish	publish (verbose — shows the OIDC exchange 201 and the PUT 200)	2026-08-05T20:36:54.9269889Z npm notice integrity: sha512-WITHHELD-NPM-INTEGRITY
+publish	publish (verbose — shows the OIDC exchange 201 and the PUT 200)	2026-08-05T20:36:54.9270342Z npm notice total files: 3
+publish	publish (verbose — shows the OIDC exchange 201 and the PUT 200)	2026-08-05T20:36:54.9270637Z npm notice
+publish	publish (verbose — shows the OIDC exchange 201 and the PUT 200)	2026-08-05T20:36:55.1478690Z npm http fetch GET https://run-actions-2-azure-eastus.actions.githubusercontent.com/95//idtoken/***/***?api-version=2.0&audience=npm%3Aregistry.npmjs.org 200 219ms
+publish	publish (verbose — shows the OIDC exchange 201 and the PUT 200)	2026-08-05T20:36:56.0260485Z npm notice npm tokens that bypass 2FA are being restricted for account changes and direct publishing. Learn how to prepare: https://gh.io/npm-gat-bypass2fa-deprecation
+publish	publish (verbose — shows the OIDC exchange 201 and the PUT 200)	2026-08-05T20:36:56.0262148Z npm http fetch POST 404 https://registry.npmjs.org/-/npm/v1/oidc/token/exchange/package/@fixture-npm-scope%2ffixture-npm-pkg 876ms
+publish	publish (verbose — shows the OIDC exchange 201 and the PUT 200)	2026-08-05T20:36:56.0273050Z npm verbose oidc Failed token exchange request with body message: OIDC token exchange error - package not found
+publish	publish (verbose — shows the OIDC exchange 201 and the PUT 200)	2026-08-05T20:36:56.0298978Z npm verbose stack Error: This command requires you to be logged in to https://registry.npmjs.org/
+publish	publish (verbose — shows the OIDC exchange 201 and the PUT 200)	2026-08-05T20:36:56.0300266Z npm verbose stack     at #publish (/opt/hostedtoolcache/node/24.18.0/x64/lib/node_modules/npm/lib/commands/publish.js:164:29)
+publish	publish (verbose — shows the OIDC exchange 201 and the PUT 200)	2026-08-05T20:36:56.0301465Z npm verbose stack     at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+publish	publish (verbose — shows the OIDC exchange 201 and the PUT 200)	2026-08-05T20:36:56.0302709Z npm verbose stack     at async Publish.exec (/opt/hostedtoolcache/node/24.18.0/x64/lib/node_modules/npm/lib/commands/publish.js:51:5)
+publish	publish (verbose — shows the OIDC exchange 201 and the PUT 200)	2026-08-05T20:36:56.0303965Z npm verbose stack     at async Npm.exec (/opt/hostedtoolcache/node/24.18.0/x64/lib/node_modules/npm/lib/npm.js:193:9)
+publish	publish (verbose — shows the OIDC exchange 201 and the PUT 200)	2026-08-05T20:36:56.0305683Z npm verbose stack     at async module.exports (/opt/hostedtoolcache/node/24.18.0/x64/lib/node_modules/npm/lib/cli/entry.js:67:5)
+publish	publish (verbose — shows the OIDC exchange 201 and the PUT 200)	2026-08-05T20:36:56.0306606Z npm error code ENEEDAUTH
+publish	publish (verbose — shows the OIDC exchange 201 and the PUT 200)	2026-08-05T20:36:56.0307405Z npm error need auth This command requires you to be logged in to https://registry.npmjs.org/
+publish	publish (verbose — shows the OIDC exchange 201 and the PUT 200)	2026-08-05T20:36:56.0308483Z npm error need auth You need to authorize this machine using `npm adduser`
+publish	publish (verbose — shows the OIDC exchange 201 and the PUT 200)	2026-08-05T20:36:56.0310099Z npm verbose cwd /home/runner/work/demo/demo
+publish	publish (verbose — shows the OIDC exchange 201 and the PUT 200)	2026-08-05T20:36:56.0311377Z npm verbose os Linux 6.17.0-1020-azure
+publish	publish (verbose — shows the OIDC exchange 201 and the PUT 200)	2026-08-05T20:36:56.0311807Z npm verbose node v24.18.0
+publish	publish (verbose — shows the OIDC exchange 201 and the PUT 200)	2026-08-05T20:36:56.0312344Z npm verbose npm  v11.16.0
+publish	publish (verbose — shows the OIDC exchange 201 and the PUT 200)	2026-08-05T20:36:56.0312997Z npm verbose exit 1
+publish	publish (verbose — shows the OIDC exchange 201 and the PUT 200)	2026-08-05T20:36:56.0313609Z npm verbose code 1
+publish	publish (verbose — shows the OIDC exchange 201 and the PUT 200)	2026-08-05T20:36:56.0317120Z npm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-08-05T20_36_54_240Z-debug-0.log
+publish	publish (verbose — shows the OIDC exchange 201 and the PUT 200)	2026-08-05T20:36:56.0616012Z ##[error]Process completed with exit code 1.
+publish	Post Run actions/checkout@v4	﻿2026-08-05T20:36:56.0728600Z Node 20 is being deprecated. This workflow is running with Node 24 by default. If you need to temporarily use Node 20, you can set the ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true environment variable. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+publish	Post Run actions/checkout@v4	2026-08-05T20:36:56.0729558Z Post job cleanup.
+publish	Post Run actions/checkout@v4	2026-08-05T20:36:56.1405699Z [command]/usr/bin/git version
+publish	Post Run actions/checkout@v4	2026-08-05T20:36:56.1460704Z git version 2.54.0
+publish	Post Run actions/checkout@v4	2026-08-05T20:36:56.1492793Z Temporarily overriding HOME='/home/runner/work/_temp/25a892e9-9738-430b-be76-a8637d61facd' before making global git config changes
+publish	Post Run actions/checkout@v4	2026-08-05T20:36:56.1493937Z Adding repository directory to the temporary git global config as a safe directory
+publish	Post Run actions/checkout@v4	2026-08-05T20:36:56.1498046Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/demo/demo
+publish	Post Run actions/checkout@v4	2026-08-05T20:36:56.1531872Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+publish	Post Run actions/checkout@v4	2026-08-05T20:36:56.1562150Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+publish	Post Run actions/checkout@v4	2026-08-05T20:36:56.1771664Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+publish	Post Run actions/checkout@v4	2026-08-05T20:36:56.1789517Z http.https://github.com/.extraheader
+publish	Post Run actions/checkout@v4	2026-08-05T20:36:56.1799623Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+publish	Post Run actions/checkout@v4	2026-08-05T20:36:56.1827363Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+publish	Post Run actions/checkout@v4	2026-08-05T20:36:56.2074808Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+publish	Post Run actions/checkout@v4	2026-08-05T20:36:56.2115217Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+publish	Complete job	﻿2026-08-05T20:36:56.2513014Z Cleaning up orphan processes
+publish	Complete job	2026-08-05T20:36:56.2777409Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

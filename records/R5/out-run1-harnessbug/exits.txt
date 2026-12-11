@@ -1,0 +1,4 @@
+phase1 exit=0
+phase2 exit=0
+phase3 exit=1
+phase4 exit=1

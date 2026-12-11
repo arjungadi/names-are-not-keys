@@ -1,0 +1,5 @@
+$ tools/slsa-verifier-darwin-amd64 verify-artifact inputs/poc-B.artifact.bin --provenance-path inputs/poc-B.bundle.jsonl --source-uri github.com/fixture-name-poc/pkg --builder-id https://github.com/fixture-name-poc/pkg/.github/workflows/attest.yml
+Verifying artifact inputs/poc-B.artifact.bin: FAILED: invalid ref: "refs/heads/main": unexpected ref type: "heads"
+
+FAILED: SLSA verification failed: invalid ref: "refs/heads/main": unexpected ref type: "heads"
+exit=1

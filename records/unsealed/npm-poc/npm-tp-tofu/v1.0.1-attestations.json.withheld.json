@@ -1,0 +1,76 @@
+{
+ "withheld_file": "npm-tp-tofu/v1.0.1-attestations.json",
+ "category": "fixture-sigstore-bundle",
+ "original_size_bytes": 14213,
+ "reason": "Derived fields of the bundle next to this file, which ships unchanged. Labels as in the text records; equal labels mean equal values.",
+ "bundles": [
+  {
+   "mediaType": "application/vnd.dev.sigstore.bundle+json;version=0.2",
+   "tlog_entries": 1,
+   "tlog_log_index": "LOGINDEX_NPM_2",
+   "tlog_kind": "dsse",
+   "predicateType": "https://github.com/npm/attestation/tree/main/specs/publish/v0.1",
+   "subjects": [
+    {
+     "name": "pkg:npm/fixture-npm-pkg-tofu@1.0.1",
+     "digest": {
+      "sha512": "SHA512_NPM_TOFU_PKG"
+     }
+    }
+   ]
+  },
+  {
+   "mediaType": "application/vnd.dev.sigstore.bundle.v0.3+json",
+   "leaf_certificate": {
+    "certificate_issuer": "CN=sigstore-intermediate,O=sigstore.dev",
+    "fulcio_extensions_present": [
+     "1.1",
+     "1.2",
+     "1.3",
+     "1.4",
+     "1.5",
+     "1.6",
+     "1.8",
+     "1.9",
+     "1.10",
+     "1.11",
+     "1.12",
+     "1.13",
+     "1.14",
+     "1.15",
+     "1.16",
+     "1.17",
+     "1.18",
+     "1.19",
+     "1.20",
+     "1.21",
+     "1.22",
+     "1.24"
+    ],
+    "oidc_issuer_1_1": "https://token.actions.githubusercontent.com",
+    "oidc_issuer_1_8": "https://token.actions.githubusercontent.com",
+    "san_der_sha256": "SANDER_SHA256_NPM_TOFU",
+    "san": [
+     "https://github.com/fixture-npm-p-renamed/demo/.github/workflows/publish.yml@refs/heads/main"
+    ],
+    "source_repository_owner_id_1_17": "S_OWNER_ID_NPM",
+    "source_repository_id_1_15": "REPO_ID_NPM",
+    "serial": "CERTSERIAL_NPM_TOFU",
+    "not_before": "2026-08-07T19:20:56+00:00",
+    "not_after": "2026-08-07T19:30:56+00:00"
+   },
+   "tlog_entries": 1,
+   "tlog_log_index": "LOGINDEX_NPM_1",
+   "tlog_kind": "dsse",
+   "predicateType": "https://slsa.dev/provenance/v1",
+   "subjects": [
+    {
+     "name": "pkg:npm/fixture-npm-pkg-tofu@1.0.1",
+     "digest": {
+      "sha512": "SHA512_NPM_TOFU_PKG"
+     }
+    }
+   ]
+  }
+ ]
+}

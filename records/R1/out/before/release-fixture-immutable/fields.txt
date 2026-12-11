@@ -1,0 +1,8 @@
+SAN='https://github.com/fixture-name-r1/release-fixture-immutable/.github/workflows/release.yml@refs/heads/main'
+ISSUER='https://token.actions.githubusercontent.com'
+OWNER='fixture-name-r1'
+REPO='fixture-name-r1/release-fixture-immutable'
+OWNER_ID='P_OWNER_ID_R1'
+REPO_ID='P_REPO_B_ID_R1'
+SUBJECT_SHA256='SHA256_R1_P_B_ARTIFACT'
+LOG_INDEX='LOGINDEX_R1_P_B'

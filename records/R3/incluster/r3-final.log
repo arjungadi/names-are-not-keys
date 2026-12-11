@@ -1,0 +1,77 @@
+Script started on 2026-11-25 18:57:08+00:00 [COMMAND="bash r3-final.sh" <not executed on terminal>]
+===== R3 IN-CLUSTER CANONICAL CAPTURE =====
+2026-11-25T18:57:08Z
+Linux 7.0.0-1018-aws x86_64
+kyverno: reg.kyverno.io/kyverno/kyverno:v1.18.2
+88c7fc14d3729c74ae80d4f25c8ba2d15310a06a3e66435500123cfe3b8590ff  PREDICTIONS.md
+[18:57:08Z] re-sign P and S with FRESH local-Fulcio certs (short-lived; run capture immediately)
+Pushing signature to: 172.18.0.3:5000/pkg
+Pushing signature to: 172.18.0.3:5000/pkg
+cert window recorded
+
+########## N: NAME PIN ##########
+[18:57:13Z] N1 apply name-pin
+clusterpolicy.kyverno.io/nak-namepin created
+[18:57:16Z] N2 pod S (successor) -> ADMIT
+pod/s-namepin created
+[18:57:16Z] N3 pod P (predecessor) -> ADMIT
+pod/p-namepin created
+
+########## O: OWNER-ID PIN (.1.17=100001) ##########
+[18:57:18Z] O1 apply owner-id policy -> APPLY SUCCEEDS
+clusterpolicy.kyverno.io/nak-ownerid created
+[18:57:21Z] O2 pod S (successor) -> DENY (.1.17 mismatch error)
+Error from server: error when creating "STDIN": admission webhook "mutate.kyverno.svc-fail" denied the request: 
+
+resource Pod/nak-demo/s-ownerid was blocked due to the following policies 
+
+nak-ownerid:
+  check: 'failed to verify image 172.18.0.3:5000/pkg@sha256:1725cd034a301d90cac0027d4e155ff6c8b1286e9819376cf7367cc17fbc4b59:
+    .attestors[0].entries[0].keyless: invalid certificate extension 1.3.6.1.4.1.57264.1.17'
+[18:57:21Z] O3 pod P (predecessor) -> (naive) expect ADMIT; see DIAG
+Error from server: error when creating "STDIN": admission webhook "mutate.kyverno.svc-fail" denied the request: 
+
+resource Pod/nak-demo/p-ownerid was blocked due to the following policies 
+
+nak-ownerid:
+  check: 'failed to verify image 172.18.0.3:5000/pkg@sha256:30a397e5e7329ce631b824b3e916541c61535f4d3db5548440e52e17cd3dc5a7:
+    .attestors[0].entries[0].keyless: invalid certificate extension 1.3.6.1.4.1.57264.1.17'
+
+########## DIAG: legacy string OID pinnable, DER .1.17 not ##########
+[18:57:23Z] D1 pin .1.5 (repository, legacy string)=nak-demo/pkg on P -> ADMIT
+pod/p-d-repo created
+[18:57:28Z] D2 pin .1.17 (owner-id, DER)=100001 on P (P's .1.17==100001) -> DENY (not pinnable)
+Error from server: error when creating "STDIN": admission webhook "mutate.kyverno.svc-fail" denied the request: 
+
+resource Pod/nak-demo/p-d-own was blocked due to the following policies 
+
+diag-own:
+  check: 'failed to verify image 172.18.0.3:5000/pkg@sha256:30a397e5e7329ce631b824b3e916541c61535f4d3db5548440e52e17cd3dc5a7:
+    .attestors[0].entries[0].keyless: invalid certificate extension 1.3.6.1.4.1.57264.1.17'
+[18:57:32Z] D3 pin .1.6 (ref, legacy string)=refs/heads/main on P -> ADMIT
+pod/p-d-ref created
+
+########## CONTROLS ##########
+[18:57:36Z] C1 unsigned image under name-pin -> DENY (no signatures)
+Error from server: error when creating "STDIN": admission webhook "mutate.kyverno.svc-fail" denied the request: 
+
+resource Pod/nak-demo/c1-unsigned was blocked due to the following policies 
+
+c1:
+  check: 'failed to verify image 172.18.0.3:5000/pkg@sha256:bc8c9ab1faf3279a4d6c1707b74a5376ddd501475080c6a335058848f1ba2c1d:
+    .attestors[0].entries[0].keyless: no signatures found'
+[18:57:41Z] C2 wrong-subject pin on signed S -> DENY (subject mismatch)
+Error from server: error when creating "STDIN": admission webhook "mutate.kyverno.svc-fail" denied the request: 
+
+resource Pod/nak-demo/c2-wrongsubj was blocked due to the following policies 
+
+c2:
+  check: 'failed to verify image 172.18.0.3:5000/pkg@sha256:1725cd034a301d90cac0027d4e155ff6c8b1286e9819376cf7367cc17fbc4b59:
+    .attestors[0].entries[0].keyless: subject mismatch: expected https://github.com/OTHER-OWNER/pkg/.github/workflows/attest.yml@refs/heads/main,
+    received https://github.com/nak-demo/pkg/.github/workflows/attest.yml@refs/heads/main'
+
+---- evidence collection ----
+===== DONE =====
+2026-11-25T18:57:43Z
+
+Script done on 2026-11-25 18:57:43+00:00 [COMMAND_EXIT_CODE="0"]
